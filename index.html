@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Echo guides (test)</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#101418;--soft:#55606b;--line:#c9d0d6;--card:#fff;--hover:#eef3f7;--bar:#101418;--barink:#fff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1216;--ink:#f1f4f6;--soft:#aab4bd;--line:#3b444c;--card:#171c21;--hover:#232a31;--bar:#000;--barink:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif}
+button,input,a.b{font:inherit}
+button,a.b{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,a.b:hover{background:var(--hover)}
+:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+.test{background:#b3150a;color:#fff;text-align:center;font-weight:700;padding:7px 12px;font-size:15px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{max-width:1320px;margin:auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+h1{font-size:24px;line-height:1.1;margin:0}
+h1 button{all:unset;cursor:pointer;font:inherit;font-weight:800}
+h1 button:focus-visible{outline:3px solid #1a73e8}
+#q{flex:1 1 240px;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:17px}
+main{max-width:1320px;margin:auto;padding:16px}
+h2{font-size:20px;margin:26px 0 10px}
+h2:first-child{margin-top:4px}
+.cols{columns:3 330px;column-gap:14px}
+.box{break-inside:avoid;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 14px;background:var(--card)}
+.box h3{margin:0;padding:8px 12px;font-size:17px;color:#111;display:flex;justify-content:space-between}
+.box.k h3{background:var(--bar);color:var(--barink)}
+.box a{display:grid;grid-template-columns:1fr;padding:9px 12px;min-height:42px;align-items:center;color:inherit;text-decoration:none;border-top:1px solid var(--line);font-weight:700}
+.box.k a{grid-template-columns:1fr 1.05fr 30px;gap:8px;font-weight:400;font-size:15px;padding:7px 10px}
+.box a:hover{background:var(--hover)}
+i.n{font-style:normal;font-weight:800;color:#111;border-radius:6px;text-align:center;font-size:14px;line-height:24px;min-width:28px;display:inline-block}
+.hit{display:block;padding:12px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:10px;color:inherit;text-decoration:none;background:var(--card)}
+.hit:hover{background:var(--hover)}
+.hit b{font-size:18px}.hit p{margin:4px 0 0;color:var(--soft);font-size:15px}
+mark{background:#ffd84d;color:#111;border-radius:3px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tools h2{margin:0;flex:1 1 260px;font-size:24px;line-height:1.15}
+.scroll{overflow-x:auto;border:1.5px solid var(--line);border-radius:8px;background:var(--card)}
+.seg{overflow:hidden;position:relative}
+iframe{border:0;display:block;transform-origin:0 0}
+.note,footer{color:var(--soft);font-size:14px}
+footer{max-width:1320px;margin:20px auto 0;padding:16px;border-top:1px solid var(--line)}
+@media(max-width:600px){.top{padding:8px 12px}h1{flex:1}#q{order:3;flex-basis:100%}main{padding:12px}.tools h2{order:-1;flex-basis:100%}header{position:static}}
+@media print{header,.test,.tools,footer{display:none}}
+</style>
+</head>
+<body>
+<div class="test">TEST VERSION. Not for clinical use. Follow your own lab’s policy.</div>
+<header><div class="top">
+<h1><button id="home" type="button">Echo guides</button></h1>
+<input id="q" type="search" placeholder="Search: a word, number or finding" aria-label="Search the guides" autocomplete="off">
+<button id="th" type="button">Dark</button>
+</div></header>
+<main id="m"></main>
+<footer>For learning. Adults. Not reviewed by a lab yet. † means common teaching that was not checked against a source. Patient unstable? Call for help first.</footer>
+<script src="data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),m=$('m'),q=$('q'),root=document.documentElement;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const col=Object.fromEntries(FOLDERS.map(f=>[f[0],f[2]])),by=Object.fromEntries(GUIDES.map(g=>[g.s,g]));
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let theme=load('echo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),zoom=1,cur=null;
+const W=1122.52,H=793.7;
+const badge=n=>`<i class="n" style="background:${col[n]}">${n}</i>`;
+function home(){
+  document.title='Echo guides (test)';
+  const folders=FOLDERS.map(([n,t,c])=>{const l=GUIDES.filter(g=>g.f===n);return l.length?`<section class="box"><h3 style="background:${c}">${n}. ${esc(t)}</h3>${l.map(g=>`<a href="#${g.s}">${esc(g.n)}</a>`).join('')}</section>`:''}).join('');
+  const find=FINDER.map(([t,r])=>`<section class="box k"><h3>${esc(t)}</h3>${r.map(([a,s])=>`<a href="#${s}"><span>${esc(a)}</span><b>${esc(by[s].n)}</b>${badge(by[s].f)}</a>`).join('')}</section>`).join('');
+  m.innerHTML=`<h2>All guides</h2><div class="cols">${folders}</div><h2>Which guide do I open?</h2><div class="cols">${find}</div>`;
+}
+function guide(g){
+  document.title=g.n+' (test)';
+  const pocket=g.s==='pocket-cards';
+  m.innerHTML=`<div class="tools"><button type="button" id="bk">All guides</button><h2>${esc(g.n)}</h2><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zf">Fit</button><button type="button" id="zi" aria-label="Zoom in">+</button><a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-${theme}.pdf">Open PDF to print</a></div><div class="scroll" id="sc">${g.g.map((n,k)=>`<div class="seg"><iframe title="${esc(g.n)}, part ${k+1}" scrolling="no" src="p/${g.s}-${theme}-${k+1}.html"></iframe></div>`).join('')}</div><p class="note">On a phone, turn it sideways or tap + to zoom.</p>`;
+  $('bk').onclick=()=>go('');
+  const size=()=>{
+    const box=$('sc');if(!box)return;const vw=box.clientWidth;
+    box.querySelectorAll('.seg').forEach((d,k)=>{const f=d.firstChild,n=g.g[k],w=pocket?340.2:W,h=(pocket?665.2:H)*n,s=(pocket?Math.min(vw,460):vw)/w*zoom;
+      f.style.width=w+'px';f.style.height=h+'px';f.style.transform=`scale(${s})`;d.style.width=w*s+'px';d.style.height=h*s+'px';d.style.margin=pocket?'0 auto':''})};
+  $('zo').onclick=()=>{zoom=Math.max(.5,zoom/1.25);size()};$('zi').onclick=()=>{zoom=Math.min(5,zoom*1.25);size()};$('zf').onclick=()=>{zoom=1;size()};
+  guide.size=size;size();
+}
+const DN=GUIDES.map(g=>({g,name:g.n.toLowerCase(),low:g.t.map(t=>t.toLowerCase()),say:FINDER.flatMap(x=>x[1]).filter(r=>r[1]===g.s).map(r=>r[0].toLowerCase()).join(' ')}));
+const rxe=w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),pre=(w,f='i')=>new RegExp((/^[a-z0-9]/i.test(w)?'(?<![a-z0-9])':'')+rxe(w),f);
+function search(v){
+  const ws=v.toLowerCase().split(/\s+/).filter(Boolean),full=ws.join(' '),rs=ws.map(w=>pre(w)),rg=ws.map(w=>pre(w,'g')),rf=pre(full),rfg=pre(full,'g'),out=[];
+  for(const d of DN){let sc=0,ok=true;
+    rs.forEach((r,i)=>{const n=r.test(d.name),s=r.test(d.say),c=d.low.reduce((a,t)=>a+(t.match(rg[i])||[]).length,0);if(!n&&!s&&!c)ok=false;sc+=(n?40:0)+(s?20:0)+Math.min(c,12)});
+    if(!ok)continue;
+    if(ws.length>1){const c=d.low.reduce((a,t)=>a+(t.match(rfg)||[]).length,0);sc+=Math.min(c,6)*25}
+    if(rf.test(d.name))sc+=100;if(rf.test(d.say))sc+=80;
+    let pg=d.low.findIndex(t=>rf.test(t));if(pg<0)pg=d.low.findIndex(t=>rs.every(r=>r.test(t)));if(pg<0)pg=d.low.findIndex(t=>rs[0].test(t));
+    out.push({d,sc,pg})}
+  out.sort((a,b)=>b.sc-a.sc);
+  document.title='Search (test)';
+  const rx=new RegExp('('+ws.map(w=>pre(w).source).join('|')+')','gi');
+  const hl=t=>t.split(rx).map((x,i)=>i%2?`<mark>${esc(x)}</mark>`:esc(x)).join('');
+  m.innerHTML=`<h2>${out.length} ${out.length===1?'guide':'guides'} found</h2>`+out.slice(0,40).map(({d,pg})=>{let sn='';if(pg>=0){const t=d.g.t[pg];let i=d.low[pg].search(rf);if(i<0)i=d.low[pg].search(rs[0]);if(i<0)i=0;sn=`<p>Page ${pg+1}: …${hl(t.slice(Math.max(0,i-60),i+130))}…</p>`}return`<a class="hit" href="#${d.g.s}">${badge(d.g.f)} <b>${hl(d.g.n)}</b>${sn}</a>`}).join('')+(out.length?'':'<p>Try a shorter word, like “tamponade” or “VTI”.</p>');
+}
+function go(h){if(location.hash.slice(1)===h){route();return}location.hash=h}
+function route(){const g=by[location.hash.slice(1)];if(g&&g!==cur)zoom=1;cur=g||null;q.value='';g?guide(g):home();scrollTo(0,0)}
+function setTheme(){root.dataset.theme=theme;$('th').textContent=theme==='dark'?'Light':'Dark'}
+$('th').onclick=()=>{theme=theme==='dark'?'light':'dark';save('echo-theme',theme);setTheme();if(cur&&!q.value)guide(cur)};
+$('home').onclick=()=>go('');
+q.addEventListener('input',()=>{const v=q.value.trim();if(v)search(v);else cur?guide(cur):home()});
+addEventListener('hashchange',route);addEventListener('resize',()=>guide.size&&guide.size());
+m.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}});
+setTheme();route();
+}
+</script>
+</body>
+</html>
