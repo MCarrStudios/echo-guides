@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Echo guides (test)</title>
+<script>{let t=null;try{t=localStorage.getItem('echo-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}</script>
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#101418;--soft:#55606b;--line:#c9d0d6;--card:#fff;--hover:#eef3f7;--bar:#101418;--barink:#fff}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0f1216;--ink:#f1f4f6;--soft:#aab4bd;--line:#3b444c;--card:#171c21;--hover:#232a31;--bar:#000;--barink:#fff}
@@ -40,7 +41,7 @@ mark{background:#ffd84d;color:#111;border-radius:3px}
 .tools h2{margin:0;flex:1 1 260px;font-size:24px;line-height:1.15}
 .scroll{overflow-x:auto;border:1.5px solid var(--line);border-radius:8px;background:var(--card)}
 .seg{overflow:hidden;position:relative}
-iframe{border:0;display:block;transform-origin:0 0}
+iframe{color-scheme:light;border:0;display:block;transform-origin:0 0}
 .note,footer{color:var(--soft);font-size:14px}
 footer{max-width:1320px;margin:20px auto 0;padding:16px;border-top:1px solid var(--line)}
 .most{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
@@ -66,12 +67,12 @@ footer{max-width:1320px;margin:20px auto 0;padding:16px;border-top:1px solid var
 <header><div class="top">
 <h1><button id="home" type="button">Echo guides</button></h1>
 <input id="q" type="search" placeholder="Search: a word, number or finding" aria-label="Search the guides" autocomplete="off">
-<button id="th" type="button">Dark</button>
+<button id="th" type="button">Dark mode</button>
 </div></header>
 <main id="m"></main>
 <button id="up" type="button" aria-label="Back to top" hidden>↑ Top</button>
 <footer>For learning. Adults. Not reviewed by a lab yet. † means common teaching that was not checked against a source. Patient unstable? Call for help first.</footer>
-<script src="data.js?v=9bd59246fc"></script>
+<script src="data.js?v=de87cb2a3b"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),q=$('q'),root=document.documentElement;
@@ -134,7 +135,7 @@ function search(v){
 function go(h){if(location.hash.slice(1)===h){route();return}location.hash=h}
 function route(){const[s,p]=location.hash.slice(1).split('/'),g=by[s];if(g&&g!==cur)zoom=1;cur=g||null;q.value='';scrollTo(0,0);root.classList.toggle('wide',!!g);g?guide(g,+p):home()}
 const hh=()=>{const h=document.querySelector('header');root.style.setProperty('--hh',(getComputedStyle(h).position==='sticky'?h.offsetHeight:0)+'px')};
-function setTheme(){root.dataset.theme=theme;$('th').textContent=theme==='dark'?'Light':'Dark'}
+function setTheme(){root.dataset.theme=theme;$('th').textContent=theme==='dark'?'Light mode':'Dark mode'}
 $('th').onclick=()=>{theme=theme==='dark'?'light':'dark';save('echo-theme',theme);setTheme();if(cur&&!q.value){const y=scrollY;guide(cur);scrollTo(0,y);guide.mark()}};
 $('home').onclick=()=>go('');
 q.addEventListener('input',()=>{const v=q.value.trim();scrollTo(0,0);root.classList.toggle('wide',!v&&!!cur);if(v)search(v);else cur?guide(cur):home()});
