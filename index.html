@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22logo%22%20viewBox%3D%220%200%2048%2048%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M24%203L3%2034c11%2013.500%2031%2013.500%2042%200z%22%20fill%3D%22%23101418%22%20stroke%3D%22%238fcff2%22%20stroke-width%3D%222.500%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M24%2038C15%2031.500%2012.500%2027.500%2012.500%2023.800c0-3.300%202.500-5.600%205.300-5.600%202.600%200%204.800%201.500%206.200%204%201.400-2.500%203.600-4%206.200-4%202.800%200%205.300%202.300%205.300%205.600%200%203.700-2.500%207.700-11.500%2014.200z%22%20fill%3D%22%23f5695f%22/%3E%3Cpath%20d%3D%22M14%2027h6l2-4%203.500%208%202-4H34%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
 <meta name="robots" content="noindex,nofollow">
 <title>Echo guides (test)</title>
 <script>{let t=null;try{t=localStorage.getItem('echo-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}</script>
@@ -27,13 +28,16 @@ h2{font-size:20px;margin:26px 0 10px}
 h2:first-child{margin-top:4px}
 .cols{columns:3 330px;column-gap:14px}
 .box{break-inside:avoid;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 14px;background:var(--card)}
-.box h3{margin:0;padding:8px 12px;font-size:17px;color:#111;display:flex;justify-content:space-between}
+.box h3{margin:0;padding:8px 12px;font-size:18px;color:#111;display:flex;align-items:center;gap:10px}
+.box{scroll-margin-top:90px}
 .box.k h3{background:var(--bar);color:var(--barink)}
 .box a{display:grid;grid-template-columns:1fr;padding:9px 12px;min-height:42px;align-items:center;color:inherit;text-decoration:none;border-top:1px solid var(--line);font-weight:700}
 .box.k a{grid-template-columns:1fr 1.05fr 30px;gap:8px;font-weight:400;font-size:15px;padding:7px 10px}
+.box:not(.k) a{grid-template-columns:84px 1fr;gap:12px;padding:7px 10px;line-height:1.25}
 .box a:hover{background:var(--hover)}
 i.n{font-style:normal;font-weight:800;color:#111;border-radius:6px;text-align:center;font-size:14px;line-height:24px;min-width:28px;display:inline-block}
 .hit{display:block;padding:12px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:10px;color:inherit;text-decoration:none;background:var(--card)}
+.hit{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:start}.hit img.th{width:132px;height:93px}
 .hit:hover{background:var(--hover)}
 .hit b{font-size:18px}.hit p{margin:4px 0 0;color:var(--soft);font-size:15px}
 mark{background:#ffd84d;color:#111;border-radius:3px}
@@ -44,9 +48,33 @@ mark{background:#ffd84d;color:#111;border-radius:3px}
 iframe{color-scheme:light;border:0;display:block;transform-origin:0 0}
 .note,footer{color:var(--soft);font-size:14px}
 footer{max-width:1320px;margin:20px auto 0;padding:16px;border-top:1px solid var(--line)}
-.most{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-.most a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:68px;padding:8px 10px;border-radius:10px;color:#111;font-weight:800;font-size:18px;line-height:1.2;text-decoration:none;border:2px solid transparent}
-.most a:hover{border-color:var(--ink)}
+.logo{width:42px;height:42px;flex:none;display:block}
+.band{height:5px;display:flex}.band i{flex:1}
+.most{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.most a{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;color:#111;font-weight:800;font-size:17px;line-height:1.2;text-decoration:none;border:2px solid var(--c);background:var(--c)}
+.most img{width:100%;aspect-ratio:2;object-fit:cover;display:block;background:var(--card)}
+.most span{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:7px 8px}
+.most a:hover,.pick button:hover{box-shadow:0 0 0 3px var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:24px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:18px}
+.heart{width:100%;height:auto;display:block}
+.hp{cursor:pointer}.hp path,.mus{stroke:#111;stroke-width:9;stroke-linejoin:round}.mus{fill:#c98f88}
+.hp .ph{fill:none;stroke:transparent;stroke-width:70}.hp .pl0{fill:none;stroke:#111;stroke-width:34}.hp .pl{fill:none;stroke:#f2a33a;stroke-width:20}
+.vh{fill:transparent}.vd{fill:#ffd84d;stroke:#111;stroke-width:8}
+.heart text{font:800 62px "Helvetica Neue",Helvetica,Arial,sans-serif;text-anchor:middle;fill:#111;pointer-events:none}.heart .vt{font-size:44px}
+.heart .hp,.mus{transition:filter .15s}.heart[data-on] .hp:not(.on):not(:hover),.mus{filter:saturate(.45) brightness(1.06)}.hp.on path:not(.ph):not(.pl):not(.pl0){stroke-width:20}.hp.on .vd{stroke-width:18}.hp.on .pl0{stroke-width:50}.hp.on .pl{stroke-width:28}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{background:var(--c);color:#111;border-color:transparent;padding:0 13px}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--c);border-width:3px}
+.hero h2{margin:0 0 10px}.hero h3{margin:16px 0 8px;font-size:18px}
+.gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:8px}
+.gs a{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:8px;padding:6px;color:inherit;text-decoration:none;font-weight:700;line-height:1.2;background:var(--bg)}
+.gs a:hover{background:var(--hover)}
+img.th{width:84px;height:59px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:4px;display:block;background:var(--card)}
+.ic{display:inline-flex}.ic svg,.strip svg{width:28px;height:28px;fill:none;stroke:#111;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.strip{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin:0 0 12px;padding:4px 14px;border:0;border-radius:8px;color:#111;font-size:17px;justify-content:flex-start;text-align:left}
+.strip:hover{background:var(--c);box-shadow:0 0 0 3px var(--ink)}
+#pv{position:fixed;z-index:9;pointer-events:none;border:2px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:0 8px 30px #0008;display:block;max-width:46vw;height:auto}
+#pv[hidden]{display:none}
 .new{margin:14px 0 0;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
 .new summary{padding:10px 12px;min-height:44px;cursor:pointer;font-weight:700}
 .new div{padding:0 12px 12px}.new h3{font-size:16px;margin:10px 0 4px}.new p{margin:4px 0}.new a{color:inherit}
@@ -58,21 +86,23 @@ footer{max-width:1320px;margin:20px auto 0;padding:16px;border-top:1px solid var
 #up[hidden]{display:none}
 @media(min-width:601px){.wide main,.wide .top{max-width:none;padding-left:10px;padding-right:10px}}
 @media(max-width:1000px){.most{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:600px){.most{grid-template-columns:repeat(2,1fr)}.most a{font-size:16px;min-height:60px}.top{padding:8px 12px}h1{flex:1}#q{order:3;flex-basis:100%}main{padding:12px}.tools h2{order:-1;flex-basis:100%}header{position:static}}
+@media(max-width:600px){.most{grid-template-columns:repeat(2,1fr)}.most a{font-size:16px}.hero{grid-template-columns:1fr;padding:12px;gap:14px}.hero>div+div{display:flex;flex-direction:column-reverse;gap:16px}.hero h3{margin-top:0}.heart{max-width:340px;margin:auto}.gs{grid-template-columns:1fr}.hit{grid-template-columns:84px 1fr;gap:10px}.hit img.th{width:84px;height:59px}.logo{width:36px;height:36px}.top{padding:8px 12px}h1{flex:1}#q{order:3;flex-basis:100%}main{padding:12px}.tools h2{order:-1;flex-basis:100%}header{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{header,.test,.tools,.pgs,#up,footer{display:none}}
 </style>
 </head>
 <body>
 <div class="test">TEST VERSION. Not for clinical use. Follow your own lab’s policy.</div>
 <header><div class="top">
-<h1><button id="home" type="button">Echo guides</button></h1>
+<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3L3 34c11 13.500 31 13.500 42 0z" fill="#101418" stroke="#8fcff2" stroke-width="2.500" stroke-linejoin="round"/><path d="M24 38C15 31.500 12.500 27.500 12.500 23.800c0-3.300 2.500-5.600 5.300-5.600 2.600 0 4.800 1.500 6.200 4 1.400-2.500 3.600-4 6.200-4 2.800 0 5.300 2.300 5.300 5.600 0 3.700-2.500 7.700-11.500 14.200z" fill="#f5695f"/><path d="M14 27h6l2-4 3.500 8 2-4H34" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><h1><button id="home" type="button">Echo guides</button></h1>
 <input id="q" type="search" placeholder="Search: a word, number or finding" aria-label="Search the guides" autocomplete="off">
 <button id="th" type="button">Dark mode</button>
-</div></header>
+</div><div class="band" id="band"></div></header>
 <main id="m"></main>
+<img id="pv" alt="" hidden>
 <button id="up" type="button" aria-label="Back to top" hidden>↑ Top</button>
 <footer>For learning. Adults. Not reviewed by a lab yet. † means common teaching that was not checked against a source. Patient unstable? Call for help first.</footer>
-<script src="data.js?v=de87cb2a3b"></script>
+<script src="data.js?v=54b3a62ede"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),q=$('q'),root=document.documentElement;
@@ -83,21 +113,32 @@ let theme=load('echo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches
 const W=1122.52,H=793.7;
 const day=d=>{const[y,mo,a]=d.split('-');return'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[mo-1]+' '+ +a+', '+y};
 const link=s=>`<a href="#${s}">${esc(by[s].n)}</a>`;
+const V='54b3a62ede',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
+const th=s=>pic('t',s,'th'),fname=Object.fromEntries(FOLDERS.map(f=>[f[0],f[1]]));
+let part='lv';
 const badge=n=>`<i class="n" style="background:${col[n]}">${n}</i>`;
 function home(){
   document.title='Echo guides (test)';
-  const folders=FOLDERS.map(([n,t,c])=>{const l=GUIDES.filter(g=>g.f===n);return l.length?`<section class="box"><h3 style="background:${c}">${n}. ${esc(t)}</h3>${l.map(g=>`<a href="#${g.s}">${esc(g.n)}</a>`).join('')}</section>`:''}).join('');
+  const folders=FOLDERS.map(([n,t,c])=>{const l=GUIDES.filter(g=>g.f===n);return l.length?`<section class="box" id="f${n}"><h3 style="background:${c}"><span class="ic">${ICON[n]}</span>${n}. ${esc(t)}</h3>${l.map(g=>`<a href="#${g.s}">${th(g.s)}<span>${esc(g.n)}</span></a>`).join('')}</section>`:''}).join('');
   const find=FINDER.map(([t,r])=>`<section class="box k"><h3>${esc(t)}</h3>${r.map(([a,s])=>`<a href="#${s}"><span>${esc(a)}</span><b>${esc(by[s].n)}</b>${badge(by[s].f)}</a>`).join('')}</section>`).join('');
-  const most=MOST.map(([s,c])=>`<a style="background:${c}" href="#${s}">${esc(by[s].n)}</a>`).join('');
+  const most=MOST.map(([s,c])=>`<a style="--c:${c}" href="#${s}">${pic('m',s,'',1)}<span>${esc(by[s].n)}</span></a>`).join('');
   const news=NEWS.map(x=>`<h3>${day(x.d)}</h3>`+(x.text||[]).map(t=>`<p>${esc(t)}</p>`).join('')+(x.add?`<p><b>New guides:</b> ${x.add.map(link).join(', ')}</p>`:'')+(x.upd?`<p><b>Updated guides:</b> ${x.upd.map(link).join(', ')}</p>`:'')).join('');
-  m.innerHTML=`<h2>Most used</h2><nav class="most" aria-label="Most used guides">${most}</nav><details class="new"><summary>What’s new (last change ${day(NEWS[0].d)})</summary><div>${news}</div></details><h2>All guides</h2><div class="cols">${folders}</div><h2>Which guide do I open?</h2><div class="cols">${find}</div>`;
+  m.innerHTML=`<h2>Most used</h2><nav class="most" aria-label="Most used guides">${most}</nav><h2>Pick a part of the heart</h2><section class="hero"><div>${HEART}</div><div><div class="pick" role="group" aria-label="Parts of the heart">${PARTS.map(([k,n,c])=>`<button type="button" data-k="${k}" style="--c:${c}">${n}</button>`).join('')}</div><div id="gs" aria-live="polite"></div></div></section><details class="new"><summary>What’s new (last change ${day(NEWS[0].d)})</summary><div>${news}</div></details><h2>All guides</h2><div class="cols">${folders}</div><h2>Which guide do I open?</h2><div class="cols">${find}</div>`;
+  pick(part);
+}
+function pick(k){
+  const p=PARTS.find(x=>x[0]===k);if(!p||!$('gs'))return;part=k;
+  m.querySelector('.heart').dataset.on=k;m.querySelectorAll('.hp').forEach(e=>e.classList.toggle('on',e.dataset.k===k));
+  m.querySelectorAll('.pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  $('gs').innerHTML=`<h3>${p[1]}</h3><div class="gs">${p[3].map(s=>`<a href="#${s}">${th(s)}<span>${esc(by[s].n)}</span></a>`).join('')}</div>`;
 }
 function guide(g,page){
   const np=g.g.reduce((a,b)=>a+b,0),word=g.s==='pocket-cards'?'Card':'Page';
   document.title=g.n+' (test)';
   const pocket=g.s==='pocket-cards';
-  m.innerHTML=`<div class="tools"><button type="button" id="bk">All guides</button><h2>${esc(g.n)}</h2><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zf">Fit</button><button type="button" id="zi" aria-label="Zoom in">+</button><a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-${theme}.pdf">Color PDF</a><a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-gray.pdf">Black and white PDF</a></div><p class="when">Last changed ${day(g.d)} (version ${g.v})</p>${np>1?`<nav class="pgs" aria-label="${word}s"><span>${word}</span>${Array.from({length:np},(_,i)=>`<button type="button" aria-label="${word} ${i+1}">${i+1}</button>`).join('')}</nav>`:''}<div class="scroll" id="sc">${g.g.map((n,k)=>`<div class="seg"><iframe title="${esc(g.n)}, part ${k+1}" scrolling="no" src="p/${g.s}-${theme}-${k+1}.html"></iframe></div>`).join('')}</div><p class="note">On a phone, turn it sideways or tap + to zoom.</p>`;
+  m.innerHTML=`<button type="button" class="strip" id="fs" style="--c:${col[g.f]};background:${col[g.f]}">${ICON[g.f]}<span>${g.f}. ${esc(fname[g.f])}</span></button><div class="tools"><button type="button" id="bk">All guides</button><h2>${esc(g.n)}</h2><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zf">Fit</button><button type="button" id="zi" aria-label="Zoom in">+</button><a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-${theme}.pdf">Color PDF</a><a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-gray.pdf">Black and white PDF</a></div><p class="when">Last changed ${day(g.d)} (version ${g.v})</p>${np>1?`<nav class="pgs" aria-label="${word}s"><span>${word}</span>${Array.from({length:np},(_,i)=>`<button type="button" aria-label="${word} ${i+1}">${i+1}</button>`).join('')}</nav>`:''}<div class="scroll" id="sc">${g.g.map((n,k)=>`<div class="seg"><iframe title="${esc(g.n)}, part ${k+1}" scrolling="no" src="p/${g.s}-${theme}-${k+1}.html"></iframe></div>`).join('')}</div><p class="note">On a phone, turn it sideways or tap + to zoom.</p>`;
   $('bk').onclick=()=>go('');
+  $('fs').onclick=()=>{const n='f'+g.f;go('');setTimeout(()=>{const e=$(n);e&&e.scrollIntoView()},60)};
   const size=()=>{
     const box=$('sc');if(!box)return;const vw=box.clientWidth;
     box.querySelectorAll('.seg').forEach((d,k)=>{const f=d.firstChild,n=g.g[k],w=pocket?340.2:W,h=(pocket?665.2:H)*n,s=(pocket?Math.min(vw,460):vw)/w*zoom;
@@ -130,19 +171,33 @@ function search(v){
   document.title='Search (test)';
   const rx=new RegExp('('+ws.map(w=>pre(w).source).join('|')+')','gi');
   const hl=t=>t.split(rx).map((x,i)=>i%2?`<mark>${esc(x)}</mark>`:esc(x)).join('');
-  m.innerHTML=`<h2>${out.length} ${out.length===1?'guide':'guides'} found</h2>`+out.slice(0,40).map(({d,pg})=>{let sn='';if(pg>=0){const t=d.g.t[pg];let i=d.low[pg].search(rf);if(i<0)i=d.low[pg].search(rs[0]);if(i<0)i=0;sn=`<p>Page ${pg+1}: …${hl(t.slice(Math.max(0,i-60),i+130))}…</p>`}return`<a class="hit" href="#${d.g.s}${pg>0?'/'+(pg+1):''}">${badge(d.g.f)} <b>${hl(d.g.n)}</b>${sn}</a>`}).join('')+(out.length?'':'<p>Try a shorter word, like “tamponade” or “VTI”.</p>');
+  m.innerHTML=`<h2>${out.length} ${out.length===1?'guide':'guides'} found</h2>`+out.slice(0,40).map(({d,pg})=>{let sn='';if(pg>=0){const t=d.g.t[pg];let i=d.low[pg].search(rf);if(i<0)i=d.low[pg].search(rs[0]);if(i<0)i=0;sn=`<p>Page ${pg+1}: …${hl(t.slice(Math.max(0,i-60),i+130))}…</p>`}return`<a class="hit" href="#${d.g.s}${pg>0?'/'+(pg+1):''}">${th(d.g.s)}<div>${badge(d.g.f)} <b>${hl(d.g.n)}</b>${sn}</div></a>`}).join('')+(out.length?'':'<p>Try a shorter word, like “tamponade” or “VTI”.</p>');
 }
 function go(h){if(location.hash.slice(1)===h){route();return}location.hash=h}
 function route(){const[s,p]=location.hash.slice(1).split('/'),g=by[s];if(g&&g!==cur)zoom=1;cur=g||null;q.value='';scrollTo(0,0);root.classList.toggle('wide',!!g);g?guide(g,+p):home()}
 const hh=()=>{const h=document.querySelector('header');root.style.setProperty('--hh',(getComputedStyle(h).position==='sticky'?h.offsetHeight:0)+'px')};
 function setTheme(){root.dataset.theme=theme;$('th').textContent=theme==='dark'?'Light mode':'Dark mode'}
-$('th').onclick=()=>{theme=theme==='dark'?'light':'dark';save('echo-theme',theme);setTheme();if(cur&&!q.value){const y=scrollY;guide(cur);scrollTo(0,y);guide.mark()}};
+$('th').onclick=()=>{theme=theme==='dark'?'light':'dark';save('echo-theme',theme);setTheme();hide();document.querySelectorAll('img[data-p]').forEach(i=>{i.dataset.n=0;i.style.visibility='';i.src=`img/${i.dataset.p}-${theme}.jpg?v=${V}`});if(cur&&!q.value){const y=scrollY;guide(cur);scrollTo(0,y);guide.mark()}};
 $('home').onclick=()=>go('');
 q.addEventListener('input',()=>{const v=q.value.trim();scrollTo(0,0);root.classList.toggle('wide',!v&&!!cur);if(v)search(v);else cur?guide(cur):home()});
 addEventListener('hashchange',route);addEventListener('resize',()=>{hh();guide.size&&guide.size()});
 addEventListener('scroll',()=>{$('up').hidden=scrollY<500;guide.mark&&guide.mark()},{passive:true});
 $('up').onclick=()=>scrollTo(0,0);
 m.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}});
+m.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)pick(b.dataset.k)});
+// a picture that fails to load gets two more tries, then an empty box instead of a broken picture sign
+m.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!i.dataset.p)return;const n=+(i.dataset.n||0)+1;i.dataset.n=n;if(n>2){i.style.visibility='hidden';return}setTimeout(()=>{i.src=`img/${i.dataset.p}-${theme}.jpg?v=${V}&n=${n}`},400*n)},true);
+// bigger preview beside the mouse, only where there is a real mouse and room for it
+const pv=$('pv');let pt=0;
+const hide=()=>{clearTimeout(pt);pv.hidden=true};
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  m.addEventListener('mouseover',e=>{const a=e.target.closest('.box a,.gs a,.hit,.new a');if(!a||innerWidth<900){hide();return}if(a.contains(e.relatedTarget))return;hide();
+    const s=a.getAttribute('href').slice(1).split('/')[0];if(!by[s])return;
+    pt=setTimeout(()=>{const tall=s==='pocket-cards',w=Math.min(tall?270:560,innerWidth*.42),h=w*(tall?665.2/340.2:H/W),r=a.getBoundingClientRect(),right=r.right+12+w<innerWidth;
+      pv.width=w;pv.onload=()=>{if(a.isConnected&&a.matches(':hover'))pv.hidden=false};
+      pv.style.width=w+'px';pv.style.left=(right?r.right+12:Math.max(8,r.left-w-12))+'px';pv.style.top=Math.max(8,Math.min(innerHeight-h-12,r.top+r.height/2-h/2))+'px';pv.src=`img/v-${s}-${theme}.jpg?v=${V}`;if(pv.complete&&pv.naturalWidth)pv.onload()},300)});
+  m.addEventListener('mouseleave',hide);addEventListener('scroll',hide,{passive:true});addEventListener('hashchange',hide)}
+$('band').innerHTML=FOLDERS.map(f=>`<i style="background:${f[2]}"></i>`).join('');
 setTheme();hh();route();
 }
 </script>
