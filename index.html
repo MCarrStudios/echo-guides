@@ -71,7 +71,7 @@ footer{max-width:1320px;margin:20px auto 0;padding:16px;border-top:1px solid var
 <main id="m"></main>
 <button id="up" type="button" aria-label="Back to top" hidden>↑ Top</button>
 <footer>For learning. Adults. Not reviewed by a lab yet. † means common teaching that was not checked against a source. Patient unstable? Call for help first.</footer>
-<script src="data.js?v=81e4c533fc"></script>
+<script src="data.js?v=9bd59246fc"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),q=$('q'),root=document.documentElement;
@@ -95,7 +95,7 @@ function guide(g,page){
   const np=g.g.reduce((a,b)=>a+b,0),word=g.s==='pocket-cards'?'Card':'Page';
   document.title=g.n+' (test)';
   const pocket=g.s==='pocket-cards';
-  m.innerHTML=`<div class="tools"><button type="button" id="bk">All guides</button><h2>${esc(g.n)}</h2><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zf">Fit</button><button type="button" id="zi" aria-label="Zoom in">+</button><a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-${theme}.pdf">Open PDF to print</a></div><p class="when">Last changed ${day(g.d)} (version ${g.v})</p>${np>1?`<nav class="pgs" aria-label="${word}s"><span>${word}</span>${Array.from({length:np},(_,i)=>`<button type="button" aria-label="${word} ${i+1}">${i+1}</button>`).join('')}</nav>`:''}<div class="scroll" id="sc">${g.g.map((n,k)=>`<div class="seg"><iframe title="${esc(g.n)}, part ${k+1}" scrolling="no" src="p/${g.s}-${theme}-${k+1}.html"></iframe></div>`).join('')}</div><p class="note">On a phone, turn it sideways or tap + to zoom.</p>`;
+  m.innerHTML=`<div class="tools"><button type="button" id="bk">All guides</button><h2>${esc(g.n)}</h2><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zf">Fit</button><button type="button" id="zi" aria-label="Zoom in">+</button><a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-${theme}.pdf">Color PDF</a><a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-gray.pdf">Black and white PDF</a></div><p class="when">Last changed ${day(g.d)} (version ${g.v})</p>${np>1?`<nav class="pgs" aria-label="${word}s"><span>${word}</span>${Array.from({length:np},(_,i)=>`<button type="button" aria-label="${word} ${i+1}">${i+1}</button>`).join('')}</nav>`:''}<div class="scroll" id="sc">${g.g.map((n,k)=>`<div class="seg"><iframe title="${esc(g.n)}, part ${k+1}" scrolling="no" src="p/${g.s}-${theme}-${k+1}.html"></iframe></div>`).join('')}</div><p class="note">On a phone, turn it sideways or tap + to zoom.</p>`;
   $('bk').onclick=()=>go('');
   const size=()=>{
     const box=$('sc');if(!box)return;const vw=box.clientWidth;
