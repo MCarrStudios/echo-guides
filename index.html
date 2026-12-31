@@ -144,7 +144,7 @@ img.th{width:84px;height:59px;object-fit:cover;object-position:top;border:1px so
 <img id="pv" alt="" hidden>
 <button id="up" type="button" aria-label="Back to top" hidden>↑ Top</button>
 <footer>For learning. Adults. Not reviewed by a lab yet. † means common teaching that was not checked against a source. Patient unstable? Call for help first.</footer>
-<script src="data.js?v=5e67f5a362"></script>
+<script src="data.js?v=11c2af2926"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),q=$('q'),root=document.documentElement;
@@ -155,7 +155,7 @@ let theme=load('echo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches
 const W=1122.52,H=793.7;
 const day=d=>{const[y,mo,a]=d.split('-');return'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[mo-1]+' '+ +a+', '+y};
 const link=s=>`<a href="#${s}">${esc(by[s].n)}</a>`;
-const V='5e67f5a362',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
+const V='11c2af2926',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
 const th=s=>pic('t',s,'th'),fname=Object.fromEntries(FOLDERS.map(f=>[f[0],f[1]]));
 let part='lv';
 const lst=k=>{try{const v=JSON.parse(load(k)||'[]');return Array.isArray(v)?v.filter((s,i)=>by[s]&&v.indexOf(s)===i):[]}catch(e){return[]}};
@@ -259,7 +259,8 @@ function guide(g,page){
   guide.mark=mark;guide.size=()=>{size();mark()};guide.size();
   if(page>1&&page<=np)jump(page-1);
 }
-const DN=GUIDES.map(g=>({g,name:g.n.toLowerCase(),low:g.t.map(t=>t.toLowerCase()),say:FINDER.flatMap(x=>x[1]).filter(r=>r[1]===g.s).map(r=>r[0].toLowerCase()).join(' ')}));
+const SAY={"shortness-of-breath":"sob dyspnea doe short of breath trouble breathing","chest-pain-and-raised-troponin":"elevated troponin high troponin cp nstemi acs acute mi old infarct new infarct","edema":"swelling swollen legs anasarca","syncope-and-collapse":"fainting passed out near syncope","palpitations-and-arrhythmia":"arrhythmias pvc pvcs vt svt irregular heartbeat","hypotension":"low blood pressure low bp shock","copd-and-hypoxia":"low oxygen hypoxemia desaturation cor pulmonale","cardiomegaly":"big heart enlarged heart enlarged cardiac silhouette","pre-op-echo":"preop preoperative before surgery cardiac clearance","ventricular-septal-defect":"vsd","pulmonary-hypertension":"phtn pht pulm htn","infective-endocarditis":"bacteremia positive blood cultures","stroke-work-up":"cva tia acute infarct subacute infarct","ekg-for-echo":"abnormal ecg abnormal ekg","prosthetic-valves-and-tavr":"post op tavr after tavr tavi","pericardial-effusion-and-tamponade":"eval for effusion","heart-failure-and-dilated-cardiomyopathy":"chf hfref systolic heart failure","diastolic-dysfunction":"hfpef diastolic heart failure","afib-and-flutter":"atrial fibrillation af"};
+const DN=GUIDES.map(g=>({g,name:g.n.toLowerCase(),low:g.t.map(t=>t.toLowerCase()),say:FINDER.flatMap(x=>x[1]).filter(r=>r[1]===g.s).map(r=>r[0].toLowerCase()).concat(SAY[g.s]||'').join(' ')}));
 const rxe=w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/['’′]/g,"['’′]"),pre=(w,f='i')=>new RegExp((/^[a-z0-9]/i.test(w)?'(?<![a-z0-9])':'')+rxe(w),f);
 function search(v){
   const ws=v.toLowerCase().split(/\s+/).filter(Boolean),full=ws.join(' '),rs=ws.map(w=>pre(w)),rg=ws.map(w=>pre(w,'g')),rf=pre(full),rfg=pre(full,'g'),out=[];
@@ -282,7 +283,7 @@ function go(h){if(location.hash.slice(1)===h){route();return}location.hash=h}
 let pr=null;const draw=p=>pr?pair(pr[0],pr[1],p===-1):cur?guide(cur,p):home();
 function route(){const[s,p]=location.hash.slice(1).split('/'),two=s.split('+'),g=by[two[0]];if(g&&g!==cur)zoom=1;cur=g||null;pr=g&&two.length>1?[two[0],by[two[1]]&&two[1]!==two[0]?two[1]:'']:null;q.value='';shut();scrollTo(0,0);root.classList.toggle('wide',!!g);draw(+p)}
 // suggestions under the search box
-const sg=$('sg'),SG=[...GUIDES.map(g=>({n:g.n,k:'Guide',w:wd(g.n),x:[],go:g.s})),...[...new Set(NUMS.map(i=>i.n.replace(/ [*†]$/,'')))].map(n=>{const l=NUMS.filter(i=>i.n.replace(/ [*†]$/,'')===n);return{n,k:'Numbers',w:wd(n),x:wd(l.map(i=>i.a).join(' '))}}),...[...new Set(NUMS.map(i=>i.sec))].map(n=>({n:n.replace(/ \(.*\)$/,''),k:'Numbers',w:wd(n.replace(/\(.*\)$/,'')),x:wd(NUMS.find(i=>i.sec===n).sa),sec:1})).filter(x=>!NUMS.some(i=>i.n===x.n)),...FINDER.flatMap(f=>f[1]).map(r=>({n:r[0],k:by[r[1]].n,w:wd(r[0]),x:[],go:r[1],f:1}))];
+const sg=$('sg'),SG=[...GUIDES.map(g=>({n:g.n,k:'Guide',w:wd(g.n),x:wd(SAY[g.s]||''),go:g.s})),...[...new Set(NUMS.map(i=>i.n.replace(/ [*†]$/,'')))].map(n=>{const l=NUMS.filter(i=>i.n.replace(/ [*†]$/,'')===n);return{n,k:'Numbers',w:wd(n),x:wd(l.map(i=>i.a).join(' '))}}),...[...new Set(NUMS.map(i=>i.sec))].map(n=>({n:n.replace(/ \(.*\)$/,''),k:'Numbers',w:wd(n.replace(/\(.*\)$/,'')),x:wd(NUMS.find(i=>i.sec===n).sa),sec:1})).filter(x=>!NUMS.some(i=>i.n===x.n)),...FINDER.flatMap(f=>f[1]).map(r=>({n:r[0],k:by[r[1]].n,w:wd(r[0]),x:[],go:r[1],f:1}))];
 let sl=[],si=-1;
 function shut(){sg.hidden=true;sl=[];si=-1;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')}
 function sug(v){
