@@ -61,7 +61,16 @@ footer{max-width:1320px;margin:20px auto 0;padding:16px;border-top:1px solid var
 .hp .ph{fill:none;stroke:transparent;stroke-width:70}.hp .pl0{fill:none;stroke:#111;stroke-width:34}.hp .pl{fill:none;stroke:#f2a33a;stroke-width:20}
 .vh{fill:transparent}.vd{fill:#ffd84d;stroke:#111;stroke-width:8}
 .heart text{font:800 62px "Helvetica Neue",Helvetica,Arial,sans-serif;text-anchor:middle;fill:#111;pointer-events:none}.heart .vt{font-size:44px}
-.heart .hp,.mus{transition:filter .15s}.heart[data-on] .hp:not(.on):not(:hover),.mus{filter:saturate(.45) brightness(1.06)}.hp.on path:not(.ph):not(.pl):not(.pl0){stroke-width:20}.hp.on .vd{stroke-width:18}.hp.on .pl0{stroke-width:50}.hp.on .pl{stroke-width:28}
+.hw{position:relative}.hn{position:absolute;top:0;right:0;width:33%;text-align:right;font-size:18px;font-weight:800;line-height:1.15;pointer-events:none}.hn small{display:block;font-size:14px;font-weight:600;color:var(--soft);margin-top:4px}.hn i{display:block;width:34px;height:6px;border-radius:3px;background:var(--c);margin:0 0 7px auto}
+.heart{overflow:visible;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.heart .hp{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .18s ease-out,filter .18s ease-out}.heart .hp path,.heart .vd{transition:stroke-width .18s ease-out}
+.heart[data-on] .hp:not(.on):not(.hov){filter:saturate(.72) brightness(1.04)}
+.hp.hov{filter:brightness(1.06) saturate(1.15) drop-shadow(0 8px 10px rgba(0,0,0,.4))}.hp.hov:not([data-k=peri]){transform:scale(1.03)}
+.hp.on{filter:saturate(1.35) drop-shadow(0 0 14px var(--c)) drop-shadow(0 10px 14px rgba(0,0,0,.45))}.hp.on:not([data-k=peri]){transform:scale(1.045)}
+.hp.on path:not(.ph):not(.pl):not(.pl0){stroke-width:13}.hp.on .vd{stroke-width:11}.hp.hov .vd,.hp.on .vd{fill:#ffcf1f}.hp.vv.hov{transform:scale(1.15)!important}.hp.vv.on{transform:scale(1.28)!important}
+.hp.on .pl0{stroke-width:46}.hp.on .pl{stroke-width:30}.hp.hov .pl0{stroke-width:42}.hp.hov .pl{stroke-width:26}.heart .hp:active:not([data-k=peri]){transform:scale(.98)!important}
+.hp.beat:not([data-k=peri]){animation:beat .55s ease-out}@keyframes beat{0%{transform:scale(1)}35%{transform:scale(1.1)}60%{transform:scale(1.02)}100%{transform:scale(1.045)}}.hp.vv.beat{animation-name:beatv}@keyframes beatv{0%{transform:scale(1)}35%{transform:scale(1.5)}60%{transform:scale(1.2)}100%{transform:scale(1.28)}}
+.pick button.hov{box-shadow:0 0 0 3px var(--ink)}
+@media(prefers-reduced-motion:reduce){.heart .hp,.heart .hp path,.heart .vd{transition:none}.hp.beat{animation:none!important}}
 .pick{display:flex;flex-wrap:wrap;gap:8px}
 .pick button{background:var(--c);color:#111;border-color:transparent;padding:0 13px}
 .pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--c);border-width:3px}
@@ -111,7 +120,7 @@ img.th{width:84px;height:59px;object-fit:cover;object-position:top;border:1px so
 <img id="pv" alt="" hidden>
 <button id="up" type="button" aria-label="Back to top" hidden>↑ Top</button>
 <footer>For learning. Adults. Not reviewed by a lab yet. † means common teaching that was not checked against a source. Patient unstable? Call for help first.</footer>
-<script src="data.js?v=e63a97eafd"></script>
+<script src="data.js?v=6f860fa4c1"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),q=$('q'),root=document.documentElement;
@@ -122,7 +131,7 @@ let theme=load('echo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches
 const W=1122.52,H=793.7;
 const day=d=>{const[y,mo,a]=d.split('-');return'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[mo-1]+' '+ +a+', '+y};
 const link=s=>`<a href="#${s}">${esc(by[s].n)}</a>`;
-const V='e63a97eafd',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
+const V='6f860fa4c1',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
 const th=s=>pic('t',s,'th'),fname=Object.fromEntries(FOLDERS.map(f=>[f[0],f[1]]));
 let part='lv';
 const lst=k=>{try{const v=JSON.parse(load(k)||'[]');return Array.isArray(v)?v.filter((s,i)=>by[s]&&v.indexOf(s)===i):[]}catch(e){return[]}};
@@ -151,12 +160,16 @@ function home(){
   const find=FINDER.map(([t,r])=>`<section class="box k"><h3>${esc(t)}</h3>${r.map(([a,s])=>`<a href="#${s}"><span>${esc(a)}</span><b>${esc(by[s].n)}</b>${badge(by[s].f)}</a>`).join('')}</section>`).join('');
   const most=MOST.map(([s,c])=>`<a style="--c:${c}" href="#${s}">${pic('m',s,'',1)}<span>${esc(by[s].n)}</span></a>`).join('');
   const news=NEWS.map(x=>`<h3>${day(x.d)}</h3>`+(x.text||[]).map(t=>`<p>${esc(t)}</p>`).join('')+(x.add?`<p><b>New guides:</b> ${x.add.map(link).join(', ')}</p>`:'')+(x.upd?`<p><b>Updated guides:</b> ${x.upd.map(link).join(', ')}</p>`:'')).join('');
-  m.innerHTML=`<div id="mine"></div><h2>Most used</h2><nav class="most" aria-label="Most used guides">${most}</nav><h2>Pick a part of the heart</h2><section class="hero"><div>${HEART}</div><div><div class="pick" role="group" aria-label="Parts of the heart">${PARTS.map(([k,n,c])=>`<button type="button" data-k="${k}" style="--c:${c}">${n}</button>`).join('')}</div><div id="gs" aria-live="polite"></div></div></section><details class="new"><summary>What’s new (last change ${day(NEWS[0].d)})</summary><div>${news}</div></details><h2>All guides</h2><div class="cols">${folders}</div><h2>Which guide do I open?</h2><div class="cols">${find}</div>`;
+  m.innerHTML=`<div id="mine"></div><h2>Most used</h2><nav class="most" aria-label="Most used guides">${most}</nav><h2>Pick a part of the heart</h2><section class="hero"><div class="hw">${HEART}<div class="hn" id="hn" aria-hidden="true"></div></div><div><div class="pick" role="group" aria-label="Parts of the heart">${PARTS.map(([k,n,c])=>`<button type="button" data-k="${k}" style="--c:${c}">${n}</button>`).join('')}</div><div id="gs" aria-live="polite"></div></div></section><details class="new"><summary>What’s new (last change ${day(NEWS[0].d)})</summary><div>${news}</div></details><h2>All guides</h2><div class="cols">${folders}</div><h2>Which guide do I open?</h2><div class="cols">${find}</div>`;
   mine();pick(part);
 }
+const hname=k=>{const p=PARTS.find(p=>p[0]===k),e=$('hn');e.style.setProperty('--c',p[2]);e.innerHTML=`<i></i>${esc(p[1])}<small>${p[3].length} guides</small>`};
+let hv='';
+function hover(k){if(k===hv||!$('hn'))return;hv=k;m.querySelectorAll('.hero [data-k]').forEach(e=>e.classList.toggle('hov',e.dataset.k===k&&!e.classList.contains('on')));hname(k||part)}
+function beat(k){m.querySelectorAll('.hp').forEach(e=>{e.classList.remove('beat','hov');if(e.dataset.k===k){e.getBoundingClientRect();e.classList.add('beat')}})}
 function pick(k){
   const p=PARTS.find(x=>x[0]===k);if(!p||!$('gs'))return;part=k;
-  m.querySelector('.heart').dataset.on=k;m.querySelectorAll('.hp').forEach(e=>e.classList.toggle('on',e.dataset.k===k));
+  m.querySelector('.heart').dataset.on=k;m.querySelectorAll('.hp').forEach(e=>{const on=e.dataset.k===k;e.classList.toggle('on',on);e.classList.toggle('vv','mv av tv pv'.includes(e.dataset.k));e.style.setProperty('--c',PARTS.find(p=>p[0]===e.dataset.k)[2])});hname(k);
   m.querySelectorAll('.pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
   $('gs').innerHTML=`<h3>${p[1]}</h3><div class="gs">${p[3].map(s=>`<a href="#${s}">${th(s)}<span>${esc(by[s].n)}</span></a>`).join('')}</div>`;
 }
@@ -217,7 +230,9 @@ addEventListener('hashchange',route);addEventListener('resize',()=>{hh();guide.s
 addEventListener('scroll',()=>{$('up').hidden=scrollY<500;guide.mark&&guide.mark()},{passive:true});
 $('up').onclick=()=>scrollTo(0,0);
 m.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}});
-m.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)pick(b.dataset.k)});
+m.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){pick(b.dataset.k);beat(b.dataset.k)}});
+m.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'){const b=e.target.closest('.hero [data-k]');hover(b?b.dataset.k:'')}});
+m.addEventListener('pointerleave',()=>hover(''));
 // a picture that fails to load gets two more tries, then an empty box instead of a broken picture sign
 m.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!i.dataset.p)return;const n=+(i.dataset.n||0)+1;i.dataset.n=n;if(n>2){i.style.visibility='hidden';return}setTimeout(()=>{i.src=`img/${i.dataset.p}-${theme}.jpg?v=${V}&n=${n}`},400*n)},true);
 // bigger preview beside the mouse, only where there is a real mouse and room for it
