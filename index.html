@@ -43,8 +43,21 @@ mark{background:#ffd84d;color:#111;border-radius:3px}
 iframe{border:0;display:block;transform-origin:0 0}
 .note,footer{color:var(--soft);font-size:14px}
 footer{max-width:1320px;margin:20px auto 0;padding:16px;border-top:1px solid var(--line)}
-@media(max-width:600px){.top{padding:8px 12px}h1{flex:1}#q{order:3;flex-basis:100%}main{padding:12px}.tools h2{order:-1;flex-basis:100%}header{position:static}}
-@media print{header,.test,.tools,footer{display:none}}
+.most{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.most a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:68px;padding:8px 10px;border-radius:10px;color:#111;font-weight:800;font-size:18px;line-height:1.2;text-decoration:none;border:2px solid transparent}
+.most a:hover{border-color:var(--ink)}
+.new{margin:14px 0 0;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+.new summary{padding:10px 12px;min-height:44px;cursor:pointer;font-weight:700}
+.new div{padding:0 12px 12px}.new h3{font-size:16px;margin:10px 0 4px}.new p{margin:4px 0}.new a{color:inherit}
+.when{color:var(--soft);font-size:15px;margin:-4px 0 10px}
+.pgs{position:sticky;top:var(--hh,0px);z-index:4;display:flex;gap:6px;align-items:center;overflow-x:auto;background:var(--bg);padding:6px 3px;margin-bottom:6px;font-weight:700}
+.pgs button{flex:none;min-width:44px;padding:0 10px}
+.pgs button[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#up{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 2px 8px #0005}
+#up[hidden]{display:none}
+@media(max-width:1000px){.most{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.most{grid-template-columns:repeat(2,1fr)}.most a{font-size:16px;min-height:60px}.top{padding:8px 12px}h1{flex:1}#q{order:3;flex-basis:100%}main{padding:12px}.tools h2{order:-1;flex-basis:100%}header{position:static}}
+@media print{header,.test,.tools,.pgs,#up,footer{display:none}}
 </style>
 </head>
 <body>
@@ -55,8 +68,9 @@ footer{max-width:1320px;margin:20px auto 0;padding:16px;border-top:1px solid var
 <button id="th" type="button">Dark</button>
 </div></header>
 <main id="m"></main>
+<button id="up" type="button" aria-label="Back to top" hidden>↑ Top</button>
 <footer>For learning. Adults. Not reviewed by a lab yet. † means common teaching that was not checked against a source. Patient unstable? Call for help first.</footer>
-<script src="data.js"></script>
+<script src="data.js?v=2b2d58e680"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),q=$('q'),root=document.documentElement;
@@ -65,24 +79,39 @@ const col=Object.fromEntries(FOLDERS.map(f=>[f[0],f[2]])),by=Object.fromEntries(
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 let theme=load('echo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),zoom=1,cur=null;
 const W=1122.52,H=793.7;
+const day=d=>{const[y,mo,a]=d.split('-');return'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[mo-1]+' '+ +a+', '+y};
+const link=s=>`<a href="#${s}">${esc(by[s].n)}</a>`;
 const badge=n=>`<i class="n" style="background:${col[n]}">${n}</i>`;
 function home(){
   document.title='Echo guides (test)';
   const folders=FOLDERS.map(([n,t,c])=>{const l=GUIDES.filter(g=>g.f===n);return l.length?`<section class="box"><h3 style="background:${c}">${n}. ${esc(t)}</h3>${l.map(g=>`<a href="#${g.s}">${esc(g.n)}</a>`).join('')}</section>`:''}).join('');
   const find=FINDER.map(([t,r])=>`<section class="box k"><h3>${esc(t)}</h3>${r.map(([a,s])=>`<a href="#${s}"><span>${esc(a)}</span><b>${esc(by[s].n)}</b>${badge(by[s].f)}</a>`).join('')}</section>`).join('');
-  m.innerHTML=`<h2>All guides</h2><div class="cols">${folders}</div><h2>Which guide do I open?</h2><div class="cols">${find}</div>`;
+  const most=MOST.map(([s,c])=>`<a style="background:${c}" href="#${s}">${esc(by[s].n)}</a>`).join('');
+  const news=NEWS.map(x=>`<h3>${day(x.d)}</h3>`+(x.text||[]).map(t=>`<p>${esc(t)}</p>`).join('')+(x.add?`<p><b>New guides:</b> ${x.add.map(link).join(', ')}</p>`:'')+(x.upd?`<p><b>Updated guides:</b> ${x.upd.map(link).join(', ')}</p>`:'')).join('');
+  m.innerHTML=`<h2>Most used</h2><nav class="most" aria-label="Most used guides">${most}</nav><details class="new"><summary>What’s new (last change ${day(NEWS[0].d)})</summary><div>${news}</div></details><h2>All guides</h2><div class="cols">${folders}</div><h2>Which guide do I open?</h2><div class="cols">${find}</div>`;
 }
-function guide(g){
+function guide(g,page){
+  const np=g.g.reduce((a,b)=>a+b,0),word=g.s==='pocket-cards'?'Card':'Page';
   document.title=g.n+' (test)';
   const pocket=g.s==='pocket-cards';
-  m.innerHTML=`<div class="tools"><button type="button" id="bk">All guides</button><h2>${esc(g.n)}</h2><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zf">Fit</button><button type="button" id="zi" aria-label="Zoom in">+</button><a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-${theme}.pdf">Open PDF to print</a></div><div class="scroll" id="sc">${g.g.map((n,k)=>`<div class="seg"><iframe title="${esc(g.n)}, part ${k+1}" scrolling="no" src="p/${g.s}-${theme}-${k+1}.html"></iframe></div>`).join('')}</div><p class="note">On a phone, turn it sideways or tap + to zoom.</p>`;
+  m.innerHTML=`<div class="tools"><button type="button" id="bk">All guides</button><h2>${esc(g.n)}</h2><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zf">Fit</button><button type="button" id="zi" aria-label="Zoom in">+</button><a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-${theme}.pdf">Open PDF to print</a></div><p class="when">Last changed ${day(g.d)} (version ${g.v})</p>${np>1?`<nav class="pgs" aria-label="${word}s"><span>${word}</span>${Array.from({length:np},(_,i)=>`<button type="button" aria-label="${word} ${i+1}">${i+1}</button>`).join('')}</nav>`:''}<div class="scroll" id="sc">${g.g.map((n,k)=>`<div class="seg"><iframe title="${esc(g.n)}, part ${k+1}" scrolling="no" src="p/${g.s}-${theme}-${k+1}.html"></iframe></div>`).join('')}</div><p class="note">On a phone, turn it sideways or tap + to zoom.</p>`;
   $('bk').onclick=()=>go('');
   const size=()=>{
     const box=$('sc');if(!box)return;const vw=box.clientWidth;
     box.querySelectorAll('.seg').forEach((d,k)=>{const f=d.firstChild,n=g.g[k],w=pocket?340.2:W,h=(pocket?665.2:H)*n,s=(pocket?Math.min(vw,460):vw)/w*zoom;
       f.style.width=w+'px';f.style.height=h+'px';f.style.transform=`scale(${s})`;d.style.width=w*s+'px';d.style.height=h*s+'px';d.style.margin=pocket?'0 auto':''})};
   $('zo').onclick=()=>{zoom=Math.max(.5,zoom/1.25);size()};$('zi').onclick=()=>{zoom=Math.min(5,zoom*1.25);size()};$('zf').onclick=()=>{zoom=1;size()};
-  guide.size=size;size();
+  const bar=m.querySelector('.pgs'),btn=bar?[...bar.children].slice(1):[];
+  const tops=()=>[...m.querySelectorAll('.seg')].flatMap((d,k)=>{const r=d.getBoundingClientRect(),n=g.g[k];return Array.from({length:n},(_,i)=>r.top+scrollY+r.height*i/n)});
+  const under=()=>(getComputedStyle(document.querySelector('header')).position==='sticky'?document.querySelector('header').offsetHeight:0)+(bar?bar.offsetHeight:0);
+  let now=-1;
+  const mark=()=>{if(!bar||!bar.isConnected)return;const ts=tops(),y=scrollY+under()+Math.min(innerHeight*.35,(m.querySelector('.seg').offsetHeight/g.g[0])*.4);let i=0;ts.forEach((v,k)=>{if(v<=y)i=k});if(scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-2&&want>i)i=want;
+    if(i===now)return;now=i;btn.forEach((b,k)=>k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));bar.scrollLeft=btn[i].offsetLeft-bar.offsetLeft-bar.clientWidth/2};
+  let want=-1;
+  const jump=i=>{want=i;scrollTo(0,tops()[i]-under()-4);mark()};
+  btn.forEach((b,i)=>b.onclick=()=>{history.replaceState(null,'','#'+g.s+'/'+(i+1));jump(i)});
+  guide.mark=mark;guide.size=()=>{size();mark()};guide.size();
+  if(page>1&&page<=np)jump(page-1);
 }
 const DN=GUIDES.map(g=>({g,name:g.n.toLowerCase(),low:g.t.map(t=>t.toLowerCase()),say:FINDER.flatMap(x=>x[1]).filter(r=>r[1]===g.s).map(r=>r[0].toLowerCase()).join(' ')}));
 const rxe=w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),pre=(w,f='i')=>new RegExp((/^[a-z0-9]/i.test(w)?'(?<![a-z0-9])':'')+rxe(w),f);
@@ -99,17 +128,20 @@ function search(v){
   document.title='Search (test)';
   const rx=new RegExp('('+ws.map(w=>pre(w).source).join('|')+')','gi');
   const hl=t=>t.split(rx).map((x,i)=>i%2?`<mark>${esc(x)}</mark>`:esc(x)).join('');
-  m.innerHTML=`<h2>${out.length} ${out.length===1?'guide':'guides'} found</h2>`+out.slice(0,40).map(({d,pg})=>{let sn='';if(pg>=0){const t=d.g.t[pg];let i=d.low[pg].search(rf);if(i<0)i=d.low[pg].search(rs[0]);if(i<0)i=0;sn=`<p>Page ${pg+1}: …${hl(t.slice(Math.max(0,i-60),i+130))}…</p>`}return`<a class="hit" href="#${d.g.s}">${badge(d.g.f)} <b>${hl(d.g.n)}</b>${sn}</a>`}).join('')+(out.length?'':'<p>Try a shorter word, like “tamponade” or “VTI”.</p>');
+  m.innerHTML=`<h2>${out.length} ${out.length===1?'guide':'guides'} found</h2>`+out.slice(0,40).map(({d,pg})=>{let sn='';if(pg>=0){const t=d.g.t[pg];let i=d.low[pg].search(rf);if(i<0)i=d.low[pg].search(rs[0]);if(i<0)i=0;sn=`<p>Page ${pg+1}: …${hl(t.slice(Math.max(0,i-60),i+130))}…</p>`}return`<a class="hit" href="#${d.g.s}${pg>0?'/'+(pg+1):''}">${badge(d.g.f)} <b>${hl(d.g.n)}</b>${sn}</a>`}).join('')+(out.length?'':'<p>Try a shorter word, like “tamponade” or “VTI”.</p>');
 }
 function go(h){if(location.hash.slice(1)===h){route();return}location.hash=h}
-function route(){const g=by[location.hash.slice(1)];if(g&&g!==cur)zoom=1;cur=g||null;q.value='';g?guide(g):home();scrollTo(0,0)}
+function route(){const[s,p]=location.hash.slice(1).split('/'),g=by[s];if(g&&g!==cur)zoom=1;cur=g||null;q.value='';scrollTo(0,0);g?guide(g,+p):home()}
+const hh=()=>{const h=document.querySelector('header');root.style.setProperty('--hh',(getComputedStyle(h).position==='sticky'?h.offsetHeight:0)+'px')};
 function setTheme(){root.dataset.theme=theme;$('th').textContent=theme==='dark'?'Light':'Dark'}
-$('th').onclick=()=>{theme=theme==='dark'?'light':'dark';save('echo-theme',theme);setTheme();if(cur&&!q.value)guide(cur)};
+$('th').onclick=()=>{theme=theme==='dark'?'light':'dark';save('echo-theme',theme);setTheme();if(cur&&!q.value){const y=scrollY;guide(cur);scrollTo(0,y);guide.mark()}};
 $('home').onclick=()=>go('');
-q.addEventListener('input',()=>{const v=q.value.trim();if(v)search(v);else cur?guide(cur):home()});
-addEventListener('hashchange',route);addEventListener('resize',()=>guide.size&&guide.size());
+q.addEventListener('input',()=>{const v=q.value.trim();scrollTo(0,0);if(v)search(v);else cur?guide(cur):home()});
+addEventListener('hashchange',route);addEventListener('resize',()=>{hh();guide.size&&guide.size()});
+addEventListener('scroll',()=>{$('up').hidden=scrollY<500;guide.mark&&guide.mark()},{passive:true});
+$('up').onclick=()=>scrollTo(0,0);
 m.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}});
-setTheme();route();
+setTheme();hh();route();
 }
 </script>
 </body>
