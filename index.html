@@ -144,7 +144,7 @@ img.th{width:84px;height:59px;object-fit:cover;object-position:top;border:1px so
 <img id="pv" alt="" hidden>
 <button id="up" type="button" aria-label="Back to top" hidden>↑ Top</button>
 <footer>For learning. Adults. Not reviewed by a lab yet. † means common teaching that was not checked against a source. Patient unstable? Call for help first.</footer>
-<script src="data.js?v=db0150f8d4"></script>
+<script src="data.js?v=e27d9d57e4"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),q=$('q'),root=document.documentElement;
@@ -155,7 +155,7 @@ let theme=load('echo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches
 const W=1122.52,H=793.7;
 const day=d=>{const[y,mo,a]=d.split('-');return'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[mo-1]+' '+ +a+', '+y};
 const link=s=>`<a href="#${s}">${esc(by[s].n)}</a>`;
-const V='db0150f8d4',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
+const V='e27d9d57e4',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
 const th=s=>pic('t',s,'th'),fname=Object.fromEntries(FOLDERS.map(f=>[f[0],f[1]]));
 let part='lv';
 const lst=k=>{try{const v=JSON.parse(load(k)||'[]');return Array.isArray(v)?v.filter((s,i)=>by[s]&&v.indexOf(s)===i):[]}catch(e){return[]}};
