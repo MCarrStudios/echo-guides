@@ -71,6 +71,20 @@ footer{max-width:1320px;margin:20px auto 0;padding:16px;border-top:1px solid var
 .hp.beat:not([data-k=peri]){animation:beat .55s ease-out}@keyframes beat{0%{transform:scale(1)}35%{transform:scale(1.1)}60%{transform:scale(1.02)}100%{transform:scale(1.045)}}.hp.vv.beat{animation-name:beatv}@keyframes beatv{0%{transform:scale(1)}35%{transform:scale(1.5)}60%{transform:scale(1.2)}100%{transform:scale(1.28)}}
 .pick button.hov{box-shadow:0 0 0 3px var(--ink)}
 @media(prefers-reduced-motion:reduce){.heart .hp,.heart .hp path,.heart .vd{transition:none}.hp.beat{animation:none!important}}
+.fw{display:none;pointer-events:none}.flow .fw{display:block}.fw path{fill:none;stroke-linecap:round;stroke-dasharray:.1 64;stroke-width:25}.fw .w{stroke:#fff;stroke-width:36}.fw .b{stroke:#0a3f9c}.fw .r{stroke:#c4001d}
+.flow .fw .in{animation:fin .9s linear infinite}.flow .fw .fi{animation:ffi 3s linear infinite}.flow .fw .ej{animation:fej 3s linear infinite}
+@keyframes fin{to{stroke-dashoffset:-64}}
+@keyframes ffi{0%{opacity:0;stroke-dashoffset:0}4%{opacity:1}54%{opacity:1}58%{opacity:0;stroke-dashoffset:-224}100%{opacity:0;stroke-dashoffset:-224}}
+@keyframes fej{0%,60%{opacity:0;stroke-dashoffset:0}63%{opacity:1}94%{opacity:1}97%{opacity:0;stroke-dashoffset:-256}100%{opacity:0;stroke-dashoffset:-256}}
+.flow .hp[data-k=mv] .vd,.flow .hp[data-k=tv] .vd,.fc .c1 i{animation:vfi 3s linear infinite}.flow .hp[data-k=av] .vd,.flow .hp[data-k=pv] .vd,.fc .c2 i{animation:vej 3s linear infinite}
+@keyframes vfi{0%{fill:#ffd84d;background:transparent}3%,55%{fill:#4fe07f;background:#4fe07f}58%,100%{fill:#ffd84d;background:transparent}}
+@keyframes vej{0%,60%{fill:#ffd84d;background:transparent}63%,94%{fill:#4fe07f;background:#4fe07f}97%,100%{fill:#ffd84d;background:transparent}}
+.fb{display:flex;margin:12px auto 0}.fb[aria-pressed=true]{background:var(--ink);color:var(--bg)}.fc{display:none;font-size:15px;line-height:1.35;margin-top:10px}.flow .fc{display:block}.fc p{margin:0 0 5px;display:flex;gap:8px;align-items:flex-start}.fc i{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);margin-top:2px}.fc .d i{border-color:#fff;outline:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.flow .fw path,.flow .hp .vd,.fc i{animation:none!important}}
+.hr{grid-column:2}#hs{grid-column:1/-1;border-top:1.5px solid var(--line);padding-top:14px}#hs h3{margin:0 0 2px;font-size:20px}#hs h4{margin:14px 0 6px;font-size:17px}#hs>p,.hsn{margin:4px 0 0;color:var(--soft);font-size:14px;line-height:1.35}.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:12px 26px}.hi b.t{font-size:16px}.hi small.u{color:var(--soft);font-size:14px}.hi .nr:first-of-type{margin-top:4px}.hi .nr>span{font-size:17px}.hf{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:14px}.hf a{color:inherit;font-weight:700;padding:8px 0}.jn{display:none}
+.sw{position:relative;flex:1 1 240px;display:flex}#sg{position:absolute;top:calc(100% + 4px);left:0;width:min(560px,100%);z-index:20;margin:0;padding:4px;list-style:none;background:var(--card);border:2px solid var(--ink);border-radius:10px;box-shadow:0 10px 30px #0006}#sg[hidden]{display:none}#sg li{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 10px;border-radius:6px;cursor:pointer;line-height:1.2}#sg li span{flex:1}#sg li small{color:var(--soft);font-size:14px;text-align:right}#sg li[aria-selected=true],#sg li:hover{background:var(--hover);box-shadow:inset 4px 0 0 #1a73e8}#sg b{font-weight:800}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pane{border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}.pt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border-top:7px solid var(--c)}.pt select{flex:1 1 220px;min-height:44px;font:inherit;font-weight:800;font-size:17px;padding:0 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.pt button{padding:0 12px}.pp{display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-weight:700}.pp button{min-width:40px;padding:0 8px}.pp button[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.ps{overflow-x:auto;overflow-y:scroll;border-top:1px solid var(--line);overscroll-behavior:contain}.pe{padding:14px}
+@media(max-width:899px){.sbs{display:none!important}.pair{grid-template-columns:1fr}}
 .pick{display:flex;flex-wrap:wrap;gap:8px}
 .pick button{background:var(--c);color:#111;border-color:transparent;padding:0 13px}
 .pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--c);border-width:3px}
@@ -104,7 +118,7 @@ img.th{width:84px;height:59px;object-fit:cover;object-position:top;border:1px so
 #up[hidden]{display:none}
 @media(min-width:601px){.wide main,.wide .top{max-width:none;padding-left:10px;padding-right:10px}}
 @media(max-width:1000px){.most{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:600px){.most{grid-template-columns:repeat(2,1fr)}.most a{font-size:16px}.hero{grid-template-columns:1fr;padding:12px;gap:14px}.hero>div+div{display:flex;flex-direction:column-reverse;gap:16px}.hero h3{margin-top:0}.heart{max-width:340px;margin:auto}.gs{grid-template-columns:1fr}.hit{grid-template-columns:84px 1fr;gap:10px}.hit img.th{width:84px;height:59px}.logo{width:36px;height:36px}.top{padding:8px 12px}h1{flex:1}#q{order:3;flex-basis:100%}main{padding:12px}.tools h2{order:-1;flex-basis:100%}header{position:static}}
+@media(max-width:600px){.most{grid-template-columns:repeat(2,1fr)}.most a{font-size:16px}.hero{grid-template-columns:1fr;padding:12px;gap:14px}.hr{display:contents}#gs{order:1}#hs{order:2;grid-column:1}.pick{order:3}.jn{display:flex;margin:0 0 10px}#hs h3{scroll-margin-top:10px}.hero h3{margin-top:0}.heart{max-width:340px;margin:auto}.gs{grid-template-columns:1fr}.hit{grid-template-columns:84px 1fr;gap:10px}.hit img.th{width:84px;height:59px}.logo{width:36px;height:36px}.top{padding:8px 12px}h1{flex:1}.sw{order:3;flex-basis:100%}main{padding:12px}.tools h2{order:-1;flex-basis:100%}header{position:static}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{header,.test,.tools,.pgs,#up,footer{display:none}}
 </style>
@@ -113,14 +127,14 @@ img.th{width:84px;height:59px;object-fit:cover;object-position:top;border:1px so
 <div class="test">TEST VERSION. Not for clinical use. Follow your own lab’s policy.</div>
 <header><div class="top">
 <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3L3 34c11 13.500 31 13.500 42 0z" fill="#101418" stroke="#8fcff2" stroke-width="2.500" stroke-linejoin="round"/><path d="M24 38C15 31.500 12.500 27.500 12.500 23.800c0-3.300 2.500-5.600 5.300-5.600 2.600 0 4.800 1.500 6.200 4 1.400-2.500 3.600-4 6.200-4 2.800 0 5.300 2.300 5.300 5.600 0 3.700-2.500 7.700-11.500 14.200z" fill="#f5695f"/><path d="M14 27h6l2-4 3.500 8 2-4H34" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><h1><button id="home" type="button">Echo guides</button></h1>
-<input id="q" type="search" placeholder="Search: a word, number or finding" aria-label="Search the guides" autocomplete="off">
+<div class="sw"><input id="q" type="search" placeholder="Search: a word, number or finding" aria-label="Search the guides" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sg" aria-autocomplete="list"><ul id="sg" role="listbox" aria-label="Suggestions" hidden></ul></div>
 <button id="th" type="button">Dark mode</button>
 </div><div class="band" id="band"></div></header>
 <main id="m"></main>
 <img id="pv" alt="" hidden>
 <button id="up" type="button" aria-label="Back to top" hidden>↑ Top</button>
 <footer>For learning. Adults. Not reviewed by a lab yet. † means common teaching that was not checked against a source. Patient unstable? Call for help first.</footer>
-<script src="data.js?v=6f860fa4c1"></script>
+<script src="data.js?v=a3c2097d71"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),q=$('q'),root=document.documentElement;
@@ -131,7 +145,7 @@ let theme=load('echo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches
 const W=1122.52,H=793.7;
 const day=d=>{const[y,mo,a]=d.split('-');return'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[mo-1]+' '+ +a+', '+y};
 const link=s=>`<a href="#${s}">${esc(by[s].n)}</a>`;
-const V='6f860fa4c1',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
+const V='a3c2097d71',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
 const th=s=>pic('t',s,'th'),fname=Object.fromEntries(FOLDERS.map(f=>[f[0],f[1]]));
 let part='lv';
 const lst=k=>{try{const v=JSON.parse(load(k)||'[]');return Array.isArray(v)?v.filter((s,i)=>by[s]&&v.indexOf(s)===i):[]}catch(e){return[]}};
@@ -153,6 +167,17 @@ const MF={M:'Men',F:'Women'};
 const nrow=r=>`<div class="nr">${r.x?`<b>${MF[r.x]||esc(r.x)}</b>`:''}${r.c.map(([k,h,x])=>`<span class="${k||'q'}" style="flex-grow:${Math.max(1,h.length)}">${h.length===1?`<small>${esc(h[0])}</small>`:'<small>&nbsp;</small>'}${esc(x)}</span>`).join('')}</div>`;
 const ncard=i=>`<article class="nu"><h3>${esc(i.n)} <small>${esc(i.u)}${i.u?' · ':''}${esc(i.sec)}</small></h3>${i.r.map(nrow).join('')}${i.notes.map(n=>`<p>${esc(n)}</p>`).join('')}<p class="go"><a href="#echo-sheet/${i.pg}">Echo sheet, page ${i.pg}</a><a href="#measurement-guide-with-diagrams/${i.m}">How to measure it</a>${i.src?`<span>Source: ${esc(i.src)}</span>`:''}</p></article>`;
 const nbox=(l,all)=>l.length?`<section class="nq"><h2>Quick numbers</h2><p>Adults. From the Echo sheet, test version ${by['echo-sheet'].v}. No single number decides how severe it is.</p>${(all?l:l.slice(0,3)).map(ncard).join('')}${l.length>3&&!all?`<button type="button" id="mo">Show all ${l.length} matches</button>`:''}</section>`:'';
+// numbers for each part of the heart
+const SECS={lv:['Left ventricle'],la:['Left atrium','Diastolic function'],rv:['Right ventricle','Pulmonary pressure'],ra:['Right atrial pressure','Right atrium'],mv:['Mitral stenosis (rheumatic)','Mitral regurgitation','MVR stenosis','MVR regurgitation (P½T normal)'],av:['Aortic stenosis','Aortic regurgitation','AVR stenosis (surgical)','TAVR: change from baseline'],tv:['Tricuspid stenosis','Tricuspid regurgitation','TVR: suggests stenosis'],pv:['Pulmonic stenosis','Pulmonic regurgitation','PVR: possible obstruction'],ao:['Aorta'],pa:['Main pulmonary artery','Pulmonary pressure'],peri:[]};
+const KEY={'Left ventricle':['LVEF','LVIDd','IVSd / LVPWd','GLS'],'Left atrium':1,'Diastolic function':['Reduced e′','Increased E/e′'],'Right ventricle':['RV basal diameter','TAPSE'],'Pulmonary pressure':1,'Right atrial pressure':1,'Right atrium':1,'Mitral stenosis (rheumatic)':['MVA','Mean gradient'],'Mitral regurgitation':['Vena contracta','EROA'],'Aortic stenosis':['Peak velocity','Mean gradient','AVA','Velocity ratio (DI)'],'Aortic regurgitation':['Vena contracta','EROA'],'Tricuspid stenosis':['Mean gradient','TVA, continuity'],'Tricuspid regurgitation':['Vena contracta','EROA'],'Pulmonic stenosis':1,'Pulmonic regurgitation':['Reg. fraction','Jet / annulus width'],'Aorta':['Aortic root','Ascending aorta'],'Main pulmonary artery':1};
+const pnums=k=>SECS[k].flatMap(s=>NUMS.filter(i=>i.sec===s)),isKey=i=>KEY[i.sec]===1||!!KEY[i.sec]&&KEY[i.sec].includes(i.n);
+function heartNums(k,all){
+  const e=$('hs'),l=pnums(k),sh=all?l:l.filter(isKey);if(!e)return;
+  if(!l.length){e.innerHTML='<h3>Numbers</h3><p>The Echo sheet has no graded numbers for this part. The guides above cover what to look for.</p>';return}
+  e.innerHTML=`<h3 tabindex="-1">${sh.length<l.length?'Key numbers':'Numbers'}</h3><p>Adults. From the Echo sheet, test version ${by['echo-sheet'].v}. No single number decides how severe it is.</p>`+SECS[k].map(s=>{const it=sh.filter(i=>i.sec===s);if(!it.length)return'';
+    const ns=[...new Set(it.flatMap(i=>i.notes))].map(n=>{const w=it.filter(i=>i.notes.includes(n));return/^[*†]/.test(n)||w.length===it.length?n:w.map(i=>i.n.replace(/ [*†]$/,'')).join(', ')+': '+n}),src=[...new Set(it.map(i=>i.src).filter(Boolean))];
+    return`<h4>${esc(s)}</h4><div class="hg">${it.map(i=>`<div class="hi"><b class="t">${esc(i.n)}</b> <small class="u">${esc(i.u)}</small>${i.r.map(nrow).join('')}</div>`).join('')}</div>${ns.map(n=>`<p class="hsn">${esc(n)}</p>`).join('')}${src.length?`<p class="hsn">Source: ${esc(src.join('; '))}</p>`:''}`}).join('')+`<div class="hf">${sh.length<l.length?`<button type="button" id="ha">Show all ${l.length} numbers</button>`:''}<a href="#echo-sheet/${l[0].pg}">Echo sheet, page ${l[0].pg}</a><a href="#measurement-guide-with-diagrams/${l[0].m}">How to measure them</a></div>`;
+  if($('ha'))$('ha').onclick=()=>{heartNums(k,true);e.querySelector('h3').focus({preventScroll:true})}}
 const badge=n=>`<i class="n" style="background:${col[n]}">${n}</i>`;
 function home(){
   document.title='Echo guides (test)';
@@ -160,10 +185,12 @@ function home(){
   const find=FINDER.map(([t,r])=>`<section class="box k"><h3>${esc(t)}</h3>${r.map(([a,s])=>`<a href="#${s}"><span>${esc(a)}</span><b>${esc(by[s].n)}</b>${badge(by[s].f)}</a>`).join('')}</section>`).join('');
   const most=MOST.map(([s,c])=>`<a style="--c:${c}" href="#${s}">${pic('m',s,'',1)}<span>${esc(by[s].n)}</span></a>`).join('');
   const news=NEWS.map(x=>`<h3>${day(x.d)}</h3>`+(x.text||[]).map(t=>`<p>${esc(t)}</p>`).join('')+(x.add?`<p><b>New guides:</b> ${x.add.map(link).join(', ')}</p>`:'')+(x.upd?`<p><b>Updated guides:</b> ${x.upd.map(link).join(', ')}</p>`:'')).join('');
-  m.innerHTML=`<div id="mine"></div><h2>Most used</h2><nav class="most" aria-label="Most used guides">${most}</nav><h2>Pick a part of the heart</h2><section class="hero"><div class="hw">${HEART}<div class="hn" id="hn" aria-hidden="true"></div></div><div><div class="pick" role="group" aria-label="Parts of the heart">${PARTS.map(([k,n,c])=>`<button type="button" data-k="${k}" style="--c:${c}">${n}</button>`).join('')}</div><div id="gs" aria-live="polite"></div></div></section><details class="new"><summary>What’s new (last change ${day(NEWS[0].d)})</summary><div>${news}</div></details><h2>All guides</h2><div class="cols">${folders}</div><h2>Which guide do I open?</h2><div class="cols">${find}</div>`;
+  m.innerHTML=`<div id="mine"></div><h2>Most used</h2><nav class="most" aria-label="Most used guides">${most}</nav><h2>Pick a part of the heart</h2><section class="hero"><div class="hw">${HEART}<div class="hn" id="hn" aria-hidden="true"></div><button type="button" class="fb" id="fl"></button><div class="fc"><p class="c1"><i></i><span><b>Filling:</b> mitral and tricuspid valves open</span></p><p class="c2"><i></i><span><b>Squeezing:</b> aortic and pulmonic valves open</span></p><p class="d"><i style="background:#0a3f9c"></i>Blue: low oxygen, going to the lungs</p><p class="d"><i style="background:#c4001d"></i>Red: high oxygen, going to the body</p><p>Green means open. Slowed down, and simplified.</p></div></div><div class="hr"><div class="pick" role="group" aria-label="Parts of the heart">${PARTS.map(([k,n,c])=>`<button type="button" data-k="${k}" style="--c:${c}">${n}</button>`).join('')}</div><div id="gs" aria-live="polite"></div></div><div id="hs"></div></section><details class="new"><summary>What’s new (last change ${day(NEWS[0].d)})</summary><div>${news}</div></details><h2>All guides</h2><div class="cols">${folders}</div><h2>Which guide do I open?</h2><div class="cols">${find}</div>`;
   mine();pick(part);
+  const fl=()=>{m.querySelector('.hw').classList.toggle('flow',flow);$('fl').textContent=flow?'Stop blood flow':'Show blood flow';$('fl').setAttribute('aria-pressed',flow)};fl();$('fl').onclick=()=>{flow=!flow;fl()};
 }
-const hname=k=>{const p=PARTS.find(p=>p[0]===k),e=$('hn');e.style.setProperty('--c',p[2]);e.innerHTML=`<i></i>${esc(p[1])}<small>${p[3].length} guides</small>`};
+let flow=false;
+const hname=k=>{const p=PARTS.find(p=>p[0]===k),e=$('hn');e.style.setProperty('--c',p[2]);e.innerHTML=`<i></i>${esc(p[1])}<small>${p[3].length} guides</small>${pnums(k).length?`<small>${pnums(k).length} numbers</small>`:''}`};
 let hv='';
 function hover(k){if(k===hv||!$('hn'))return;hv=k;m.querySelectorAll('.hero [data-k]').forEach(e=>e.classList.toggle('hov',e.dataset.k===k&&!e.classList.contains('on')));hname(k||part)}
 function beat(k){m.querySelectorAll('.hp').forEach(e=>{e.classList.remove('beat','hov');if(e.dataset.k===k){e.getBoundingClientRect();e.classList.add('beat')}})}
@@ -171,16 +198,38 @@ function pick(k){
   const p=PARTS.find(x=>x[0]===k);if(!p||!$('gs'))return;part=k;
   m.querySelector('.heart').dataset.on=k;m.querySelectorAll('.hp').forEach(e=>{const on=e.dataset.k===k;e.classList.toggle('on',on);e.classList.toggle('vv','mv av tv pv'.includes(e.dataset.k));e.style.setProperty('--c',PARTS.find(p=>p[0]===e.dataset.k)[2])});hname(k);
   m.querySelectorAll('.pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
-  $('gs').innerHTML=`<h3>${p[1]}</h3><div class="gs">${p[3].map(s=>`<a href="#${s}">${th(s)}<span>${esc(by[s].n)}</span></a>`).join('')}</div>`;
+  $('gs').innerHTML=`<h3>${p[1]}</h3>${pnums(k).length?'<button type="button" class="jn" id="jn">See the numbers ↓</button>':''}<div class="gs">${p[3].map(s=>`<a href="#${s}">${th(s)}<span>${esc(by[s].n)}</span></a>`).join('')}</div>`;
+  if($('jn'))$('jn').onclick=()=>$('hs').scrollIntoView();heartNums(k);
+}
+const seen=s=>{rec=[s,...rec.filter(x=>x!==s)].slice(0,6);save('echo-recent',JSON.stringify(rec))};
+// two guides next to each other, each with its own scrolling, pages and zoom
+const opts=s=>(s?'':'<option value="">Pick a guide</option>')+FOLDERS.map(([n,t])=>{const l=GUIDES.filter(g=>g.f===n);return l.length?`<optgroup label="${n}. ${esc(t)}">${l.map(g=>`<option value="${g.s}"${g.s===s?' selected':''}>${esc(g.n)}</option>`).join('')}</optgroup>`:''}).join('');
+function pair(a,b,keep){
+  document.title='Side by side (test)';const ss=[a,b];if(!keep)ss.forEach(s=>s&&seen(s));
+  m.innerHTML=`<div class="tools"><button type="button" id="bk">All guides</button><h2>Side by side</h2></div><div class="pair">${ss.map((s,k)=>{const g=by[s];if(!g)return`<section class="pane" aria-label="Second guide"><div class="pt" style="--c:var(--line)"><select aria-label="Pick the second guide">${opts('')}</select><button type="button" class="cx">Close</button></div><div class="ps pe"><h3 style="margin-top:0">Pick the second guide</h3><p>Use the list above, or one of these related guides:</p><div class="gs">${REL[a].map(r=>`<a href="#${a}+${r}">${th(r)}<span>${esc(by[r].n)}</span></a>`).join('')}</div></div></section>`;
+    const np=g.g.reduce((x,y)=>x+y,0);return`<section class="pane" aria-label="${esc(g.n)}"><div class="pt" style="--c:${col[g.f]}"><select aria-label="${k?'Second':'First'} guide">${opts(s)}</select>${np>1?`<span class="pp">${s==='pocket-cards'?'Card':'Page'} ${Array.from({length:np},(_,i)=>`<button type="button" aria-label="Page ${i+1}">${i+1}</button>`).join('')}</span>`:''}<button type="button" class="zz" data-z=".8" aria-label="Zoom out">−</button><button type="button" class="zz" data-z="1.25" aria-label="Zoom in">+</button><button type="button" class="cx" aria-label="Close ${esc(g.n)}">Close</button></div><div class="ps">${g.g.map((n,i)=>`<div class="seg"><iframe title="${esc(g.n)}, part ${i+1}" scrolling="no" src="p/${s}-${theme}-${i+1}.html"></iframe></div>`).join('')}</div></section>`}).join('')}</div>`;
+  $('bk').onclick=()=>go('');
+  const P=[...m.querySelectorAll('.pane')].map((el,k)=>{const g=by[ss[k]],o=ss[1-k],box=el.querySelector('.ps'),pk=ss[k]==='pocket-cards';let z=1;
+    el.querySelector('select').onchange=e=>{const v=e.target.value;if(!v)return;go(v===o?ss[1]+'+'+ss[0]:k?ss[0]+'+'+v:v+'+'+ss[1])};
+    el.querySelector('.cx').onclick=()=>go(o||a);
+    const btn=[...el.querySelectorAll('.pp button')],segs=[...el.querySelectorAll('.seg')];
+    const tops=()=>segs.flatMap((d,i)=>Array.from({length:g.g[i]},(_,j)=>d.offsetTop-segs[0].offsetTop+d.offsetHeight*j/g.g[i]));
+    const mark=()=>{if(!g)return;const y=box.scrollTop+box.clientHeight*.35;let n=0;tops().forEach((v,i)=>{if(v<=y)n=i});if(box.scrollTop>0&&box.scrollTop+box.clientHeight>=box.scrollHeight-2)n=btn.length-1;btn.forEach((b,i)=>i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
+    const size=()=>{const st=innerWidth<900;box.style.height=st?'70vh':Math.max(320,innerHeight-(box.getBoundingClientRect().top+scrollY)-14)+'px';if(!g)return;box.style.overflowX=z>1?'auto':'hidden';const f0=box.scrollTop/(box.scrollHeight||1),vw=box.clientWidth;
+      segs.forEach((d,i)=>{const f=d.firstChild,w=pk?340.2:W,h=(pk?665.2:H)*g.g[i],s=(pk?Math.min(vw,460):vw)/w*z;f.style.width=w+'px';f.style.height=h+'px';f.style.transform=`scale(${s})`;d.style.width=w*s+'px';d.style.height=h*s+'px';d.style.margin=pk?'0 auto':''});box.scrollTop=f0*box.scrollHeight;mark()};
+    btn.forEach((b,i)=>b.onclick=()=>{box.scrollTop=tops()[i];mark()});
+    el.querySelectorAll('.zz').forEach(b=>b.onclick=()=>{z=Math.max(.5,Math.min(5,z*b.dataset.z));size()});
+    box.addEventListener('scroll',mark,{passive:true});return size});
+  guide.mark=()=>{};guide.size=()=>{if(m.querySelector('.pair'))P.forEach(f=>f())};guide.size();guide.size();
 }
 function guide(g,page){
   const np=g.g.reduce((a,b)=>a+b,0),word=g.s==='pocket-cards'?'Card':'Page';
   document.title=g.n+' (test)';
   const pocket=g.s==='pocket-cards';
-  m.innerHTML=`<button type="button" class="strip" id="fs" style="--c:${col[g.f]};background:${col[g.f]}">${ICON[g.f]}<span>${g.f}. ${esc(fname[g.f])}</span></button><div class="tools"><button type="button" id="bk">All guides</button><h2>${esc(g.n)}</h2><button type="button" class="star" id="st"></button><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zf">Fit</button><button type="button" id="zi" aria-label="Zoom in">+</button><a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-${theme}.pdf">Color PDF</a><a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-gray.pdf">Black and white PDF</a></div><p class="when">Last changed ${day(g.d)} (version ${g.v})</p>${np>1?`<nav class="pgs" aria-label="${word}s"><span>${word}</span>${Array.from({length:np},(_,i)=>`<button type="button" aria-label="${word} ${i+1}">${i+1}</button>`).join('')}</nav>`:''}<div class="scroll" id="sc">${g.g.map((n,k)=>`<div class="seg"><iframe title="${esc(g.n)}, part ${k+1}" scrolling="no" src="p/${g.s}-${theme}-${k+1}.html"></iframe></div>`).join('')}</div><p class="note">On a phone, turn it sideways or tap + to zoom.</p><section class="rel"><h2>Related guides</h2>${tiles(REL[g.s])}</section>`;
+  m.innerHTML=`<button type="button" class="strip" id="fs" style="--c:${col[g.f]};background:${col[g.f]}">${ICON[g.f]}<span>${g.f}. ${esc(fname[g.f])}</span></button><div class="tools"><button type="button" id="bk">All guides</button><h2>${esc(g.n)}</h2><button type="button" class="star" id="st"></button><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zf">Fit</button><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" class="sbs" id="sb">Side by side</button><a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-${theme}.pdf">Color PDF</a><a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-gray.pdf">Black and white PDF</a></div><p class="when">Last changed ${day(g.d)} (version ${g.v})</p>${np>1?`<nav class="pgs" aria-label="${word}s"><span>${word}</span>${Array.from({length:np},(_,i)=>`<button type="button" aria-label="${word} ${i+1}">${i+1}</button>`).join('')}</nav>`:''}<div class="scroll" id="sc">${g.g.map((n,k)=>`<div class="seg"><iframe title="${esc(g.n)}, part ${k+1}" scrolling="no" src="p/${g.s}-${theme}-${k+1}.html"></iframe></div>`).join('')}</div><p class="note">On a phone, turn it sideways or tap + to zoom.</p><section class="rel"><h2>Related guides</h2>${tiles(REL[g.s])}</section>`;
   const st=()=>{const on=favs.includes(g.s),b=$('st');b.innerHTML=STAR+(on?'Saved':'Save');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Remove from favorites':'Save to favorites')};st();
   $('st').onclick=()=>{favs=lst('echo-favs').length||!favs.length?lst('echo-favs'):favs;favs=favs.includes(g.s)?favs.filter(s=>s!==g.s):[...favs,g.s];save('echo-favs',JSON.stringify(favs));st()};
-  rec=[g.s,...rec.filter(s=>s!==g.s)].slice(0,6);save('echo-recent',JSON.stringify(rec));
+  seen(g.s);$('sb').onclick=()=>go(g.s+'+');
   $('bk').onclick=()=>go('');
   $('fs').onclick=()=>{const n='f'+g.f;go('');setTimeout(()=>{const e=$(n);e&&e.scrollIntoView()},60)};
   const size=()=>{
@@ -220,12 +269,31 @@ function search(v){
   if($('mo'))$('mo').onclick=()=>{$('nb').innerHTML=nbox(nl,true)};
 }
 function go(h){if(location.hash.slice(1)===h){route();return}location.hash=h}
-function route(){const[s,p]=location.hash.slice(1).split('/'),g=by[s];if(g&&g!==cur)zoom=1;cur=g||null;q.value='';scrollTo(0,0);root.classList.toggle('wide',!!g);g?guide(g,+p):home()}
+let pr=null;const draw=p=>pr?pair(pr[0],pr[1],p===-1):cur?guide(cur,p):home();
+function route(){const[s,p]=location.hash.slice(1).split('/'),two=s.split('+'),g=by[two[0]];if(g&&g!==cur)zoom=1;cur=g||null;pr=g&&two.length>1?[two[0],by[two[1]]&&two[1]!==two[0]?two[1]:'']:null;q.value='';shut();scrollTo(0,0);root.classList.toggle('wide',!!g);draw(+p)}
+// suggestions under the search box
+const sg=$('sg'),SG=[...GUIDES.map(g=>({n:g.n,k:'Guide',w:wd(g.n),x:[],go:g.s})),...[...new Set(NUMS.map(i=>i.n.replace(/ [*†]$/,'')))].map(n=>{const l=NUMS.filter(i=>i.n.replace(/ [*†]$/,'')===n);return{n,k:'Numbers',w:wd(n),x:wd(l.map(i=>i.a).join(' '))}}),...[...new Set(NUMS.map(i=>i.sec))].map(n=>({n:n.replace(/ \(.*\)$/,''),k:'Numbers',w:wd(n.replace(/\(.*\)$/,'')),x:wd(NUMS.find(i=>i.sec===n).sa),sec:1})).filter(x=>!NUMS.some(i=>i.n===x.n)),...FINDER.flatMap(f=>f[1]).map(r=>({n:r[0],k:by[r[1]].n,w:wd(r[0]),x:[],go:r[1],f:1}))];
+let sl=[],si=-1;
+function shut(){sg.hidden=true;sl=[];si=-1;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')}
+function sug(v){
+  const ws=wd(v),f=ws.join(' ');if(!ws.length||SG.some(s=>s.k==='Numbers'&&!s.sec&&s.w.join(' ')===f)){shut();return}
+  const L=SG.map((s,i)=>{const all=ws.every(w=>s.w.some(x=>x.startsWith(w))),al=!all&&ws.every(w=>s.w.some(x=>x.startsWith(w))||s.x.some(x=>w.length<3?x===w:x.startsWith(w)));if(!all&&!al)return null;return{s,o:(s.w.join(' ').startsWith(f)?0:all?10:20)+(s.f?6:0)+(s.sec?3:0)+i/1000}}).filter(Boolean).sort((a,b)=>a.o-b.o).map(x=>x.s);
+  const g=L.filter(s=>s.k!=='Numbers'),n=L.filter(s=>s.k==='Numbers'),nn=Math.min(n.length,Math.max(3,7-g.length)),keep=new Set([...g.slice(0,7-nn),...n.slice(0,nn)]);
+  sl=L.filter(s=>keep.has(s));if(!sl.length){shut();return}
+  si=-1;const rx=new RegExp('((?<![a-z0-9])(?:'+v.trim().split(/\s+/).map(rxe).join('|')+'))','gi');
+  sg.innerHTML=sl.map((s,i)=>`<li id="so${i}" role="option" aria-selected="false" data-i="${i}"><span>${s.n.split(rx).map((x,j)=>j%2?`<b>${esc(x)}</b>`:esc(x)).join('')}</span><small>${esc(s.f?'Opens '+s.k:s.k)}</small></li>`).join('');
+  sg.hidden=false;q.setAttribute('aria-expanded','true');q.removeAttribute('aria-activedescendant')}
+function take(i){const s=sl[i];if(!s)return;shut();if(s.go){q.blur();go(s.go)}else{q.value=s.n;root.classList.remove('wide');search(s.n);scrollTo(0,0);shut()}}
+sg.addEventListener('pointerdown',e=>e.preventDefault());sg.addEventListener('mousedown',e=>e.preventDefault());
+sg.addEventListener('click',e=>{const l=e.target.closest('li');if(l)take(+l.dataset.i)});
+q.addEventListener('blur',shut);
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){if(si>=0){e.preventDefault();take(si)}else shut();return}if(sg.hidden)return;
+  if(e.key==='Escape'){e.preventDefault();shut()}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=sl.length;si=e.key==='ArrowDown'?(si+1)%n:(si<=0?n:si)-1;[...sg.children].forEach((l,i)=>l.setAttribute('aria-selected',i===si));q.setAttribute('aria-activedescendant','so'+si)}});
 const hh=()=>{const h=document.querySelector('header');root.style.setProperty('--hh',(getComputedStyle(h).position==='sticky'?h.offsetHeight:0)+'px')};
 function setTheme(){root.dataset.theme=theme;$('th').textContent=theme==='dark'?'Light mode':'Dark mode'}
-$('th').onclick=()=>{theme=theme==='dark'?'light':'dark';save('echo-theme',theme);setTheme();hide();document.querySelectorAll('img[data-p]').forEach(i=>{i.dataset.n=0;i.style.visibility='';i.src=`img/${i.dataset.p}-${theme}.jpg?v=${V}`});if(cur&&!q.value){const y=scrollY;guide(cur);scrollTo(0,y);guide.mark()}};
+$('th').onclick=()=>{theme=theme==='dark'?'light':'dark';save('echo-theme',theme);setTheme();hide();document.querySelectorAll('img[data-p]').forEach(i=>{i.dataset.n=0;i.style.visibility='';i.src=`img/${i.dataset.p}-${theme}.jpg?v=${V}`});if(cur&&!q.value){const y=scrollY,ys=[...m.querySelectorAll('.ps')].map(e=>e.scrollTop);draw(pr?-1:undefined);scrollTo(0,y);guide.mark();m.querySelectorAll('.ps').forEach((e,i)=>e.scrollTop=ys[i]||0)}};
 $('home').onclick=()=>go('');
-q.addEventListener('input',()=>{const v=q.value.trim();scrollTo(0,0);root.classList.toggle('wide',!v&&!!cur);if(v)search(v);else cur?guide(cur):home()});
+q.addEventListener('input',()=>{const v=q.value.trim();scrollTo(0,0);root.classList.toggle('wide',!v&&!!cur);if(v){search(v);sug(v)}else{shut();draw(pr?-1:undefined)}});
 addEventListener('hashchange',route);addEventListener('resize',()=>{hh();guide.size&&guide.size()});
 addEventListener('scroll',()=>{$('up').hidden=scrollY<500;guide.mark&&guide.mark()},{passive:true});
 $('up').onclick=()=>scrollTo(0,0);
@@ -240,7 +308,7 @@ const pv=$('pv');let pt=0;
 const hide=()=>{clearTimeout(pt);pv.hidden=true};
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
   m.addEventListener('mouseover',e=>{const a=e.target.closest('.box a,.gs a,.hit,.new a');if(!a||innerWidth<900){hide();return}if(a.contains(e.relatedTarget))return;hide();
-    const s=a.getAttribute('href').slice(1).split('/')[0];if(!by[s])return;
+    const s=a.getAttribute('href').slice(1).split('/')[0].split('+').pop();if(!by[s])return;
     pt=setTimeout(()=>{const tall=s==='pocket-cards',w=Math.min(tall?270:560,innerWidth*.42),h=w*(tall?665.2/340.2:H/W),r=a.getBoundingClientRect(),right=r.right+12+w<innerWidth;
       pv.width=w;pv.onload=()=>{if(a.isConnected&&a.matches(':hover'))pv.hidden=false};
       pv.style.width=w+'px';pv.style.left=(right?r.right+12:Math.max(8,r.left-w-12))+'px';pv.style.top=Math.max(8,Math.min(innerHeight-h-12,r.top+r.height/2-h/2))+'px';pv.src=`img/v-${s}-${theme}.jpg?v=${V}`;if(pv.complete&&pv.naturalWidth)pv.onload()},300)});
