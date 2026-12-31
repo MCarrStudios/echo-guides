@@ -55,6 +55,7 @@ footer{max-width:1320px;margin:20px auto 0;padding:16px;border-top:1px solid var
 .pgs button[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #up{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 2px 8px #0005}
 #up[hidden]{display:none}
+@media(min-width:601px){.wide main,.wide .top{max-width:none;padding-left:10px;padding-right:10px}}
 @media(max-width:1000px){.most{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.most{grid-template-columns:repeat(2,1fr)}.most a{font-size:16px;min-height:60px}.top{padding:8px 12px}h1{flex:1}#q{order:3;flex-basis:100%}main{padding:12px}.tools h2{order:-1;flex-basis:100%}header{position:static}}
 @media print{header,.test,.tools,.pgs,#up,footer{display:none}}
@@ -70,7 +71,7 @@ footer{max-width:1320px;margin:20px auto 0;padding:16px;border-top:1px solid var
 <main id="m"></main>
 <button id="up" type="button" aria-label="Back to top" hidden>↑ Top</button>
 <footer>For learning. Adults. Not reviewed by a lab yet. † means common teaching that was not checked against a source. Patient unstable? Call for help first.</footer>
-<script src="data.js?v=2b2d58e680"></script>
+<script src="data.js?v=81e4c533fc"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),q=$('q'),root=document.documentElement;
@@ -131,12 +132,12 @@ function search(v){
   m.innerHTML=`<h2>${out.length} ${out.length===1?'guide':'guides'} found</h2>`+out.slice(0,40).map(({d,pg})=>{let sn='';if(pg>=0){const t=d.g.t[pg];let i=d.low[pg].search(rf);if(i<0)i=d.low[pg].search(rs[0]);if(i<0)i=0;sn=`<p>Page ${pg+1}: …${hl(t.slice(Math.max(0,i-60),i+130))}…</p>`}return`<a class="hit" href="#${d.g.s}${pg>0?'/'+(pg+1):''}">${badge(d.g.f)} <b>${hl(d.g.n)}</b>${sn}</a>`}).join('')+(out.length?'':'<p>Try a shorter word, like “tamponade” or “VTI”.</p>');
 }
 function go(h){if(location.hash.slice(1)===h){route();return}location.hash=h}
-function route(){const[s,p]=location.hash.slice(1).split('/'),g=by[s];if(g&&g!==cur)zoom=1;cur=g||null;q.value='';scrollTo(0,0);g?guide(g,+p):home()}
+function route(){const[s,p]=location.hash.slice(1).split('/'),g=by[s];if(g&&g!==cur)zoom=1;cur=g||null;q.value='';scrollTo(0,0);root.classList.toggle('wide',!!g);g?guide(g,+p):home()}
 const hh=()=>{const h=document.querySelector('header');root.style.setProperty('--hh',(getComputedStyle(h).position==='sticky'?h.offsetHeight:0)+'px')};
 function setTheme(){root.dataset.theme=theme;$('th').textContent=theme==='dark'?'Light':'Dark'}
 $('th').onclick=()=>{theme=theme==='dark'?'light':'dark';save('echo-theme',theme);setTheme();if(cur&&!q.value){const y=scrollY;guide(cur);scrollTo(0,y);guide.mark()}};
 $('home').onclick=()=>go('');
-q.addEventListener('input',()=>{const v=q.value.trim();scrollTo(0,0);if(v)search(v);else cur?guide(cur):home()});
+q.addEventListener('input',()=>{const v=q.value.trim();scrollTo(0,0);root.classList.toggle('wide',!v&&!!cur);if(v)search(v);else cur?guide(cur):home()});
 addEventListener('hashchange',route);addEventListener('resize',()=>{hh();guide.size&&guide.size()});
 addEventListener('scroll',()=>{$('up').hidden=scrollY<500;guide.mark&&guide.mark()},{passive:true});
 $('up').onclick=()=>scrollTo(0,0);
