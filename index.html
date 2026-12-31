@@ -130,7 +130,7 @@ img.th{width:84px;height:59px;object-fit:cover;object-position:top;border:1px so
 @media(max-width:760px){h1{flex:1}.sw{order:3;flex-basis:100%}}
 @media(max-width:600px){.top>button{font-size:14px;padding:0 6px}#th{min-width:88px}#vw{min-width:92px}h1{font-size:19px}.top{gap:8px}}
 @media print{header,.test,.tools,.pgs,#up,footer{display:none}}
-</style>
+.nu p.olb,p.hsn.olb{border-left:4px solid #15919c;padding-left:8px;font-weight:700;color:inherit}</style>
 </head>
 <body>
 <div class="test">TEST VERSION. Not for clinical use. Follow your own lab’s policy.</div>
@@ -144,7 +144,7 @@ img.th{width:84px;height:59px;object-fit:cover;object-position:top;border:1px so
 <img id="pv" alt="" hidden>
 <button id="up" type="button" aria-label="Back to top" hidden>↑ Top</button>
 <footer>For learning. Adults. Not reviewed by a lab yet. † means common teaching that was not checked against a source. Patient unstable? Call for help first.</footer>
-<script src="data.js?v=57edb76974"></script>
+<script src="data.js?v=68ad46df6f"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),q=$('q'),root=document.documentElement;
@@ -155,7 +155,7 @@ let theme=load('echo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches
 const W=1122.52,H=793.7;
 const day=d=>{const[y,mo,a]=d.split('-');return'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[mo-1]+' '+ +a+', '+y};
 const link=s=>`<a href="#${s}">${esc(by[s].n)}</a>`;
-const V='57edb76974',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
+const V='68ad46df6f',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
 const th=s=>pic('t',s,'th'),fname=Object.fromEntries(FOLDERS.map(f=>[f[0],f[1]]));
 let part='lv';
 const lst=k=>{try{const v=JSON.parse(load(k)||'[]');return Array.isArray(v)?v.filter((s,i)=>by[s]&&v.indexOf(s)===i):[]}catch(e){return[]}};
@@ -175,7 +175,7 @@ function numbers(v){
   return out.sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
 const MF={M:'Men',F:'Women'};
 const nrow=r=>`<div class="nr">${r.x?`<b>${MF[r.x]||esc(r.x)}</b>`:''}${r.c.map(([k,h,x])=>`<span class="${k||'q'}" style="flex-grow:${Math.max(1,h.length)}">${h.length===1?`<small>${esc(h[0])}</small>`:'<small>&nbsp;</small>'}${esc(x)}</span>`).join('')}</div>`;
-const ncard=i=>`<article class="nu"><h3>${esc(i.n)} <small>${esc(i.u)}${i.u?' · ':''}${esc(i.sec)}</small></h3>${i.r.map(nrow).join('')}${i.notes.map(n=>`<p>${esc(n)}</p>`).join('')}<p class="go"><a href="#echo-sheet/${i.pg}">Echo sheet, page ${i.pg}</a><a href="#measurement-guide-with-diagrams/${i.m}">How to measure it</a>${i.src?`<span>Source: ${esc(i.src)}</span>`:''}</p></article>`;
+const ncard=i=>`<article class="nu"><h3>${esc(i.n)} <small>${esc(i.u)}${i.u?' · ':''}${esc(i.sec)}</small></h3>${i.r.map(nrow).join('')}${i.notes.map(n=>`<p${n.startsWith('Our lab:')?' class="olb"':''}>${esc(n)}</p>`).join('')}<p class="go"><a href="#echo-sheet/${i.pg}">Echo sheet, page ${i.pg}</a><a href="#measurement-guide-with-diagrams/${i.m}">How to measure it</a>${i.src?`<span>Source: ${esc(i.src)}</span>`:''}</p></article>`;
 const nbox=(l,all)=>l.length?`<section class="nq"><h2>Quick numbers</h2><p>Adults. From the Echo sheet, test version ${by['echo-sheet'].v}. No single number decides how severe it is.</p>${(all?l:l.slice(0,3)).map(ncard).join('')}${l.length>3&&!all?`<button type="button" id="mo">Show all ${l.length} matches</button>`:''}</section>`:'';
 // numbers for each part of the heart
 const SECS={lv:['Left ventricle'],la:['Left atrium','Diastolic function'],rv:['Right ventricle','Pulmonary pressure'],ra:['Right atrial pressure','Right atrium'],mv:['Mitral stenosis (rheumatic)','Mitral regurgitation','MVR stenosis','MVR regurgitation (P½T normal)'],av:['Aortic stenosis','Aortic regurgitation','AVR stenosis (surgical)','TAVR: change from baseline'],tv:['Tricuspid stenosis','Tricuspid regurgitation','TVR: suggests stenosis'],pv:['Pulmonic stenosis','Pulmonic regurgitation','PVR: possible obstruction'],ao:['Aorta'],pa:['Main pulmonary artery','Pulmonary pressure'],peri:[]};
@@ -189,7 +189,7 @@ function heartNums(k,all){
   if(!numsOn){e.innerHTML=hd;$('hb').onclick=()=>setNums(true);return}
   e.innerHTML=hd+`<p>Adults. From the Echo sheet, test version ${by['echo-sheet'].v}. No single number decides how severe it is.</p>`+SECS[k].map(s=>{const it=sh.filter(i=>i.sec===s);if(!it.length)return'';
     const ns=[...new Set(it.flatMap(i=>i.notes))].map(n=>{const w=it.filter(i=>i.notes.includes(n));return/^[*†]/.test(n)||w.length===it.length?n:w.map(i=>i.n.replace(/ [*†]$/,'')).join(', ')+': '+n}),src=[...new Set(it.map(i=>i.src).filter(Boolean))];
-    return`<h4>${esc(s)}</h4><div class="hg">${it.map(i=>`<div class="hi"><b class="t">${esc(i.n)}</b> <small class="u">${esc(i.u)}</small>${i.r.map(nrow).join('')}</div>`).join('')}</div>${ns.map(n=>`<p class="hsn">${esc(n)}</p>`).join('')}${src.length?`<p class="hsn">Source: ${esc(src.join('; '))}</p>`:''}`}).join('')+`<div class="hf">${sh.length<l.length?`<button type="button" id="ha">Show all ${l.length} numbers</button>`:''}<a href="#echo-sheet/${l[0].pg}">Echo sheet, page ${l[0].pg}</a><a href="#measurement-guide-with-diagrams/${l[0].m}">How to measure them</a></div>`;
+    return`<h4>${esc(s)}</h4><div class="hg">${it.map(i=>`<div class="hi"><b class="t">${esc(i.n)}</b> <small class="u">${esc(i.u)}</small>${i.r.map(nrow).join('')}</div>`).join('')}</div>${ns.map(n=>`<p class="hsn${n.startsWith('Our lab:')?' olb':''}">${esc(n)}</p>`).join('')}${src.length?`<p class="hsn">Source: ${esc(src.join('; '))}</p>`:''}`}).join('')+`<div class="hf">${sh.length<l.length?`<button type="button" id="ha">Show all ${l.length} numbers</button>`:''}<a href="#echo-sheet/${l[0].pg}">Echo sheet, page ${l[0].pg}</a><a href="#measurement-guide-with-diagrams/${l[0].m}">How to measure them</a></div>`;
   $('hb').onclick=()=>setNums(false);
   if($('ha'))$('ha').onclick=()=>{heartNums(k,true);e.querySelector('h3').focus({preventScroll:true})}}
 const badge=n=>`<i class="n" style="background:${col[n]}">${n}</i>`;
