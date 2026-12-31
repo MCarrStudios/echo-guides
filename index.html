@@ -6,7 +6,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22logo%22%20viewBox%3D%220%200%2048%2048%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M24%203L3%2034c11%2013.500%2031%2013.500%2042%200z%22%20fill%3D%22%23101418%22%20stroke%3D%22%238fcff2%22%20stroke-width%3D%222.500%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M24%2038C15%2031.500%2012.500%2027.500%2012.500%2023.800c0-3.300%202.500-5.600%205.300-5.600%202.600%200%204.800%201.500%206.200%204%201.400-2.500%203.600-4%206.200-4%202.800%200%205.300%202.300%205.300%205.600%200%203.700-2.500%207.700-11.500%2014.200z%22%20fill%3D%22%23f5695f%22/%3E%3Cpath%20d%3D%22M14%2027h6l2-4%203.500%208%202-4H34%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
 <meta name="robots" content="noindex,nofollow">
 <title>Echo guides (test)</title>
-<script>{let t=null;try{t=localStorage.getItem('echo-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}</script>
+<script>{let t=null;try{t=localStorage.getItem('echo-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');let w=null;try{w=localStorage.getItem('echo-view')}catch(e){}document.documentElement.dataset.view=w==='simple'?'simple':'full'}</script>
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#101418;--soft:#55606b;--line:#c9d0d6;--card:#fff;--hover:#eef3f7;--bar:#101418;--barink:#fff}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0f1216;--ink:#f1f4f6;--soft:#aab4bd;--line:#3b444c;--card:#171c21;--hover:#232a31;--bar:#000;--barink:#fff}
@@ -120,6 +120,20 @@ img.th{width:84px;height:59px;object-fit:cover;object-position:top;border:1px so
 @media(max-width:1000px){.most{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.most{grid-template-columns:repeat(2,1fr)}.most a{font-size:16px}.hero{grid-template-columns:1fr;padding:12px;gap:14px}.hr{display:contents}#gs{order:1}#hs{order:2;grid-column:1}.pick{order:3}.jn{display:flex;margin:0 0 10px}#hs h3{scroll-margin-top:10px}.hero h3{margin-top:0}.heart{max-width:340px;margin:auto}.gs{grid-template-columns:1fr}.hit{grid-template-columns:84px 1fr;gap:10px}.hit img.th{width:84px;height:59px}.logo{width:36px;height:36px}.top{padding:8px 12px}h1{flex:1}.sw{order:3;flex-basis:100%}main{padding:12px}.tools h2{order:-1;flex-basis:100%}header{position:static}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root[data-view=simple] .hero,:root[data-view=simple] .hh,:root[data-view=simple] .band,:root[data-view=simple] .ic,:root[data-view=simple] .strip svg,:root[data-view=simple] img.th,:root[data-view=simple] .most img,:root[data-view=simple] #pv,:root[data-view=simple] .logo{display:none}
+:root[data-view=simple] *{animation:none!important;transition:none!important}
+:root[data-view=simple] .box:not(.k) a,:root[data-view=simple] .gs a,:root[data-view=simple] .hit{grid-template-columns:1fr}
+:root[data-view=simple] .box:not(.k) a{padding:9px 12px}
+:root[data-view=simple] .gs a{padding:8px 12px;min-height:44px;background:var(--card)}
+:root[data-view=simple] .most{gap:8px}
+:root[data-view=simple] .most a{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;font-size:16px;font-weight:700}
+:root[data-view=simple] .most span{min-height:44px;padding:6px 8px}
+:root[data-view=simple] .most a:hover{background:var(--hover);box-shadow:none}
+:root[data-view=simple] .box:not(.k) h3,:root[data-view=simple] .strip{background:none!important;color:var(--ink);box-shadow:inset 7px 0 0 var(--c);padding-left:18px}
+:root[data-view=simple] .strip{border-radius:0}
+:root[data-view=simple] .strip:hover{background:var(--hover)!important}
+:root[data-view=simple] .box.k h3{background:none;color:var(--ink);border-bottom:1px solid var(--line)}
+@media(max-width:600px){.top>button{font-size:14px;padding:0 9px}h1{font-size:19px}.top{gap:8px}}
 @media print{header,.test,.tools,.pgs,#up,footer{display:none}}
 </style>
 </head>
@@ -128,13 +142,14 @@ img.th{width:84px;height:59px;object-fit:cover;object-position:top;border:1px so
 <header><div class="top">
 <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3L3 34c11 13.500 31 13.500 42 0z" fill="#101418" stroke="#8fcff2" stroke-width="2.500" stroke-linejoin="round"/><path d="M24 38C15 31.500 12.500 27.500 12.500 23.800c0-3.300 2.500-5.600 5.300-5.600 2.600 0 4.800 1.500 6.200 4 1.400-2.500 3.600-4 6.200-4 2.800 0 5.300 2.300 5.300 5.600 0 3.700-2.500 7.700-11.500 14.200z" fill="#f5695f"/><path d="M14 27h6l2-4 3.500 8 2-4H34" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><h1><button id="home" type="button">Echo guides</button></h1>
 <div class="sw"><input id="q" type="search" placeholder="Search: a word, number or finding" aria-label="Search the guides" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sg" aria-autocomplete="list"><ul id="sg" role="listbox" aria-label="Suggestions" hidden></ul></div>
+<button id="vw" type="button">Simple view</button>
 <button id="th" type="button">Dark mode</button>
 </div><div class="band" id="band"></div></header>
 <main id="m"></main>
 <img id="pv" alt="" hidden>
 <button id="up" type="button" aria-label="Back to top" hidden>↑ Top</button>
 <footer>For learning. Adults. Not reviewed by a lab yet. † means common teaching that was not checked against a source. Patient unstable? Call for help first.</footer>
-<script src="data.js?v=a3c2097d71"></script>
+<script src="data.js?v=5e67f5a362"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),q=$('q'),root=document.documentElement;
@@ -145,7 +160,7 @@ let theme=load('echo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches
 const W=1122.52,H=793.7;
 const day=d=>{const[y,mo,a]=d.split('-');return'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[mo-1]+' '+ +a+', '+y};
 const link=s=>`<a href="#${s}">${esc(by[s].n)}</a>`;
-const V='a3c2097d71',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
+const V='5e67f5a362',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
 const th=s=>pic('t',s,'th'),fname=Object.fromEntries(FOLDERS.map(f=>[f[0],f[1]]));
 let part='lv';
 const lst=k=>{try{const v=JSON.parse(load(k)||'[]');return Array.isArray(v)?v.filter((s,i)=>by[s]&&v.indexOf(s)===i):[]}catch(e){return[]}};
@@ -181,11 +196,11 @@ function heartNums(k,all){
 const badge=n=>`<i class="n" style="background:${col[n]}">${n}</i>`;
 function home(){
   document.title='Echo guides (test)';
-  const folders=FOLDERS.map(([n,t,c])=>{const l=GUIDES.filter(g=>g.f===n);return l.length?`<section class="box" id="f${n}"><h3 style="background:${c}"><span class="ic">${ICON[n]}</span>${n}. ${esc(t)}</h3>${l.map(g=>`<a href="#${g.s}">${th(g.s)}<span>${esc(g.n)}</span></a>`).join('')}</section>`:''}).join('');
+  const folders=FOLDERS.map(([n,t,c])=>{const l=GUIDES.filter(g=>g.f===n);return l.length?`<section class="box" id="f${n}" style="--c:${c}"><h3 style="background:${c}"><span class="ic">${ICON[n]}</span>${n}. ${esc(t)}</h3>${l.map(g=>`<a href="#${g.s}">${th(g.s)}<span>${esc(g.n)}</span></a>`).join('')}</section>`:''}).join('');
   const find=FINDER.map(([t,r])=>`<section class="box k"><h3>${esc(t)}</h3>${r.map(([a,s])=>`<a href="#${s}"><span>${esc(a)}</span><b>${esc(by[s].n)}</b>${badge(by[s].f)}</a>`).join('')}</section>`).join('');
   const most=MOST.map(([s,c])=>`<a style="--c:${c}" href="#${s}">${pic('m',s,'',1)}<span>${esc(by[s].n)}</span></a>`).join('');
   const news=NEWS.map(x=>`<h3>${day(x.d)}</h3>`+(x.text||[]).map(t=>`<p>${esc(t)}</p>`).join('')+(x.add?`<p><b>New guides:</b> ${x.add.map(link).join(', ')}</p>`:'')+(x.upd?`<p><b>Updated guides:</b> ${x.upd.map(link).join(', ')}</p>`:'')).join('');
-  m.innerHTML=`<div id="mine"></div><h2>Most used</h2><nav class="most" aria-label="Most used guides">${most}</nav><h2>Pick a part of the heart</h2><section class="hero"><div class="hw">${HEART}<div class="hn" id="hn" aria-hidden="true"></div><button type="button" class="fb" id="fl"></button><div class="fc"><p class="c1"><i></i><span><b>Filling:</b> mitral and tricuspid valves open</span></p><p class="c2"><i></i><span><b>Squeezing:</b> aortic and pulmonic valves open</span></p><p class="d"><i style="background:#0a3f9c"></i>Blue: low oxygen, going to the lungs</p><p class="d"><i style="background:#c4001d"></i>Red: high oxygen, going to the body</p><p>Green means open. Slowed down, and simplified.</p></div></div><div class="hr"><div class="pick" role="group" aria-label="Parts of the heart">${PARTS.map(([k,n,c])=>`<button type="button" data-k="${k}" style="--c:${c}">${n}</button>`).join('')}</div><div id="gs" aria-live="polite"></div></div><div id="hs"></div></section><details class="new"><summary>What’s new (last change ${day(NEWS[0].d)})</summary><div>${news}</div></details><h2>All guides</h2><div class="cols">${folders}</div><h2>Which guide do I open?</h2><div class="cols">${find}</div>`;
+  m.innerHTML=`<div id="mine"></div><h2>Most used</h2><nav class="most" aria-label="Most used guides">${most}</nav><h2 class="hh">Pick a part of the heart</h2><section class="hero"><div class="hw">${HEART}<div class="hn" id="hn" aria-hidden="true"></div><button type="button" class="fb" id="fl"></button><div class="fc"><p class="c1"><i></i><span><b>Filling:</b> mitral and tricuspid valves open</span></p><p class="c2"><i></i><span><b>Squeezing:</b> aortic and pulmonic valves open</span></p><p class="d"><i style="background:#0a3f9c"></i>Blue: low oxygen, going to the lungs</p><p class="d"><i style="background:#c4001d"></i>Red: high oxygen, going to the body</p><p>Green means open. Slowed down, and simplified.</p></div></div><div class="hr"><div class="pick" role="group" aria-label="Parts of the heart">${PARTS.map(([k,n,c])=>`<button type="button" data-k="${k}" style="--c:${c}">${n}</button>`).join('')}</div><div id="gs" aria-live="polite"></div></div><div id="hs"></div></section><details class="new"><summary>What’s new (last change ${day(NEWS[0].d)})</summary><div>${news}</div></details><h2>All guides</h2><div class="cols">${folders}</div><h2>Which guide do I open?</h2><div class="cols">${find}</div>`;
   mine();pick(part);
   const fl=()=>{m.querySelector('.hw').classList.toggle('flow',flow);$('fl').textContent=flow?'Stop blood flow':'Show blood flow';$('fl').setAttribute('aria-pressed',flow)};fl();$('fl').onclick=()=>{flow=!flow;fl()};
 }
@@ -292,6 +307,8 @@ q.addEventListener('keydown',e=>{if(e.key==='Enter'){if(si>=0){e.preventDefault(
 const hh=()=>{const h=document.querySelector('header');root.style.setProperty('--hh',(getComputedStyle(h).position==='sticky'?h.offsetHeight:0)+'px')};
 function setTheme(){root.dataset.theme=theme;$('th').textContent=theme==='dark'?'Light mode':'Dark mode'}
 $('th').onclick=()=>{theme=theme==='dark'?'light':'dark';save('echo-theme',theme);setTheme();hide();document.querySelectorAll('img[data-p]').forEach(i=>{i.dataset.n=0;i.style.visibility='';i.src=`img/${i.dataset.p}-${theme}.jpg?v=${V}`});if(cur&&!q.value){const y=scrollY,ys=[...m.querySelectorAll('.ps')].map(e=>e.scrollTop);draw(pr?-1:undefined);scrollTo(0,y);guide.mark();m.querySelectorAll('.ps').forEach((e,i)=>e.scrollTop=ys[i]||0)}};
+const setView=()=>{const s=root.dataset.view==='simple';$('vw').textContent=s?'Full view':'Simple view';$('vw').title=s?'Show the heart and pictures':'Hide the heart and pictures'};
+$('vw').onclick=()=>{root.dataset.view=root.dataset.view==='simple'?'full':'simple';save('echo-view',root.dataset.view);hide();setView();hh();guide.size&&guide.size()};setView();
 $('home').onclick=()=>go('');
 q.addEventListener('input',()=>{const v=q.value.trim();scrollTo(0,0);root.classList.toggle('wide',!v&&!!cur);if(v){search(v);sug(v)}else{shut();draw(pr?-1:undefined)}});
 addEventListener('hashchange',route);addEventListener('resize',()=>{hh();guide.size&&guide.size()});
@@ -307,7 +324,7 @@ m.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!i.dataset
 const pv=$('pv');let pt=0;
 const hide=()=>{clearTimeout(pt);pv.hidden=true};
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-  m.addEventListener('mouseover',e=>{const a=e.target.closest('.box a,.gs a,.hit,.new a');if(!a||innerWidth<900){hide();return}if(a.contains(e.relatedTarget))return;hide();
+  m.addEventListener('mouseover',e=>{const a=e.target.closest('.box a,.gs a,.hit,.new a');if(!a||innerWidth<900||root.dataset.view==='simple'){hide();return}if(a.contains(e.relatedTarget))return;hide();
     const s=a.getAttribute('href').slice(1).split('/')[0].split('+').pop();if(!by[s])return;
     pt=setTimeout(()=>{const tall=s==='pocket-cards',w=Math.min(tall?270:560,innerWidth*.42),h=w*(tall?665.2/340.2:H/W),r=a.getBoundingClientRect(),right=r.right+12+w<innerWidth;
       pv.width=w;pv.onload=()=>{if(a.isConnected&&a.matches(':hover'))pv.hidden=false};
