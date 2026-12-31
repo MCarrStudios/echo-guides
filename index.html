@@ -120,20 +120,15 @@ img.th{width:84px;height:59px;object-fit:cover;object-position:top;border:1px so
 @media(max-width:1000px){.most{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.most{grid-template-columns:repeat(2,1fr)}.most a{font-size:16px}.hero{grid-template-columns:1fr;padding:12px;gap:14px}.hr{display:contents}#gs{order:1}#hs{order:2;grid-column:1}.pick{order:3}.jn{display:flex;margin:0 0 10px}#hs h3{scroll-margin-top:10px}.hero h3{margin-top:0}.heart{max-width:340px;margin:auto}.gs{grid-template-columns:1fr}.hit{grid-template-columns:84px 1fr;gap:10px}.hit img.th{width:84px;height:59px}.logo{width:36px;height:36px}.top{padding:8px 12px}h1{flex:1}.sw{order:3;flex-basis:100%}main{padding:12px}.tools h2{order:-1;flex-basis:100%}header{position:static}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-:root[data-view=simple] .hero,:root[data-view=simple] .hh,:root[data-view=simple] .band,:root[data-view=simple] .ic,:root[data-view=simple] .strip svg,:root[data-view=simple] img.th,:root[data-view=simple] .most img,:root[data-view=simple] #pv,:root[data-view=simple] .logo{display:none}
+:root[data-view=simple] .hero,:root[data-view=simple] .hh,:root[data-view=simple] .ic,:root[data-view=simple] .strip svg,:root[data-view=simple] img.th,:root[data-view=simple] .most img,:root[data-view=simple] #pv{display:none}
 :root[data-view=simple] *{animation:none!important;transition:none!important}
 :root[data-view=simple] .box:not(.k) a,:root[data-view=simple] .gs a,:root[data-view=simple] .hit{grid-template-columns:1fr}
 :root[data-view=simple] .box:not(.k) a{padding:9px 12px}
-:root[data-view=simple] .gs a{padding:8px 12px;min-height:44px;background:var(--card)}
-:root[data-view=simple] .most{gap:8px}
-:root[data-view=simple] .most a{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;font-size:16px;font-weight:700}
-:root[data-view=simple] .most span{min-height:44px;padding:6px 8px}
-:root[data-view=simple] .most a:hover{background:var(--hover);box-shadow:none}
-:root[data-view=simple] .box:not(.k) h3,:root[data-view=simple] .strip{background:none!important;color:var(--ink);box-shadow:inset 7px 0 0 var(--c);padding-left:18px}
-:root[data-view=simple] .strip{border-radius:0}
-:root[data-view=simple] .strip:hover{background:var(--hover)!important}
-:root[data-view=simple] .box.k h3{background:none;color:var(--ink);border-bottom:1px solid var(--line)}
-@media(max-width:600px){.top>button{font-size:14px;padding:0 9px}h1{font-size:19px}.top{gap:8px}}
+:root[data-view=simple] .gs a{padding:8px 12px 8px 18px;min-height:46px;box-shadow:inset 8px 0 0 var(--c)}
+:root[data-view=simple] .most span{min-height:52px}
+#th{min-width:120px}#vw{min-width:124px}
+@media(max-width:760px){h1{flex:1}.sw{order:3;flex-basis:100%}}
+@media(max-width:600px){.top>button{font-size:14px;padding:0 6px}#th{min-width:88px}#vw{min-width:92px}h1{font-size:19px}.top{gap:8px}}
 @media print{header,.test,.tools,.pgs,#up,footer{display:none}}
 </style>
 </head>
@@ -165,7 +160,7 @@ const th=s=>pic('t',s,'th'),fname=Object.fromEntries(FOLDERS.map(f=>[f[0],f[1]])
 let part='lv';
 const lst=k=>{try{const v=JSON.parse(load(k)||'[]');return Array.isArray(v)?v.filter((s,i)=>by[s]&&v.indexOf(s)===i):[]}catch(e){return[]}};
 let favs=lst('echo-favs'),rec=lst('echo-recent').slice(0,6);
-const tiles=a=>`<div class="gs">${a.map(s=>`<a href="#${s}">${th(s)}<span>${esc(by[s].n)}</span></a>`).join('')}</div>`;
+const tiles=a=>`<div class="gs">${a.map(s=>`<a href="#${s}" style="--c:${col[by[s].f]}">${th(s)}<span>${esc(by[s].n)}</span></a>`).join('')}</div>`;
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.7 6.2.8-4.500 4.300 1.100 6.200L12 17l-5.500 3 1.100-6.200L3.100 9.500l6.200-.8z"/></svg>';
 function mine(){const e=$('mine');if(!e)return;
   e.innerHTML=(favs.length?`<div class="mh"><h2>Favorites</h2></div>${tiles(favs)}`:'')+(rec.length?`<div class="mh"><h2>Recently opened</h2><button type="button" id="cl">Clear list</button></div>${tiles(rec)}${favs.length?'':'<p class="note">Press the star on any guide to keep it at the top of this page.</p>'}`:'');
@@ -221,7 +216,7 @@ const seen=s=>{rec=[s,...rec.filter(x=>x!==s)].slice(0,6);save('echo-recent',JSO
 const opts=s=>(s?'':'<option value="">Pick a guide</option>')+FOLDERS.map(([n,t])=>{const l=GUIDES.filter(g=>g.f===n);return l.length?`<optgroup label="${n}. ${esc(t)}">${l.map(g=>`<option value="${g.s}"${g.s===s?' selected':''}>${esc(g.n)}</option>`).join('')}</optgroup>`:''}).join('');
 function pair(a,b,keep){
   document.title='Side by side (test)';const ss=[a,b];if(!keep)ss.forEach(s=>s&&seen(s));
-  m.innerHTML=`<div class="tools"><button type="button" id="bk">All guides</button><h2>Side by side</h2></div><div class="pair">${ss.map((s,k)=>{const g=by[s];if(!g)return`<section class="pane" aria-label="Second guide"><div class="pt" style="--c:var(--line)"><select aria-label="Pick the second guide">${opts('')}</select><button type="button" class="cx">Close</button></div><div class="ps pe"><h3 style="margin-top:0">Pick the second guide</h3><p>Use the list above, or one of these related guides:</p><div class="gs">${REL[a].map(r=>`<a href="#${a}+${r}">${th(r)}<span>${esc(by[r].n)}</span></a>`).join('')}</div></div></section>`;
+  m.innerHTML=`<div class="tools"><button type="button" id="bk">All guides</button><h2>Side by side</h2></div><div class="pair">${ss.map((s,k)=>{const g=by[s];if(!g)return`<section class="pane" aria-label="Second guide"><div class="pt" style="--c:var(--line)"><select aria-label="Pick the second guide">${opts('')}</select><button type="button" class="cx">Close</button></div><div class="ps pe"><h3 style="margin-top:0">Pick the second guide</h3><p>Use the list above, or one of these related guides:</p><div class="gs">${REL[a].map(r=>`<a href="#${a}+${r}" style="--c:${col[by[r].f]}">${th(r)}<span>${esc(by[r].n)}</span></a>`).join('')}</div></div></section>`;
     const np=g.g.reduce((x,y)=>x+y,0);return`<section class="pane" aria-label="${esc(g.n)}"><div class="pt" style="--c:${col[g.f]}"><select aria-label="${k?'Second':'First'} guide">${opts(s)}</select>${np>1?`<span class="pp">${s==='pocket-cards'?'Card':'Page'} ${Array.from({length:np},(_,i)=>`<button type="button" aria-label="Page ${i+1}">${i+1}</button>`).join('')}</span>`:''}<button type="button" class="zz" data-z=".8" aria-label="Zoom out">−</button><button type="button" class="zz" data-z="1.25" aria-label="Zoom in">+</button><button type="button" class="cx" aria-label="Close ${esc(g.n)}">Close</button></div><div class="ps">${g.g.map((n,i)=>`<div class="seg"><iframe title="${esc(g.n)}, part ${i+1}" scrolling="no" src="p/${s}-${theme}-${i+1}.html"></iframe></div>`).join('')}</div></section>`}).join('')}</div>`;
   $('bk').onclick=()=>go('');
   const P=[...m.querySelectorAll('.pane')].map((el,k)=>{const g=by[ss[k]],o=ss[1-k],box=el.querySelector('.ps'),pk=ss[k]==='pocket-cards';let z=1;
@@ -306,9 +301,18 @@ q.addEventListener('keydown',e=>{if(e.key==='Enter'){if(si>=0){e.preventDefault(
   if(e.key==='Escape'){e.preventDefault();shut()}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=sl.length;si=e.key==='ArrowDown'?(si+1)%n:(si<=0?n:si)-1;[...sg.children].forEach((l,i)=>l.setAttribute('aria-selected',i===si));q.setAttribute('aria-activedescendant','so'+si)}});
 const hh=()=>{const h=document.querySelector('header');root.style.setProperty('--hh',(getComputedStyle(h).position==='sticky'?h.offsetHeight:0)+'px')};
 function setTheme(){root.dataset.theme=theme;$('th').textContent=theme==='dark'?'Light mode':'Dark mode'}
-$('th').onclick=()=>{theme=theme==='dark'?'light':'dark';save('echo-theme',theme);setTheme();hide();document.querySelectorAll('img[data-p]').forEach(i=>{i.dataset.n=0;i.style.visibility='';i.src=`img/${i.dataset.p}-${theme}.jpg?v=${V}`});if(cur&&!q.value){const y=scrollY,ys=[...m.querySelectorAll('.ps')].map(e=>e.scrollTop);draw(pr?-1:undefined);scrollTo(0,y);guide.mark();m.querySelectorAll('.ps').forEach((e,i)=>e.scrollTop=ys[i]||0)}};
+// light and dark: new pictures are fetched first and then swapped, so nothing goes blank; other open tabs follow along
+const src=(i,t)=>`img/${i.dataset.p}-${t}.jpg?v=${V}`,seenNow=i=>{const r=i.getBoundingClientRect();return r.width&&r.bottom>-200&&r.top<innerHeight+200};
+const ready=()=>{const t=theme==='dark'?'light':'dark';document.querySelectorAll('img[data-p]').forEach(i=>{if(seenNow(i))new Image().src=src(i,t)});document.querySelectorAll('iframe').forEach(f=>{fetch(f.getAttribute('src').replace('-'+theme+'-','-'+t+'-')).catch(()=>{})})};
+function useTheme(t){if(t===theme)return;theme=t;setTheme();hide();
+  document.querySelectorAll('img[data-p]').forEach(i=>{const u=src(i,t),set=()=>{if(theme===t){i.dataset.n=0;i.style.visibility='';i.src=u}};if(seenNow(i)){const n=new Image();n.onload=n.onerror=set;n.src=u}else set()});
+  if(cur&&!q.value){const y=scrollY,ys=[...m.querySelectorAll('.ps')].map(e=>e.scrollTop);draw(pr?-1:undefined);scrollTo(0,y);guide.mark();m.querySelectorAll('.ps').forEach((e,i)=>e.scrollTop=ys[i]||0)}hh()}
+$('th').onclick=()=>{useTheme(theme==='dark'?'light':'dark');save('echo-theme',theme)};
+$('th').addEventListener('pointerenter',ready);
+addEventListener('storage',e=>{if(e.key==='echo-theme'&&(e.newValue==='dark'||e.newValue==='light'))useTheme(e.newValue);if(e.key==='echo-view'&&e.newValue)useView(e.newValue)});
 const setView=()=>{const s=root.dataset.view==='simple';$('vw').textContent=s?'Full view':'Simple view';$('vw').title=s?'Show the heart and pictures':'Hide the heart and pictures'};
-$('vw').onclick=()=>{root.dataset.view=root.dataset.view==='simple'?'full':'simple';save('echo-view',root.dataset.view);hide();setView();hh();guide.size&&guide.size()};setView();
+function useView(v){root.dataset.view=v==='simple'?'simple':'full';hide();setView();hh();guide.size&&guide.size()}
+$('vw').onclick=()=>{useView(root.dataset.view==='simple'?'full':'simple');save('echo-view',root.dataset.view)};setView();
 $('home').onclick=()=>go('');
 q.addEventListener('input',()=>{const v=q.value.trim();scrollTo(0,0);root.classList.toggle('wide',!v&&!!cur);if(v){search(v);sug(v)}else{shut();draw(pr?-1:undefined)}});
 addEventListener('hashchange',route);addEventListener('resize',()=>{hh();guide.size&&guide.size()});
