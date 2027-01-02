@@ -51,7 +51,7 @@ footer{max-width:1320px;margin:20px auto 0;padding:16px;border-top:1px solid var
 #pop{position:fixed;z-index:40;width:350px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;overscroll-behavior:contain;background:var(--card);border:2px solid var(--c);border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.45)}#pop[hidden]{display:none}#pop.two{width:600px}
 #pop .ph1{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;background:var(--c);color:#111;font-weight:800;font-size:14px;line-height:1.2;padding:3px 4px 3px 12px}#pop .ph1 span{flex:1}#pop .ph1 button{all:unset;box-sizing:border-box;cursor:pointer;min-width:36px;height:36px;text-align:center;font:700 22px/36px "Helvetica Neue",Arial,sans-serif;border-radius:8px}#pop .ph1 button:hover{background:rgba(0,0,0,.14)}#pop .ph1 button:focus-visible{outline:3px solid #111;outline-offset:-3px}
 #pop .kn{margin:0;padding:8px 12px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.35}#pop .kn b{display:block;font-size:13px}#pop .mg{display:block;padding:8px 12px 10px;border-top:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:700}
-#pop.sheet{left:0!important;right:0;width:auto;max-width:none;max-height:64vh;max-height:64dvh;border-radius:14px}#pop.sheet .ph1 button{min-width:44px;height:44px;line-height:44px}
+#pop.sheet{max-width:none;transform-origin:0 0;border-radius:14px}#pop.sheet .ph1{font-size:16px;padding:0 0 0 12px}#pop.sheet .ph1 small{font-size:12.5px;font-weight:600;margin-left:6px}#pop.sheet .kn{font-size:13.5px;padding:6px 12px}#pop.sheet .mg{font-size:13.5px}#pop.sheet .ph1 button{min-width:44px;height:44px;line-height:44px}
 .logo{width:42px;height:42px;flex:none;display:block}
 .band{height:5px;display:flex}.band i{flex:1}
 .most{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
@@ -255,20 +255,27 @@ function pair(a,b,keep){
 // Echo sheet: point at (or tap) a measurement for a picture and a short explanation. Pictures and words come from the Measurement guide.
 const pop=document.createElement('div');pop.id='pop';pop.hidden=true;pop.setAttribute('role','dialog');document.body.append(pop);
 const PCOL={lh:'#ff9696',rh:'#19c8ff',gv:'#c4a0ff',mv:'#ff7df0',av:'#ff9696',tv:'#4a9dff',pvv:'#12ecf0',pro:'#7fc4e0'};
-let popOn=true,PD=null,pz=null,pin=false,popT=0;try{popOn=localStorage.getItem('echo-pop')!=='off'}catch(e){}
-const pclose=()=>{clearTimeout(popT);if(pz)pz.classList.remove('on');pz=null;pin=false;pop.hidden=true};
-function popen(z,f,r,stay,keys){
+let popOn=true,PD=null,pz=null,pin=false,popT=0,psh=null,pbt='';try{popOn=localStorage.getItem('echo-pop')!=='off'}catch(e){}
+const pclose=()=>{clearTimeout(popT);psh=null;if(pz)pz.classList.remove('on');pz=null;pin=false;pop.hidden=true};
+function pfit(){
+  if(!psh||pop.hidden)return;const v=window.visualViewport||{scale:1,width:innerWidth,height:innerHeight,offsetLeft:0,offsetTop:0},s=v.scale,w0=v.width*s,h0=v.height*s,side=w0>h0,mh=side?h0:h0*.47;
+  if(!psh.at){const a=psh.a;psh.at=side?((a.l+a.r)/2>v.offsetLeft+v.width/2?'l':'r'):((a.t+a.b)/2>v.offsetTop+v.height/2?'t':'b');if(side){const sp=(psh.at==='r'?v.offsetLeft+v.width-a.r:a.l-v.offsetLeft)*s-4;psh.w=Math.max(280,Math.min(350,w0*.47,sp>=280?sp:350))}}
+  const at=side?(psh.at==='l'?'l':'r'):(psh.at==='t'?'t':'b'),st=pop.style,w=side?psh.w||Math.min(350,w0*.47):w0;st.width=w+'px';st.maxHeight=mh+'px';st.setProperty('--ph',Math.round(side?h0*.42:mh*.5)+'px');st.transform=s===1?'':`scale(${1/s})`;
+  st.left=v.offsetLeft+(at==='r'?v.width-w/s:0)+'px';st.top=v.offsetTop+(at==='b'?v.height-pop.offsetHeight/s:0)+'px';
+}
+if(window.visualViewport)['resize','scroll'].forEach(t=>visualViewport.addEventListener(t,pfit));
+function popen(z,f,r,stay){
   clearTimeout(popT);if(pz&&pz!==z)pz.classList.remove('on');const same=pz===z&&!pop.hidden;pz=z;pin=stay;z.classList.add('on');if(same)return;
-  const cs=r.k.map(k=>PD.cards[k]);pop.style.setProperty('--c',PCOL[cs[0].c]||'#7fc4e0');pop.classList.toggle('two',cs.length>1);pop.setAttribute('aria-label',r.s+': '+r.n.replace(/ [*†]/,''));
-  pop.innerHTML=`<div class="ph1"><span>${esc(r.s)}</span><button type="button" aria-label="Close">×</button></div><div class="pc"></div>${r.t?`<p class="kn"><b>Know before relying on it</b>${esc(r.t)}</p>`:''}<a class="mg" href="#measurement-guide-with-diagrams/${cs[0].p}">See it in the Measurement guide, page ${cs[0].p}</a>`;
+  const cs=r.k.map(k=>PD.cards[k]),iw=document.documentElement.clientWidth,sheet=iw<700||pbt==='touch',nm=cs.length>1?r.n:cs[0].h;pop.style.setProperty('--c',PCOL[cs[0].c]||'#7fc4e0');pop.classList.toggle('two',cs.length>1);pop.setAttribute('aria-label',r.s+': '+r.n.replace(/ [*†]/,''));
+  pop.innerHTML=`<div class="ph1"><span>${sheet?`${cs.length>1?esc(nm):nm.replace(/<\/?i>/g,t=>t[1]==='/'?'</small>':'<small>')}<small>· ${esc(r.s)}</small>`:esc(r.s)}</span><button type="button" aria-label="Close">×</button></div><div class="pc"></div>${r.t?`<p class="kn"><b>Know before relying on it</b>${esc(r.t)}</p>`:''}<a class="mg" href="#measurement-guide-with-diagrams/${cs[0].p}">See it in the Measurement guide, page ${cs[0].p}</a>`;
   const sh=pop.querySelector('.pc').attachShadow({mode:'open'});
   sh.innerHTML=`<style>${PD.css[theme]}
-:host{display:block;color:var(--ink);font:14.5px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif}.pl2{display:flex;flex-wrap:wrap;gap:2px;background:var(--mus)}.cd{flex:1 1 270px;overflow:visible;background:${theme==='dark'?'#171c21':'#fff'}}.cd h3{font-size:17px;padding:7px 12px 3px;background:none;color:${theme==='dark'?'#fff':'#111'}}.cd h3 i{font-size:13px!important;color:${theme==='dark'?'#c3c9d0':'#444'}!important}.cd svg{flex:none;height:auto;max-height:42vh;padding:2px}.ex3{font-size:14.5px;line-height:1.35;padding:8px 12px 10px}.ex3 p{margin:0 0 6px;padding-left:66px}.ex3 b{font-size:13px;width:62px;top:1px}</style><div class="pl2">${cs.map(c=>`<div class="cd ${c.c}"><h3>${c.h}</h3>${c.s}<div class="ex3">${c.x}</div></div>`).join('')}</div>`;
+:host{display:block;color:var(--ink);font:14.5px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif}.pl2{display:flex;flex-wrap:wrap;gap:2px;background:var(--mus)}.cd{flex:1 1 270px;overflow:visible;background:${theme==='dark'?'#171c21':'#fff'}}.cd h3{font-size:17px;padding:7px 12px 3px;background:none;color:${theme==='dark'?'#fff':'#111'}}.cd h3 i{font-size:13px!important;color:${theme==='dark'?'#c3c9d0':'#444'}!important}.cd svg{flex:none;height:auto;max-height:42vh;padding:2px}.ex3{font-size:14.5px;line-height:1.35;padding:8px 12px 10px}.ex3 p{margin:0 0 6px;padding-left:66px}.ex3 b{font-size:13px;width:62px;top:1px}${sheet?'.cd svg{max-height:var(--ph)}.ex3{font-size:14px;line-height:1.3;padding:5px 12px 6px}.ex3 p{margin:0 0 4px}'+(cs.length>1?'.cd h3{font-size:15px;padding:5px 12px 0}':'.cd h3{display:none}'):''}</style><div class="pl2">${cs.map(c=>`<div class="cd ${c.c}"><h3>${c.h}</h3>${c.s}<div class="ex3">${c.x}</div></div>`).join('')}</div>`;
   pop.querySelector('button').onclick=()=>{const b=pz;pclose();if(b)b.focus({preventScroll:true})};
   pop.hidden=false;pop.scrollTop=0;
-  const F=f.getBoundingClientRect(),k=F.width/f.offsetWidth,q0=z.getBoundingClientRect(),a={l:F.left+q0.left*k,r:F.left+q0.right*k,t:F.top+q0.top*k,b:F.top+q0.bottom*k},iw=document.documentElement.clientWidth,sheet=iw<700;
+  const F=f.getBoundingClientRect(),k=F.width/f.offsetWidth,q0=z.getBoundingClientRect(),a={l:F.left+q0.left*k,r:F.left+q0.right*k,t:F.top+q0.top*k,b:F.top+q0.bottom*k};
   pop.classList.toggle('sheet',sheet);pop.style.cssText=`--c:${PCOL[cs[0].c]||'#7fc4e0'}`;
-  if(sheet){pop.style.bottom='0';const y0=scrollY,over=a.b+8-pop.getBoundingClientRect().top;if(over>0){scrollBy(0,over);const left=over-(scrollY-y0);if(left>4){pop.style.bottom='';pop.style.top='0'}}return}
+  if(sheet){psh={a};pfit();return}psh=null;
   let w=pop.offsetWidth,ht=pop.offsetHeight;const g=10,room=Math.max(iw-8-a.r-g,a.l-g-8);if(room<w&&room>=250&&a.b+g+ht>innerHeight-8&&a.t-g-ht<8){pop.style.width=(w=Math.floor(room))+'px';ht=pop.offsetHeight}let x=a.r+g,y=(a.t+a.b)/2-Math.min(ht/2,120);
   if(x+w>iw-7)x=a.l-g-w;
   if(x<8){x=Math.max(8,Math.min(iw-w-8,(a.l+a.r)/2-w/2));y=a.b+g+ht<innerHeight-8?a.b+g:a.t-g-ht>8?a.t-g-ht:y}
@@ -278,9 +285,10 @@ const pleave=()=>{clearTimeout(popT);if(!pin)popT=setTimeout(pclose,220)};
 pop.addEventListener('pointerenter',()=>{if(!pin)clearTimeout(popT)});pop.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')pleave()});
 pop.addEventListener('click',e=>{if(e.target.closest('a.mg'))pclose()});
 const pesc=e=>{if(e.key==='Escape'&&!pop.hidden){const b=pz;pclose();if(b&&b.ownerDocument.hasFocus())b.focus({preventScroll:true})}};
-addEventListener('keydown',pesc);addEventListener('hashchange',pclose);addEventListener('resize',pclose);q.addEventListener('input',pclose);
-addEventListener('scroll',e=>{if(!pop.hidden&&!pop.classList.contains('sheet')&&!pop.contains(e.target))pclose();else if(pop.hidden)clearTimeout(popT)},{passive:true,capture:true});
-document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!pop.contains(e.target))pclose()});
+addEventListener('keydown',pesc);addEventListener('hashchange',pclose);let pww=innerWidth;addEventListener('resize',()=>{const same=Math.abs(innerWidth-pww)<2;pww=innerWidth;if(psh&&same)pfit();else pclose()});q.addEventListener('input',pclose);
+addEventListener('scroll',e=>{if(psh)pfit();else if(!pop.hidden&&!pop.contains(e.target))pclose();else if(pop.hidden)clearTimeout(popT)},{passive:true,capture:true});
+const pout=(d,inside)=>{let s=null;d.addEventListener('pointerdown',e=>{pbt=e.pointerType;if(pop.hidden||inside(e.target)){s=null;return}if(psh)s=e.isPrimary?[e.screenX,e.screenY]:null;else pclose()});d.addEventListener('pointerup',e=>{if(s&&psh&&Math.hypot(e.screenX-s[0],e.screenY-s[1])<10)pclose();s=null});d.addEventListener('pointercancel',()=>{s=null})};
+pout(document,t=>pop.contains(t));
 function zones(f){
   const d=f.contentDocument;if(!d||!d.body||d.querySelector('.hz')||!PD)return;const pg=[...d.querySelectorAll('.page')].slice(0,2),Z=[];
   const uni=a=>{const r=a.map(e=>e.getBoundingClientRect());return{l:Math.min(...r.map(b=>b.left)),t:Math.min(...r.map(b=>b.top)),r:Math.max(...r.map(b=>b.right)),b:Math.max(...r.map(b=>b.bottom))}};
@@ -299,7 +307,7 @@ function zones(f){
     b.addEventListener('click',v=>{if(pz===b&&pin){pclose();return}popen(b,f,e,true);if(!v.detail)pop.querySelector('button').focus()});
     b.addEventListener('keydown',v=>{const n=v.key==='ArrowDown'||v.key==='ArrowRight'?i+1:v.key==='ArrowUp'||v.key==='ArrowLeft'?i-1:-1;if(B[n]){v.preventDefault();b.tabIndex=-1;B[n].tabIndex=0;B[n].focus()}});
     d.body.append(b);return b});
-  d.addEventListener('keydown',pesc);d.addEventListener('pointerdown',v=>{if(!v.target.classList.contains('hz')&&!pop.hidden)pclose()});
+  d.addEventListener('keydown',pesc);pout(d,t=>t.classList&&t.classList.contains('hz'));
 }
 function pops(){
   pclose();const fs=[...m.querySelectorAll('iframe[src^="p/echo-sheet-"]')];
@@ -312,7 +320,7 @@ function guide(g,page){
   const np=g.g.reduce((a,b)=>a+b,0),word=g.s==='pocket-cards'?'Card':'Page';
   document.title=g.n+' (test)';
   const pocket=g.s==='pocket-cards';
-  m.innerHTML=`<button type="button" class="strip" id="fs" style="--c:${col[g.f]};background:${col[g.f]}">${ICON[g.f]}<span>${g.f}. ${esc(fname[g.f])}</span></button><div class="tools"><button type="button" id="bk">All guides</button><h2>${esc(g.n)}</h2><button type="button" class="star" id="st"></button><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zf">Fit</button><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" class="sbs" id="sb">Side by side</button>${g.s==='echo-sheet'?'<button type="button" id="pp"></button>':''}<a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-${theme}.pdf?v=${V}">Color PDF</a><a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-gray.pdf?v=${V}">Black and white PDF</a></div><p class="when">Last changed ${day(g.d)} (version ${g.v})${g.s==='echo-sheet'?`<span id="ph">. ${matchMedia('(hover:hover)').matches?'Point at':'Tap'} a measurement to see a picture and short explanation.</span>`:''}</p>${np>1?`<nav class="pgs" aria-label="${word}s"><span>${word}</span>${Array.from({length:np},(_,i)=>`<button type="button" aria-label="${word} ${i+1}">${i+1}</button>`).join('')}</nav>`:''}<div class="scroll" id="sc">${g.g.map((n,k)=>`<div class="seg"><iframe title="${esc(g.n)}, part ${k+1}" scrolling="no" src="p/${g.s}-${theme}-${k+1}.html?v=${V}"></iframe></div>`).join('')}</div><p class="note">On a phone, turn it sideways or tap + to zoom.</p><section class="rel"><h2>Related guides</h2>${tiles(REL[g.s])}</section>`;
+  m.innerHTML=`<button type="button" class="strip" id="fs" style="--c:${col[g.f]};background:${col[g.f]}">${ICON[g.f]}<span>${g.f}. ${esc(fname[g.f])}</span></button><div class="tools"><button type="button" id="bk">All guides</button><h2>${esc(g.n)}</h2><button type="button" class="star" id="st"></button><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zf">Fit</button><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" class="sbs" id="sb">Side by side</button>${g.s==='echo-sheet'?'<button type="button" id="pp"></button>':''}<a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-${theme}.pdf?v=${V}">Color PDF</a><a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-gray.pdf?v=${V}">Black and white PDF</a></div><p class="when">Last changed ${day(g.d)} (version ${g.v})${g.s==='echo-sheet'?`<span id="ph">. ${matchMedia('(hover:hover)').matches?'Point at':'Zoom in and tap'} a measurement to see a picture and short explanation.</span>`:''}</p>${np>1?`<nav class="pgs" aria-label="${word}s"><span>${word}</span>${Array.from({length:np},(_,i)=>`<button type="button" aria-label="${word} ${i+1}">${i+1}</button>`).join('')}</nav>`:''}<div class="scroll" id="sc">${g.g.map((n,k)=>`<div class="seg"><iframe title="${esc(g.n)}, part ${k+1}" scrolling="no" src="p/${g.s}-${theme}-${k+1}.html?v=${V}"></iframe></div>`).join('')}</div><p class="note">On a phone, turn it sideways or tap + to zoom.</p><section class="rel"><h2>Related guides</h2>${tiles(REL[g.s])}</section>`;
   const st=()=>{const on=favs.includes(g.s),b=$('st');b.innerHTML=STAR+(on?'Saved':'Save');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Remove from favorites':'Save to favorites')};st();
   $('st').onclick=()=>{favs=lst('echo-favs').length||!favs.length?lst('echo-favs'):favs;favs=favs.includes(g.s)?favs.filter(s=>s!==g.s):[...favs,g.s];save('echo-favs',JSON.stringify(favs));st()};
   seen(g.s);$('sb').onclick=()=>go(g.s+'+');if($('pp'))$('pp').onclick=()=>{popOn=!popOn;save('echo-pop',popOn?'on':'off');pops()};pops();
