@@ -136,7 +136,12 @@ img.th{width:84px;height:59px;object-fit:cover;object-position:top;border:1px so
 @media(max-width:760px){h1{flex:1}.sw{order:3;flex-basis:100%}}
 @media(max-width:600px){.top>button{font-size:14px;padding:0 6px}#th{min-width:88px}#vw{min-width:92px}h1{font-size:19px}.top{gap:8px}}
 @media print{header,.test,.tools,.pgs,#up,footer{display:none}}
-.nu p.olb,p.hsn.olb{border-left:4px solid #15919c;padding-left:8px;font-weight:700;color:inherit}</style>
+.nu p.olb,p.hsn.olb{border-left:4px solid #15919c;padding-left:8px;font-weight:700;color:inherit}
+.lrn{--lc:#f2a9a3;max-width:1180px;margin:auto}.lrn.rh{--lc:#8fcff2}.lrn .bk{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700}.lrn .lh{position:static;border:0;border-left:10px solid var(--lc);padding:2px 0 2px 16px;margin:4px 0 20px;background:none}.lrn .lh h2{margin:0;font-size:34px;line-height:1.1}.lrn .lg{margin:2px 0 6px;color:var(--soft)}.lrn .on{margin:0;font-size:20px;line-height:1.35;font-weight:700}
+.lg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 18px}.ls{border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:0 16px 14px;margin:0 0 18px;overflow:hidden}.ls>h3{margin:0 -16px 12px;padding:8px 16px;background:var(--lc);color:#111;font-size:19px;line-height:1.25}.ls>h3 small{font-size:14px;font-weight:500;margin-left:6px}.ls p{margin:8px 0 0;line-height:1.45}.ls>svg{display:block;width:100%;max-width:460px;max-height:270px;margin:0 auto}.ls .cp{text-align:center;color:var(--soft);font-size:14px;margin:4px 0 10px}.lrn sup{font-size:11px;line-height:0;margin-left:1px}
+.lp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lp figure{margin:0;border:3px solid #2e8b3d;border-radius:8px;overflow:hidden;background:var(--bg)}.lp .no{border-color:#d01800}@media(max-width:600px){.lp{grid-template-columns:1fr}.lrn .lh h2{font-size:30px}}.lp figcaption{background:#2e8b3d;color:#fff;font-weight:800;padding:3px 10px}.lp .no figcaption{background:#d01800}.lp svg{display:block;width:100%;height:auto}.ls ol{margin:12px 0 0;padding-left:24px;line-height:1.45}.ls ol li{padding:2px 0}
+.lf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px}.lf>div{border:2px solid #2b7fd4;border-radius:8px;overflow:hidden}.lf .hi2{border-color:#d9791a}.lf h4{margin:0;padding:6px 12px;font-size:16px;background:#2b7fd4;color:#fff}.lf .hi2 h4{background:#f5a04a;color:#111}.lrn ul{list-style:none;margin:0;padding:0}.lf ul{padding:4px 12px 10px!important}.lrn ul b{display:block}.lrn ul li{padding:7px 0;line-height:1.4}.nx li+li,.lf li+li{border-top:1px solid var(--line)}.ls .ca{background:var(--hover);border-radius:8px;padding:9px 12px;margin-top:12px}
+.ex .et{font-weight:800;font-size:17px;margin:0 0 10px}.eg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.eg div{border-radius:8px;padding:6px 10px;color:#111;font-size:18px;font-weight:800;line-height:1.25}.eg small{display:block;font-size:13px;font-weight:600}.eg .n{background:#a4e6ae}.eg .mi{background:#fff08a}.eg .mo{background:#ffc07a}.eg .s{background:#c81800;color:#fff}.eg .q{background:#d3dbe2}.rl{display:flex;flex-wrap:wrap;gap:8px}.sr{color:var(--soft);font-size:14px;line-height:1.45}.sr h3{font-size:15px;margin:0}.sr ol{margin:4px 0;padding-left:20px}.sr a{color:inherit;overflow-wrap:anywhere}.sr p{margin:4px 0 0}[data-num] p{margin:6px 0 0;font-size:14px;color:var(--soft)}[data-num] .olb{border-left:4px solid #15919c;padding-left:8px;font-weight:700;color:var(--ink)}</style>
 </head>
 <body>
 <div class="test">TEST VERSION. Not for clinical use. Follow your own lab’s policy.</div>
@@ -150,7 +155,7 @@ img.th{width:84px;height:59px;object-fit:cover;object-position:top;border:1px so
 <img id="pv" alt="" hidden>
 <button id="up" type="button" aria-label="Back to top" hidden>↑ Top</button>
 <footer>For learning. Adults. Not reviewed by a lab yet. † means common teaching that was not checked against a source. Patient unstable? Call for help first.</footer>
-<script src="data.js?v=23512e08b9"></script>
+<script src="data.js?v=84c5c28eff"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),q=$('q'),root=document.documentElement;
@@ -161,7 +166,7 @@ let theme=load('echo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches
 const W=1122.52,H=793.7;
 const day=d=>{const[y,mo,a]=d.split('-');return'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[mo-1]+' '+ +a+', '+y};
 const link=s=>`<a href="#${s}">${esc(by[s].n)}</a>`;
-const V='23512e08b9',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
+const V='84c5c28eff',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
 const th=s=>pic('t',s,'th'),fname=Object.fromEntries(FOLDERS.map(f=>[f[0],f[1]]));
 let part='lv';
 const lst=k=>{try{const v=JSON.parse(load(k)||'[]');return Array.isArray(v)?v.filter((s,i)=>by[s]&&v.indexOf(s)===i):[]}catch(e){return[]}};
@@ -200,7 +205,7 @@ function heartNums(k,all){
     return`<h4>${esc(s)}</h4><div class="hg">${it.map(i=>`<div class="hi"><b class="t">${esc(i.n)}</b> <small class="u">${esc(i.u)}</small>${i.r.map(nrow).join('')}</div>`).join('')}</div>${ns.map(n=>`<p class="hsn${n.startsWith('Our lab:')?' olb':''}">${esc(n)}</p>`).join('')}${src.length?`<p class="hsn">Source: ${esc(src.join('; '))}</p>`:''}`}).join('')+`<div class="hf">${sh.length<l.length?`<button type="button" id="ha">Show all ${l.length} numbers</button>`:''}<a href="#echo-sheet/${l[0].pg}">Echo sheet, page ${l[0].pg}</a><a href="#measurement-guide-with-diagrams/${l[0].m}">How to measure them</a></div>`;
   $('hb').onclick=()=>setNums(false);
   if($('ha'))$('ha').onclick=()=>{heartNums(k,true);e.querySelector('h3').focus({preventScroll:true})}}
-const SIMB='<a class="simb" href="simulator.html"><img src="img/simulator.jpg?v=23512e08b9" width="440" height="367" alt=""><span><b>Echo simulator</b>Move a probe around a beating heart. TTE and TEE views, Doppler, and 22 conditions.</span><em>Open</em></a>',SIMW=['echo','simulator','simulation','practice','probe','training'];
+const SIMB='<a class="simb" href="simulator.html"><img src="img/simulator.jpg?v=84c5c28eff" width="440" height="367" alt=""><span><b>Echo simulator</b>Move a probe around a beating heart. TTE and TEE views, Doppler, and 22 conditions.</span><em>Open</em></a>',SIMW=['echo','simulator','simulation','practice','probe','training'];
 const EXPL='<nav class="rc ex" aria-label="Explore"><h2>Explore</h2><a class="b" style="--c:#8fcff2" href="simulator.html">Echo simulator</a><a class="b" style="--c:#ff9a8f" href="#heart">Heart map</a></nav>';
 const badge=n=>`<i class="n" style="background:${col[n]}">${n}</i>`;
 function home(){
@@ -212,6 +217,12 @@ function home(){
   mine();
 }
 // the heart on its own page
+// "Learn more" pages, opened from the Echo sheet pop-ups (made by learn.py)
+function learn(k){
+  const at=location.hash,bad=()=>{if(location.hash===at&&!q.value)m.innerHTML='<p>This page could not be loaded. Check the connection and try again.</p><p><a class="b" href="#echo-sheet/1">Back to the Echo sheet</a></p>'};document.title='Learn more (test)';
+  const show=()=>{if(location.hash!==at||q.value)return;const d=Object.hasOwn(LD.p,k)&&LD.p[k];if(!d){bad();return}document.title=d.n+' (test)';m.innerHTML=`<style>${LD.css}</style>${d.h}`;
+    m.querySelectorAll('[data-num]').forEach(e=>{const i=NUMS.find(i=>i.n===e.dataset.num);e.parentNode.querySelector('[data-unit]').textContent=i.u;e.innerHTML=i.r.map(nrow).join('')+i.notes.map(n=>`<p${n.startsWith('Our lab:')?' class="olb"':''}>${esc(n)}</p>`).join('')})};
+  if(LD)show();else{m.innerHTML='<p>Loading…</p>';fetch('p/learn.json?v='+V).then(r=>r.ok?r.json():Promise.reject()).then(j=>{LD=j;show()}).catch(bad)}}
 function heart(){
   document.title='Heart map (test)';
   m.innerHTML=`<div class="tools"><button type="button" id="bk">All guides</button><h2>Pick a part of the heart</h2></div><section class="hero" id="hero"><div class="hw">${HEART}<div class="hn" id="hn" aria-hidden="true"></div><button type="button" class="fb" id="fl"></button><div class="fc"><p class="c1"><i></i><span><b>Filling:</b> mitral and tricuspid valves open</span></p><p class="c2"><i></i><span><b>Squeezing:</b> aortic and pulmonic valves open</span></p><p class="d"><i style="background:#0a3f9c"></i>Blue: low oxygen, going to the lungs</p><p class="d"><i style="background:#c4001d"></i>Red: high oxygen, going to the body</p><p>Green means open. Slowed down, and simplified.</p></div></div><div class="hr"><div class="pick" role="group" aria-label="Parts of the heart">${PARTS.map(([k,n,c])=>`<button type="button" data-k="${k}" style="--c:${c}">${n}</button>`).join('')}</div><div id="gs" aria-live="polite"></div></div><div id="hs"></div></section>`;
@@ -256,6 +267,7 @@ function pair(a,b,keep){
 // Echo sheet: point at (or tap) a measurement for a picture and a short explanation. Pictures and words come from the Measurement guide.
 const pop=document.createElement('div');pop.id='pop';pop.hidden=true;pop.setAttribute('role','dialog');document.body.append(pop);
 const PCOL={lh:'#ff9696',rh:'#19c8ff',gv:'#c4a0ff',mv:'#ff7df0',av:'#ff9696',tv:'#4a9dff',pvv:'#12ecf0',pro:'#7fc4e0'};
+const LEARN={'TAPSE cm':['tapse','TAPSE'],'GLS %, absolute':['gls','GLS'],'LVOT VTI * cm':['lvot-vti','LVOT VTI']};let LD=null;
 const POPS={'echo-sheet':'a measurement','coronary-arteries-and-walls':'a wall, artery or EKG lead'},PDS={},slugOf=f=>(f.getAttribute('src').match(/^p\/(.+)-(?:light|dark)-\d/)||[])[1];
 const AC={R:'#f9ea3c',L:'#5cc0e4',X:'#d98cf0',RL:'#c9d1d8',LX:'#c9d1d8',RX:'#c9d1d8'},AF={R:'#f9ea3c',L:'#5cc0e4',RL:'url(#kRL)',LX:'url(#kLX)',RX:'url(#kRX)'},AT={RCA:'#f9ea3c',LAD:'#5cc0e4',CX:'#e08cf7'};
 // the views that contain the lit walls; every other wall is faded
@@ -280,7 +292,7 @@ if(window.visualViewport)['resize','scroll'].forEach(t=>visualViewport.addEventL
 function popen(z,f,r,stay){
   clearTimeout(popT);if(pz&&pz!==z)pz.classList.remove('on');const same=pz===z&&!pop.hidden;pz=z;pin=stay;z.classList.add('on');if(same)return;
   PD=PDS[slugOf(f)];const cor=!!r.lit,cs=cor?[{h:esc(r.n),c:''}]:r.k.map(k=>PD.cards[k]),iw=document.documentElement.clientWidth,sheet=iw<700||pbt==='touch',nm=cs.length>1?r.n:cs[0].h;const pc=cor?AC[r.c]:PCOL[cs[0].c]||'#7fc4e0';pop.classList.toggle('cor',cor&&!sheet&&PD.views[r.pg].filter(v=>v.s.some(s=>r.lit.includes(s[0]))).length>2);pop.classList.toggle('two',cs.length>1);pop.setAttribute('aria-label',r.s+': '+r.n.replace(/ [*†]/,''));
-  pop.innerHTML=`<div class="ph1"><span>${sheet?`${cs.length>1?esc(nm):nm.replace(/<\/?i>/g,t=>t[1]==='/'?'</small>':'<small>')}<small>· ${esc(r.s)}</small>`:esc(r.s)}</span><button type="button" aria-label="Close">×</button></div><div class="pc"></div>${r.t?`<p class="kn"><b>${cor?'Watch for':'Know before relying on it'}</b>${esc(r.t)}</p>`:''}${cor?`<a class="mg" href="#${r.a[0]}">${r.a[1]}</a>`:`<a class="mg" href="#measurement-guide-with-diagrams/${cs[0].p}">See it in the Measurement guide, page ${cs[0].p}</a>`}`;
+  pop.innerHTML=`<div class="ph1"><span>${sheet?`${cs.length>1?esc(nm):nm.replace(/<\/?i>/g,t=>t[1]==='/'?'</small>':'<small>')}<small>· ${esc(r.s)}</small>`:esc(r.s)}</span><button type="button" aria-label="Close">×</button></div><div class="pc"></div>${r.t?`<p class="kn"><b>${cor?'Watch for':'Know before relying on it'}</b>${esc(r.t)}</p>`:''}${cor?`<a class="mg" href="#${r.a[0]}">${r.a[1]}</a>`:LEARN[r.n]?`<a class="mg" href="#learn/${LEARN[r.n][0]}">Learn more about ${LEARN[r.n][1]}</a>`:`<a class="mg" href="#measurement-guide-with-diagrams/${cs[0].p}">See it in the Measurement guide, page ${cs[0].p}</a>`}`;
   const sh=pop.querySelector('.pc').attachShadow({mode:'open'});
   sh.innerHTML=cor?corCard(PD,r,sheet):`<style>${PD.css[theme]}
 :host{display:block;color:var(--ink);font:14.5px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif}.pl2{display:flex;flex-wrap:wrap;gap:2px;background:var(--mus)}.cd{flex:1 1 270px;overflow:visible;background:${theme==='dark'?'#171c21':'#fff'}}.cd h3{font-size:17px;padding:7px 12px 3px;background:none;color:${theme==='dark'?'#fff':'#111'}}.cd h3 i{font-size:13px!important;color:${theme==='dark'?'#c3c9d0':'#444'}!important}.cd svg{flex:none;height:auto;max-height:42vh;padding:2px}.ex3{font-size:14.5px;line-height:1.35;padding:8px 12px 10px}.ex3 p{margin:0 0 6px;padding-left:66px}.ex3 b{font-size:13px;width:62px;top:1px}${sheet?'.cd svg{max-height:var(--ph)}.ex3{font-size:14px;line-height:1.3;padding:5px 12px 6px}.ex3 p{margin:0 0 4px}'+(cs.length>1?'.cd h3{font-size:15px;padding:5px 12px 0}':'.cd h3{display:none}'):''}</style><div class="pl2">${cs.map(c=>`<div class="cd ${c.c}"><h3>${c.h}</h3>${c.s}<div class="ex3">${c.x}</div></div>`).join('')}</div>`;
@@ -391,8 +403,8 @@ function search(v){
   if($('mo'))$('mo').onclick=()=>{$('nb').innerHTML=nbox(nl,true)};
 }
 function go(h){if(h==='simulator'){location.href='simulator.html';return}if(location.hash.slice(1)===h){route();return}location.hash=h}
-let pr=null,onHeart=false;const draw=p=>pr?pair(pr[0],pr[1],p===-1):cur?guide(cur,p):onHeart?heart():home();
-function route(){const[s,p]=location.hash.slice(1).split('/'),two=s.split('+'),g=by[two[0]];if(g&&g!==cur)zoom=1;cur=g||null;onHeart=s==='heart';pr=g&&two.length>1?[two[0],by[two[1]]&&two[1]!==two[0]?two[1]:'']:null;q.value='';shut();scrollTo(0,0);root.classList.toggle('wide',!!g);draw(+p)}
+let pr=null,onHeart=false,lrn=null;const draw=p=>pr?pair(pr[0],pr[1],p===-1):cur?guide(cur,p):lrn!==null?learn(lrn):onHeart?heart():home();
+function route(){const[s,p]=location.hash.slice(1).split('/'),two=s.split('+'),g=by[two[0]];if(g&&g!==cur)zoom=1;cur=g||null;onHeart=s==='heart';lrn=s==='learn'?p||'':null;pr=g&&two.length>1?[two[0],by[two[1]]&&two[1]!==two[0]?two[1]:'']:null;q.value='';shut();scrollTo(0,0);root.classList.toggle('wide',!!g);draw(+p)}
 // suggestions under the search box
 const sg=$('sg'),SG=[...GUIDES.map(g=>({n:g.n,k:'Guide',w:wd(g.n),x:wd(SAY[g.s]||''),go:g.s})),{n:'Echo simulator',k:'Practice tool',w:['echo','simulator'],x:['simulation','practice','probe','training'],go:'simulator'},{n:'Heart map',k:'Pick a part of the heart',w:['heart','map'],x:['anatomy','chambers','parts'],go:'heart'},...[...new Set(NUMS.map(i=>i.n.replace(/ [*†]$/,'')))].map(n=>{const l=NUMS.filter(i=>i.n.replace(/ [*†]$/,'')===n);return{n,k:'Numbers',w:wd(n),x:wd(l.map(i=>i.a).join(' '))}}),...[...new Set(NUMS.map(i=>i.sec))].map(n=>({n:n.replace(/ \(.*\)$/,''),k:'Numbers',w:wd(n.replace(/\(.*\)$/,'')),x:wd(NUMS.find(i=>i.sec===n).sa),sec:1})).filter(x=>!NUMS.some(i=>i.n===x.n)),...FINDER.flatMap(f=>f[1]).map(r=>({n:r[0],k:by[r[1]].n,w:wd(r[0]),x:[],go:r[1],f:1}))];
 let sl=[],si=-1;
