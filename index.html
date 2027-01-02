@@ -122,8 +122,8 @@ img.th{width:84px;height:59px;object-fit:cover;object-position:top;border:1px so
 @media(max-width:1000px){.most{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.simb{gap:12px}.simb img{width:112px;aspect-ratio:auto}.simb em{display:none}.simb b{font-size:18px}.simb span{font-size:15px;padding:10px 10px 10px 0}.most{grid-template-columns:repeat(2,1fr)}.most a{font-size:16px}.hero{grid-template-columns:1fr;padding:12px;gap:14px}.hr{display:contents}#gs{order:1}#hs{order:2;grid-column:1}.pick{order:3}.jn{display:flex;margin:0 0 10px}#hs h3{scroll-margin-top:10px}.hero h3{margin-top:0}.heart{max-width:340px;margin:auto}.gs{grid-template-columns:1fr}.hit{grid-template-columns:84px 1fr;gap:10px}.hit img.th{width:84px;height:59px}.logo{width:36px;height:36px}.top{padding:8px 12px}h1{flex:1}.sw{order:3;flex-basis:100%}main{padding:12px}.tools h2{order:-1;flex-basis:100%}header{position:static}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-:root[data-view=simple] .hero,:root[data-view=simple] .hh,:root[data-view=simple] .ic,:root[data-view=simple] .strip svg,:root[data-view=simple] img.th,:root[data-view=simple] .most img,:root[data-view=simple] .simb img,:root[data-view=simple] #pv{display:none}
-:root[data-view=simple] *{animation:none!important;transition:none!important}
+:root[data-view=simple] .ic,:root[data-view=simple] .strip svg,:root[data-view=simple] img.th,:root[data-view=simple] .most img,:root[data-view=simple] .simb img,:root[data-view=simple] #pv{display:none}
+:root[data-view=simple] :not(.hero *){animation:none!important;transition:none!important}
 :root[data-view=simple] .box:not(.k) a,:root[data-view=simple] .gs a,:root[data-view=simple] .hit{grid-template-columns:1fr}
 :root[data-view=simple] .box:not(.k) a{padding:9px 12px}
 :root[data-view=simple] .gs a{padding:8px 12px 8px 18px;min-height:46px;box-shadow:inset 8px 0 0 var(--c)}
@@ -146,7 +146,7 @@ img.th{width:84px;height:59px;object-fit:cover;object-position:top;border:1px so
 <img id="pv" alt="" hidden>
 <button id="up" type="button" aria-label="Back to top" hidden>↑ Top</button>
 <footer>For learning. Adults. Not reviewed by a lab yet. † means common teaching that was not checked against a source. Patient unstable? Call for help first.</footer>
-<script src="data.js?v=17570992bf"></script>
+<script src="data.js?v=859abbb7a5"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),q=$('q'),root=document.documentElement;
@@ -157,7 +157,7 @@ let theme=load('echo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches
 const W=1122.52,H=793.7;
 const day=d=>{const[y,mo,a]=d.split('-');return'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[mo-1]+' '+ +a+', '+y};
 const link=s=>`<a href="#${s}">${esc(by[s].n)}</a>`;
-const V='17570992bf',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
+const V='859abbb7a5',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
 const th=s=>pic('t',s,'th'),fname=Object.fromEntries(FOLDERS.map(f=>[f[0],f[1]]));
 let part='lv';
 const lst=k=>{try{const v=JSON.parse(load(k)||'[]');return Array.isArray(v)?v.filter((s,i)=>by[s]&&v.indexOf(s)===i):[]}catch(e){return[]}};
@@ -196,19 +196,25 @@ function heartNums(k,all){
     return`<h4>${esc(s)}</h4><div class="hg">${it.map(i=>`<div class="hi"><b class="t">${esc(i.n)}</b> <small class="u">${esc(i.u)}</small>${i.r.map(nrow).join('')}</div>`).join('')}</div>${ns.map(n=>`<p class="hsn${n.startsWith('Our lab:')?' olb':''}">${esc(n)}</p>`).join('')}${src.length?`<p class="hsn">Source: ${esc(src.join('; '))}</p>`:''}`}).join('')+`<div class="hf">${sh.length<l.length?`<button type="button" id="ha">Show all ${l.length} numbers</button>`:''}<a href="#echo-sheet/${l[0].pg}">Echo sheet, page ${l[0].pg}</a><a href="#measurement-guide-with-diagrams/${l[0].m}">How to measure them</a></div>`;
   $('hb').onclick=()=>setNums(false);
   if($('ha'))$('ha').onclick=()=>{heartNums(k,true);e.querySelector('h3').focus({preventScroll:true})}}
-const SIMB='<a class="simb" href="simulator.html"><img src="img/simulator.jpg?v=17570992bf" width="440" height="367" alt=""><span><b>Echo simulator</b>Move a probe around a beating heart. TTE and TEE views, Doppler, and 22 conditions.</span><em>Open</em></a>',SIMW=['echo','simulator','simulation','practice','probe','training'];
+const SIMB='<a class="simb" href="simulator.html"><img src="img/simulator.jpg?v=859abbb7a5" width="440" height="367" alt=""><span><b>Echo simulator</b>Move a probe around a beating heart. TTE and TEE views, Doppler, and 22 conditions.</span><em>Open</em></a>',SIMW=['echo','simulator','simulation','practice','probe','training'];
+const EXPL='<nav class="rc ex" aria-label="Explore"><h2>Explore</h2><a class="b" style="--c:#8fcff2" href="simulator.html">Echo simulator</a><a class="b" style="--c:#ff9a8f" href="#heart">Heart map</a></nav>';
 const badge=n=>`<i class="n" style="background:${col[n]}">${n}</i>`;
 function home(){
   document.title='Echo guides (test)';
   const folders=FOLDERS.map(([n,t,c])=>{const l=GUIDES.filter(g=>g.f===n);return l.length?`<section class="box" id="f${n}" style="--c:${c}"><h3 style="background:${c}"><span class="ic">${ICON[n]}</span>${n}. ${esc(t)}</h3>${l.map(g=>`<a href="#${g.s}">${th(g.s)}<span>${esc(g.n)}</span></a>`).join('')}</section>`:''}).join('');
   const find=FINDER.map(([t,r])=>`<section class="box k"><h3>${esc(t)}</h3>${r.map(([a,s])=>`<a href="#${s}"><span>${esc(a)}</span><b>${esc(by[s].n)}</b>${badge(by[s].f)}</a>`).join('')}</section>`).join('');
   const news=NEWS.map(x=>`<h3>${day(x.d)}</h3>`+(x.text||[]).map(t=>`<p>${esc(t)}</p>`).join('')+(x.add?`<p><b>New guides:</b> ${x.add.map(link).join(', ')}</p>`:'')+(x.upd?`<p><b>Updated guides:</b> ${x.upd.map(link).join(', ')}</p>`:'')).join('');
-  m.innerHTML=`<div id="mine"></div>${SIMB}<div class="mh hh"><h2>Pick a part of the heart</h2><button type="button" id="hm" aria-controls="hero"></button></div><section class="hero" id="hero"><div class="hw">${HEART}<div class="hn" id="hn" aria-hidden="true"></div><button type="button" class="fb" id="fl"></button><div class="fc"><p class="c1"><i></i><span><b>Filling:</b> mitral and tricuspid valves open</span></p><p class="c2"><i></i><span><b>Squeezing:</b> aortic and pulmonic valves open</span></p><p class="d"><i style="background:#0a3f9c"></i>Blue: low oxygen, going to the lungs</p><p class="d"><i style="background:#c4001d"></i>Red: high oxygen, going to the body</p><p>Green means open. Slowed down, and simplified.</p></div></div><div class="hr"><div class="pick" role="group" aria-label="Parts of the heart">${PARTS.map(([k,n,c])=>`<button type="button" data-k="${k}" style="--c:${c}">${n}</button>`).join('')}</div><div id="gs" aria-live="polite"></div></div><div id="hs"></div></section><details class="new"><summary>What’s new (last change ${day(NEWS[0].d)})</summary><div>${news}</div></details><h2>All guides</h2><div class="cols">${folders}</div><h2>Which guide do I open?</h2><div class="cols">${find}</div>`;
-  mine();pick(part);
-  const fl=()=>{m.querySelector('.hw').classList.toggle('flow',flow);$('fl').textContent=flow?'Stop blood flow':'Show blood flow';$('fl').setAttribute('aria-pressed',flow)};fl();$('fl').onclick=()=>{flow=!flow;fl()};
-  const hm=()=>{$('hero').hidden=!heartOn;$('hm').textContent=heartOn?'Minimize':'Show heart';$('hm').setAttribute('aria-expanded',heartOn)};hm();$('hm').onclick=()=>{heartOn=!heartOn;save('echo-heart',heartOn?'on':'off');hm()};
+  m.innerHTML=`<div id="mine"></div>${EXPL}<details class="new"><summary>What’s new (last change ${day(NEWS[0].d)})</summary><div>${news}</div></details><h2>All guides</h2><div class="cols">${folders}</div><h2>Which guide do I open?</h2><div class="cols">${find}</div>`;
+  mine();
 }
-let flow=false,heartOn=load('echo-heart')!=='off',numsOn=load('echo-nums')!=='off';
+// the heart on its own page
+function heart(){
+  document.title='Heart map (test)';
+  m.innerHTML=`<div class="tools"><button type="button" id="bk">All guides</button><h2>Pick a part of the heart</h2></div><section class="hero" id="hero"><div class="hw">${HEART}<div class="hn" id="hn" aria-hidden="true"></div><button type="button" class="fb" id="fl"></button><div class="fc"><p class="c1"><i></i><span><b>Filling:</b> mitral and tricuspid valves open</span></p><p class="c2"><i></i><span><b>Squeezing:</b> aortic and pulmonic valves open</span></p><p class="d"><i style="background:#0a3f9c"></i>Blue: low oxygen, going to the lungs</p><p class="d"><i style="background:#c4001d"></i>Red: high oxygen, going to the body</p><p>Green means open. Slowed down, and simplified.</p></div></div><div class="hr"><div class="pick" role="group" aria-label="Parts of the heart">${PARTS.map(([k,n,c])=>`<button type="button" data-k="${k}" style="--c:${c}">${n}</button>`).join('')}</div><div id="gs" aria-live="polite"></div></div><div id="hs"></div></section>`;
+  $('bk').onclick=()=>go('');pick(part);
+  const fl=()=>{m.querySelector('.hw').classList.toggle('flow',flow);$('fl').textContent=flow?'Stop blood flow':'Show blood flow';$('fl').setAttribute('aria-pressed',flow)};fl();$('fl').onclick=()=>{flow=!flow;fl()};
+}
+let flow=false,numsOn=load('echo-nums')!=='off';
 function setNums(on){numsOn=on;save('echo-nums',on?'on':'off');heartNums(part);$('hb')&&$('hb').focus({preventScroll:true})}
 const hname=k=>{const p=PARTS.find(p=>p[0]===k),e=$('hn');e.style.setProperty('--c',p[2]);e.innerHTML=`<i></i>${esc(p[1])}<small>${p[3].length} guides</small>${pnums(k).length?`<small>${pnums(k).length} numbers</small>`:''}`};
 let hv='';
@@ -291,10 +297,10 @@ function search(v){
   if($('mo'))$('mo').onclick=()=>{$('nb').innerHTML=nbox(nl,true)};
 }
 function go(h){if(h==='simulator'){location.href='simulator.html';return}if(location.hash.slice(1)===h){route();return}location.hash=h}
-let pr=null;const draw=p=>pr?pair(pr[0],pr[1],p===-1):cur?guide(cur,p):home();
-function route(){const[s,p]=location.hash.slice(1).split('/'),two=s.split('+'),g=by[two[0]];if(g&&g!==cur)zoom=1;cur=g||null;pr=g&&two.length>1?[two[0],by[two[1]]&&two[1]!==two[0]?two[1]:'']:null;q.value='';shut();scrollTo(0,0);root.classList.toggle('wide',!!g);draw(+p)}
+let pr=null,onHeart=false;const draw=p=>pr?pair(pr[0],pr[1],p===-1):cur?guide(cur,p):onHeart?heart():home();
+function route(){const[s,p]=location.hash.slice(1).split('/'),two=s.split('+'),g=by[two[0]];if(g&&g!==cur)zoom=1;cur=g||null;onHeart=s==='heart';pr=g&&two.length>1?[two[0],by[two[1]]&&two[1]!==two[0]?two[1]:'']:null;q.value='';shut();scrollTo(0,0);root.classList.toggle('wide',!!g);draw(+p)}
 // suggestions under the search box
-const sg=$('sg'),SG=[...GUIDES.map(g=>({n:g.n,k:'Guide',w:wd(g.n),x:wd(SAY[g.s]||''),go:g.s})),{n:'Echo simulator',k:'Practice tool',w:['echo','simulator'],x:['simulation','practice','probe','training'],go:'simulator'},...[...new Set(NUMS.map(i=>i.n.replace(/ [*†]$/,'')))].map(n=>{const l=NUMS.filter(i=>i.n.replace(/ [*†]$/,'')===n);return{n,k:'Numbers',w:wd(n),x:wd(l.map(i=>i.a).join(' '))}}),...[...new Set(NUMS.map(i=>i.sec))].map(n=>({n:n.replace(/ \(.*\)$/,''),k:'Numbers',w:wd(n.replace(/\(.*\)$/,'')),x:wd(NUMS.find(i=>i.sec===n).sa),sec:1})).filter(x=>!NUMS.some(i=>i.n===x.n)),...FINDER.flatMap(f=>f[1]).map(r=>({n:r[0],k:by[r[1]].n,w:wd(r[0]),x:[],go:r[1],f:1}))];
+const sg=$('sg'),SG=[...GUIDES.map(g=>({n:g.n,k:'Guide',w:wd(g.n),x:wd(SAY[g.s]||''),go:g.s})),{n:'Echo simulator',k:'Practice tool',w:['echo','simulator'],x:['simulation','practice','probe','training'],go:'simulator'},{n:'Heart map',k:'Pick a part of the heart',w:['heart','map'],x:['anatomy','chambers','parts'],go:'heart'},...[...new Set(NUMS.map(i=>i.n.replace(/ [*†]$/,'')))].map(n=>{const l=NUMS.filter(i=>i.n.replace(/ [*†]$/,'')===n);return{n,k:'Numbers',w:wd(n),x:wd(l.map(i=>i.a).join(' '))}}),...[...new Set(NUMS.map(i=>i.sec))].map(n=>({n:n.replace(/ \(.*\)$/,''),k:'Numbers',w:wd(n.replace(/\(.*\)$/,'')),x:wd(NUMS.find(i=>i.sec===n).sa),sec:1})).filter(x=>!NUMS.some(i=>i.n===x.n)),...FINDER.flatMap(f=>f[1]).map(r=>({n:r[0],k:by[r[1]].n,w:wd(r[0]),x:[],go:r[1],f:1}))];
 let sl=[],si=-1;
 function shut(){sg.hidden=true;sl=[];si=-1;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')}
 function sug(v){
@@ -322,7 +328,7 @@ function useTheme(t){if(t===theme)return;theme=t;setTheme();hide();
 $('th').onclick=()=>{useTheme(theme==='dark'?'light':'dark');save('echo-theme',theme)};
 $('th').addEventListener('pointerenter',ready);
 addEventListener('storage',e=>{if(e.key==='echo-theme'&&(e.newValue==='dark'||e.newValue==='light'))useTheme(e.newValue);if(e.key==='echo-view'&&e.newValue)useView(e.newValue)});
-const setView=()=>{const s=root.dataset.view==='simple';$('vw').textContent=s?'Full view':'Simple view';$('vw').title=s?'Show the heart and pictures':'Hide the heart and pictures'};
+const setView=()=>{const s=root.dataset.view==='simple';$('vw').textContent=s?'Full view':'Simple view';$('vw').title=s?'Show the pictures':'Hide the pictures'};
 function useView(v){root.dataset.view=v==='simple'?'simple':'full';hide();setView();hh();guide.size&&guide.size()}
 $('vw').onclick=()=>{useView(root.dataset.view==='simple'?'full':'simple');save('echo-view',root.dataset.view)};setView();
 $('home').onclick=()=>go('');
