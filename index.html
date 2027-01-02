@@ -48,6 +48,10 @@ mark{background:#ffd84d;color:#111;border-radius:3px}
 iframe{color-scheme:light;border:0;display:block;transform-origin:0 0}
 .note,footer{color:var(--soft);font-size:14px}
 footer{max-width:1320px;margin:20px auto 0;padding:16px;border-top:1px solid var(--line)}
+#pop{position:fixed;z-index:40;width:350px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;overscroll-behavior:contain;background:var(--card);border:2px solid var(--c);border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.45)}#pop[hidden]{display:none}#pop.two{width:600px}
+#pop .ph1{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;background:var(--c);color:#111;font-weight:800;font-size:14px;line-height:1.2;padding:3px 4px 3px 12px}#pop .ph1 span{flex:1}#pop .ph1 button{all:unset;box-sizing:border-box;cursor:pointer;min-width:36px;height:36px;text-align:center;font:700 22px/36px "Helvetica Neue",Arial,sans-serif;border-radius:8px}#pop .ph1 button:hover{background:rgba(0,0,0,.14)}#pop .ph1 button:focus-visible{outline:3px solid #111;outline-offset:-3px}
+#pop .kn{margin:0;padding:8px 12px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.35}#pop .kn b{display:block;font-size:13px}#pop .mg{display:block;padding:8px 12px 10px;border-top:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:700}
+#pop.sheet{left:0!important;right:0;width:auto;max-width:none;max-height:64vh;max-height:64dvh;border-radius:14px}#pop.sheet .ph1 button{min-width:44px;height:44px;line-height:44px}
 .logo{width:42px;height:42px;flex:none;display:block}
 .band{height:5px;display:flex}.band i{flex:1}
 .most{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
@@ -146,7 +150,7 @@ img.th{width:84px;height:59px;object-fit:cover;object-position:top;border:1px so
 <img id="pv" alt="" hidden>
 <button id="up" type="button" aria-label="Back to top" hidden>↑ Top</button>
 <footer>For learning. Adults. Not reviewed by a lab yet. † means common teaching that was not checked against a source. Patient unstable? Call for help first.</footer>
-<script src="data.js?v=859abbb7a5"></script>
+<script src="data.js?v=e250b35e0d"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),q=$('q'),root=document.documentElement;
@@ -157,7 +161,7 @@ let theme=load('echo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches
 const W=1122.52,H=793.7;
 const day=d=>{const[y,mo,a]=d.split('-');return'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[mo-1]+' '+ +a+', '+y};
 const link=s=>`<a href="#${s}">${esc(by[s].n)}</a>`;
-const V='859abbb7a5',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
+const V='e250b35e0d',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
 const th=s=>pic('t',s,'th'),fname=Object.fromEntries(FOLDERS.map(f=>[f[0],f[1]]));
 let part='lv';
 const lst=k=>{try{const v=JSON.parse(load(k)||'[]');return Array.isArray(v)?v.filter((s,i)=>by[s]&&v.indexOf(s)===i):[]}catch(e){return[]}};
@@ -196,7 +200,7 @@ function heartNums(k,all){
     return`<h4>${esc(s)}</h4><div class="hg">${it.map(i=>`<div class="hi"><b class="t">${esc(i.n)}</b> <small class="u">${esc(i.u)}</small>${i.r.map(nrow).join('')}</div>`).join('')}</div>${ns.map(n=>`<p class="hsn${n.startsWith('Our lab:')?' olb':''}">${esc(n)}</p>`).join('')}${src.length?`<p class="hsn">Source: ${esc(src.join('; '))}</p>`:''}`}).join('')+`<div class="hf">${sh.length<l.length?`<button type="button" id="ha">Show all ${l.length} numbers</button>`:''}<a href="#echo-sheet/${l[0].pg}">Echo sheet, page ${l[0].pg}</a><a href="#measurement-guide-with-diagrams/${l[0].m}">How to measure them</a></div>`;
   $('hb').onclick=()=>setNums(false);
   if($('ha'))$('ha').onclick=()=>{heartNums(k,true);e.querySelector('h3').focus({preventScroll:true})}}
-const SIMB='<a class="simb" href="simulator.html"><img src="img/simulator.jpg?v=859abbb7a5" width="440" height="367" alt=""><span><b>Echo simulator</b>Move a probe around a beating heart. TTE and TEE views, Doppler, and 22 conditions.</span><em>Open</em></a>',SIMW=['echo','simulator','simulation','practice','probe','training'];
+const SIMB='<a class="simb" href="simulator.html"><img src="img/simulator.jpg?v=e250b35e0d" width="440" height="367" alt=""><span><b>Echo simulator</b>Move a probe around a beating heart. TTE and TEE views, Doppler, and 22 conditions.</span><em>Open</em></a>',SIMW=['echo','simulator','simulation','practice','probe','training'];
 const EXPL='<nav class="rc ex" aria-label="Explore"><h2>Explore</h2><a class="b" style="--c:#8fcff2" href="simulator.html">Echo simulator</a><a class="b" style="--c:#ff9a8f" href="#heart">Heart map</a></nav>';
 const badge=n=>`<i class="n" style="background:${col[n]}">${n}</i>`;
 function home(){
@@ -234,7 +238,7 @@ function pair(a,b,keep){
   document.title='Side by side (test)';const ss=[a,b];if(!keep)ss.forEach(s=>s&&seen(s));
   m.innerHTML=`<div class="tools"><button type="button" id="bk">All guides</button><h2>Side by side</h2></div><div class="pair">${ss.map((s,k)=>{const g=by[s];if(!g)return`<section class="pane" aria-label="Second guide"><div class="pt" style="--c:var(--line)"><select aria-label="Pick the second guide">${opts('')}</select><button type="button" class="cx">Close</button></div><div class="ps pe"><h3 style="margin-top:0">Pick the second guide</h3><p>Use the list above, or one of these related guides:</p><div class="gs">${REL[a].map(r=>`<a href="#${a}+${r}" style="--c:${col[by[r].f]}">${th(r)}<span>${esc(by[r].n)}</span></a>`).join('')}</div></div></section>`;
     const np=g.g.reduce((x,y)=>x+y,0);return`<section class="pane" aria-label="${esc(g.n)}"><div class="pt" style="--c:${col[g.f]}"><select aria-label="${k?'Second':'First'} guide">${opts(s)}</select>${np>1?`<span class="pp">${s==='pocket-cards'?'Card':'Page'} ${Array.from({length:np},(_,i)=>`<button type="button" aria-label="Page ${i+1}">${i+1}</button>`).join('')}</span>`:''}<button type="button" class="zz" data-z=".8" aria-label="Zoom out">−</button><button type="button" class="zz" data-z="1.25" aria-label="Zoom in">+</button><button type="button" class="cx" aria-label="Close ${esc(g.n)}">Close</button></div><div class="ps">${g.g.map((n,i)=>`<div class="seg"><iframe title="${esc(g.n)}, part ${i+1}" scrolling="no" src="p/${s}-${theme}-${i+1}.html?v=${V}"></iframe></div>`).join('')}</div></section>`}).join('')}</div>`;
-  $('bk').onclick=()=>go('');
+  $('bk').onclick=()=>go('');pops();
   const P=[...m.querySelectorAll('.pane')].map((el,k)=>{const g=by[ss[k]],o=ss[1-k],box=el.querySelector('.ps'),pk=ss[k]==='pocket-cards';let z=1;
     el.querySelector('select').onchange=e=>{const v=e.target.value;if(!v)return;go(v===o?ss[1]+'+'+ss[0]:k?ss[0]+'+'+v:v+'+'+ss[1])};
     el.querySelector('.cx').onclick=()=>go(o||a);
@@ -248,14 +252,70 @@ function pair(a,b,keep){
     box.addEventListener('scroll',mark,{passive:true});return size});
   guide.mark=()=>{};guide.size=()=>{if(m.querySelector('.pair'))P.forEach(f=>f())};guide.size();guide.size();
 }
+// Echo sheet: point at (or tap) a measurement for a picture and a short explanation. Pictures and words come from the Measurement guide.
+const pop=document.createElement('div');pop.id='pop';pop.hidden=true;pop.setAttribute('role','dialog');document.body.append(pop);
+const PCOL={lh:'#ff9696',rh:'#19c8ff',gv:'#c4a0ff',mv:'#ff7df0',av:'#ff9696',tv:'#4a9dff',pvv:'#12ecf0',pro:'#7fc4e0'};
+let popOn=true,PD=null,pz=null,pin=false,popT=0;try{popOn=localStorage.getItem('echo-pop')!=='off'}catch(e){}
+const pclose=()=>{clearTimeout(popT);if(pz)pz.classList.remove('on');pz=null;pin=false;pop.hidden=true};
+function popen(z,f,r,stay,keys){
+  clearTimeout(popT);if(pz&&pz!==z)pz.classList.remove('on');const same=pz===z&&!pop.hidden;pz=z;pin=stay;z.classList.add('on');if(same)return;
+  const cs=r.k.map(k=>PD.cards[k]);pop.style.setProperty('--c',PCOL[cs[0].c]||'#7fc4e0');pop.classList.toggle('two',cs.length>1);pop.setAttribute('aria-label',r.s+': '+r.n.replace(/ [*†]/,''));
+  pop.innerHTML=`<div class="ph1"><span>${esc(r.s)}</span><button type="button" aria-label="Close">×</button></div><div class="pc"></div>${r.t?`<p class="kn"><b>Know before relying on it</b>${esc(r.t)}</p>`:''}<a class="mg" href="#measurement-guide-with-diagrams/${cs[0].p}">See it in the Measurement guide, page ${cs[0].p}</a>`;
+  const sh=pop.querySelector('.pc').attachShadow({mode:'open'});
+  sh.innerHTML=`<style>${PD.css[theme]}
+:host{display:block;color:var(--ink);font:14.5px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif}.pl2{display:flex;flex-wrap:wrap;gap:2px;background:var(--mus)}.cd{flex:1 1 270px;overflow:visible;background:${theme==='dark'?'#171c21':'#fff'}}.cd h3{font-size:17px;padding:7px 12px 3px;background:none;color:${theme==='dark'?'#fff':'#111'}}.cd h3 i{font-size:13px!important;color:${theme==='dark'?'#c3c9d0':'#444'}!important}.cd svg{flex:none;height:auto;max-height:42vh;padding:2px}.ex3{font-size:14.5px;line-height:1.35;padding:8px 12px 10px}.ex3 p{margin:0 0 6px;padding-left:66px}.ex3 b{font-size:13px;width:62px;top:1px}</style><div class="pl2">${cs.map(c=>`<div class="cd ${c.c}"><h3>${c.h}</h3>${c.s}<div class="ex3">${c.x}</div></div>`).join('')}</div>`;
+  pop.querySelector('button').onclick=()=>{const b=pz;pclose();if(b)b.focus({preventScroll:true})};
+  pop.hidden=false;pop.scrollTop=0;
+  const F=f.getBoundingClientRect(),k=F.width/f.offsetWidth,q0=z.getBoundingClientRect(),a={l:F.left+q0.left*k,r:F.left+q0.right*k,t:F.top+q0.top*k,b:F.top+q0.bottom*k},iw=document.documentElement.clientWidth,sheet=iw<700;
+  pop.classList.toggle('sheet',sheet);pop.style.cssText=`--c:${PCOL[cs[0].c]||'#7fc4e0'}`;
+  if(sheet){pop.style.bottom='0';const y0=scrollY,over=a.b+8-pop.getBoundingClientRect().top;if(over>0){scrollBy(0,over);const left=over-(scrollY-y0);if(left>4){pop.style.bottom='';pop.style.top='0'}}return}
+  let w=pop.offsetWidth,ht=pop.offsetHeight;const g=10,room=Math.max(iw-8-a.r-g,a.l-g-8);if(room<w&&room>=250&&a.b+g+ht>innerHeight-8&&a.t-g-ht<8){pop.style.width=(w=Math.floor(room))+'px';ht=pop.offsetHeight}let x=a.r+g,y=(a.t+a.b)/2-Math.min(ht/2,120);
+  if(x+w>iw-7)x=a.l-g-w;
+  if(x<8){x=Math.max(8,Math.min(iw-w-8,(a.l+a.r)/2-w/2));y=a.b+g+ht<innerHeight-8?a.b+g:a.t-g-ht>8?a.t-g-ht:y}
+  pop.style.left=x+'px';pop.style.top=Math.max(8,Math.min(innerHeight-ht-8,y))+'px';
+}
+const pleave=()=>{clearTimeout(popT);if(!pin)popT=setTimeout(pclose,220)};
+pop.addEventListener('pointerenter',()=>{if(!pin)clearTimeout(popT)});pop.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')pleave()});
+pop.addEventListener('click',e=>{if(e.target.closest('a.mg'))pclose()});
+const pesc=e=>{if(e.key==='Escape'&&!pop.hidden){const b=pz;pclose();if(b&&b.ownerDocument.hasFocus())b.focus({preventScroll:true})}};
+addEventListener('keydown',pesc);addEventListener('hashchange',pclose);addEventListener('resize',pclose);q.addEventListener('input',pclose);
+addEventListener('scroll',e=>{if(!pop.hidden&&!pop.classList.contains('sheet')&&!pop.contains(e.target))pclose();else if(pop.hidden)clearTimeout(popT)},{passive:true,capture:true});
+document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!pop.contains(e.target))pclose()});
+function zones(f){
+  const d=f.contentDocument;if(!d||!d.body||d.querySelector('.hz')||!PD)return;const pg=[...d.querySelectorAll('.page')].slice(0,2),Z=[];
+  const uni=a=>{const r=a.map(e=>e.getBoundingClientRect());return{l:Math.min(...r.map(b=>b.left)),t:Math.min(...r.map(b=>b.top)),r:Math.max(...r.map(b=>b.right)),b:Math.max(...r.map(b=>b.bottom))}};
+  pg.flatMap(p=>[...p.querySelectorAll('section td.p')]).forEach((c,i)=>{const e=PD.rows[i],rows=[c.parentNode];let n=c.parentNode;for(let k=1;k<c.rowSpan;k++)rows.push(n=n.nextElementSibling);
+    if(/^(GLS|RV free wall strain|LA strain)/.test(e.n))while((n=n.nextElementSibling)&&n.querySelector('td.nt'))rows.push(n);Z.push([uni(rows),e])});
+  const rap=d.querySelector('table.rap');if(rap)PD.rap.forEach((e,i)=>Z.push([uni([...rap.rows].map(r=>r.cells[i])),e]));
+  const D=d.querySelector('.dia'),T=D?D.querySelectorAll('table.d'):[];
+  if(T.length>1){PD.dia.th.forEach((e,i)=>Z.push([uni([...T[0].rows].map(r=>r.cells[i])),e]));PD.dia.age.forEach((e,i)=>Z.push([uni([T[1].rows[i+1]]),e]));
+    const R=[...D.querySelectorAll('svg rect')].map(r=>r.getBoundingClientRect()),done=new Set();
+    D.querySelectorAll('svg text').forEach(t=>{const m=PD.dia.svg.find(x=>new RegExp(x[0]).test(t.textContent));if(!m)return;const b=t.getBoundingClientRect(),x=(b.left+b.right)/2,y=(b.top+b.bottom)/2,w=R.filter(r=>r.left<x&&r.right>x&&r.top<y&&r.bottom>y).sort((p,o)=>p.width*p.height-o.width*o.height)[0];
+      if(!w)return;const line=/^(Pulm|LARS|LAVi|Alt|E\/e|TR\/)/.test(t.textContent),z=line?{l:w.left+3,r:w.right-3,t:b.top,b:b.bottom}:{l:w.left,t:w.top,r:w.right,b:w.bottom},k=[z.l,z.t].map(Math.round).join();if(!done.has(k)){done.add(k);Z.push([z,m[1]])}})}
+  const st=d.createElement('style');st.textContent='.hz{all:unset;position:absolute;box-sizing:border-box;cursor:help;border-radius:3px;-webkit-tap-highlight-color:transparent}.hz:hover,.hz.on,.hz:focus-visible{box-shadow:0 0 0 2.5px #1a73e8}@media print{.hz{display:none}}';d.head.append(st);
+  const sx=d.defaultView.scrollX,sy=d.defaultView.scrollY,B=Z.map(([z,e],i)=>{const b=d.createElement('button');b.type='button';b.className='hz';b.tabIndex=i?-1:0;b.setAttribute('aria-label',e.s+', '+e.n+': show picture and explanation');b.style.cssText=`left:${z.l+sx}px;top:${z.t+sy}px;width:${z.r-z.l}px;height:${z.b-z.t}px`;
+    b.addEventListener('pointerenter',v=>{if(v.pointerType!=='mouse'||pin)return;clearTimeout(popT);popT=setTimeout(()=>popen(b,f,e,false),pop.hidden?350:140)});
+    b.addEventListener('pointerleave',v=>{if(v.pointerType==='mouse')pleave()});
+    b.addEventListener('click',v=>{if(pz===b&&pin){pclose();return}popen(b,f,e,true);if(!v.detail)pop.querySelector('button').focus()});
+    b.addEventListener('keydown',v=>{const n=v.key==='ArrowDown'||v.key==='ArrowRight'?i+1:v.key==='ArrowUp'||v.key==='ArrowLeft'?i-1:-1;if(B[n]){v.preventDefault();b.tabIndex=-1;B[n].tabIndex=0;B[n].focus()}});
+    d.body.append(b);return b});
+  d.addEventListener('keydown',pesc);d.addEventListener('pointerdown',v=>{if(!v.target.classList.contains('hz')&&!pop.hidden)pclose()});
+}
+function pops(){
+  pclose();const fs=[...m.querySelectorAll('iframe[src^="p/echo-sheet-"]')];
+  fs.forEach(f=>{const go1=()=>{if(!f.isConnected)return;const d=f.contentDocument;if(!popOn){if(d)d.querySelectorAll('.hz').forEach(b=>b.remove());return}
+    (PD?Promise.resolve():fetch('p/pop-echo-sheet.json?v='+V).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{PD=j})).then(()=>{if(popOn&&f.isConnected)zones(f)}).catch(()=>{})};
+    f.addEventListener('load',go1);if(f.contentDocument&&f.contentDocument.querySelector('.page')&&f.contentDocument.readyState==='complete')go1()});
+  const b=$('pp');if(b){b.textContent=popOn?'Pop-ups: on':'Pop-ups: off';b.setAttribute('aria-pressed',popOn);$('ph').hidden=!popOn}
+}
 function guide(g,page){
   const np=g.g.reduce((a,b)=>a+b,0),word=g.s==='pocket-cards'?'Card':'Page';
   document.title=g.n+' (test)';
   const pocket=g.s==='pocket-cards';
-  m.innerHTML=`<button type="button" class="strip" id="fs" style="--c:${col[g.f]};background:${col[g.f]}">${ICON[g.f]}<span>${g.f}. ${esc(fname[g.f])}</span></button><div class="tools"><button type="button" id="bk">All guides</button><h2>${esc(g.n)}</h2><button type="button" class="star" id="st"></button><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zf">Fit</button><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" class="sbs" id="sb">Side by side</button><a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-${theme}.pdf?v=${V}">Color PDF</a><a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-gray.pdf?v=${V}">Black and white PDF</a></div><p class="when">Last changed ${day(g.d)} (version ${g.v})</p>${np>1?`<nav class="pgs" aria-label="${word}s"><span>${word}</span>${Array.from({length:np},(_,i)=>`<button type="button" aria-label="${word} ${i+1}">${i+1}</button>`).join('')}</nav>`:''}<div class="scroll" id="sc">${g.g.map((n,k)=>`<div class="seg"><iframe title="${esc(g.n)}, part ${k+1}" scrolling="no" src="p/${g.s}-${theme}-${k+1}.html?v=${V}"></iframe></div>`).join('')}</div><p class="note">On a phone, turn it sideways or tap + to zoom.</p><section class="rel"><h2>Related guides</h2>${tiles(REL[g.s])}</section>`;
+  m.innerHTML=`<button type="button" class="strip" id="fs" style="--c:${col[g.f]};background:${col[g.f]}">${ICON[g.f]}<span>${g.f}. ${esc(fname[g.f])}</span></button><div class="tools"><button type="button" id="bk">All guides</button><h2>${esc(g.n)}</h2><button type="button" class="star" id="st"></button><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zf">Fit</button><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" class="sbs" id="sb">Side by side</button>${g.s==='echo-sheet'?'<button type="button" id="pp"></button>':''}<a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-${theme}.pdf?v=${V}">Color PDF</a><a class="b" target="_blank" rel="noopener" href="pdf/${g.s}-gray.pdf?v=${V}">Black and white PDF</a></div><p class="when">Last changed ${day(g.d)} (version ${g.v})${g.s==='echo-sheet'?`<span id="ph">. ${matchMedia('(hover:hover)').matches?'Point at':'Tap'} a measurement to see a picture and short explanation.</span>`:''}</p>${np>1?`<nav class="pgs" aria-label="${word}s"><span>${word}</span>${Array.from({length:np},(_,i)=>`<button type="button" aria-label="${word} ${i+1}">${i+1}</button>`).join('')}</nav>`:''}<div class="scroll" id="sc">${g.g.map((n,k)=>`<div class="seg"><iframe title="${esc(g.n)}, part ${k+1}" scrolling="no" src="p/${g.s}-${theme}-${k+1}.html?v=${V}"></iframe></div>`).join('')}</div><p class="note">On a phone, turn it sideways or tap + to zoom.</p><section class="rel"><h2>Related guides</h2>${tiles(REL[g.s])}</section>`;
   const st=()=>{const on=favs.includes(g.s),b=$('st');b.innerHTML=STAR+(on?'Saved':'Save');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Remove from favorites':'Save to favorites')};st();
   $('st').onclick=()=>{favs=lst('echo-favs').length||!favs.length?lst('echo-favs'):favs;favs=favs.includes(g.s)?favs.filter(s=>s!==g.s):[...favs,g.s];save('echo-favs',JSON.stringify(favs));st()};
-  seen(g.s);$('sb').onclick=()=>go(g.s+'+');
+  seen(g.s);$('sb').onclick=()=>go(g.s+'+');if($('pp'))$('pp').onclick=()=>{popOn=!popOn;save('echo-pop',popOn?'on':'off');pops()};pops();
   $('bk').onclick=()=>go('');
   $('fs').onclick=()=>{const n='f'+g.f;go('');setTimeout(()=>{const e=$(n);e&&e.scrollIntoView()},60)};
   const size=()=>{
