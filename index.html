@@ -53,6 +53,7 @@ footer{max-width:1320px;margin:20px auto 0;padding:16px;border-top:1px solid var
 .most{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 .most a{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;color:#111;font-weight:800;font-size:17px;line-height:1.2;text-decoration:none;border:2px solid var(--c);background:var(--c)}
 .most img{width:100%;aspect-ratio:2;object-fit:cover;display:block;background:var(--card)}
+.most img{object-position:top}.qn{margin:8px 0 0}.rc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}.rc h2{font-size:16px;margin:0 4px 0 0}.rc a.b{box-shadow:inset 7px 0 0 var(--c);padding-left:18px;font-size:15px;line-height:1.2}.rc button{font-size:14px;padding:0 12px;color:var(--soft)}
 .most span{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:7px 8px}
 .most a:hover,.pick button:hover{box-shadow:0 0 0 3px var(--ink)}
 .simb{display:flex;align-items:stretch;gap:16px;margin:16px 0 0;border:2px solid #8fcff2;border-radius:12px;overflow:hidden;background:var(--card);color:inherit;text-decoration:none}.simb:hover{box-shadow:0 0 0 3px var(--ink)}.simb img{width:180px;height:auto;aspect-ratio:1.2;object-fit:cover;background:#000;flex:none;display:block}.simb span{flex:1;align-self:center;padding:12px 0;line-height:1.35}.simb b{display:block;font-size:20px;line-height:1.2;margin-bottom:4px}.simb em{font-style:normal;font-weight:800;align-self:center;background:#8fcff2;color:#111;border-radius:8px;padding:11px 18px;margin-right:16px;white-space:nowrap}
@@ -145,7 +146,7 @@ img.th{width:84px;height:59px;object-fit:cover;object-position:top;border:1px so
 <img id="pv" alt="" hidden>
 <button id="up" type="button" aria-label="Back to top" hidden>↑ Top</button>
 <footer>For learning. Adults. Not reviewed by a lab yet. † means common teaching that was not checked against a source. Patient unstable? Call for help first.</footer>
-<script src="data.js?v=83d4f511b9"></script>
+<script src="data.js?v=17570992bf"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),q=$('q'),root=document.documentElement;
@@ -156,15 +157,17 @@ let theme=load('echo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches
 const W=1122.52,H=793.7;
 const day=d=>{const[y,mo,a]=d.split('-');return'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[mo-1]+' '+ +a+', '+y};
 const link=s=>`<a href="#${s}">${esc(by[s].n)}</a>`;
-const V='83d4f511b9',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
+const V='17570992bf',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
 const th=s=>pic('t',s,'th'),fname=Object.fromEntries(FOLDERS.map(f=>[f[0],f[1]]));
 let part='lv';
 const lst=k=>{try{const v=JSON.parse(load(k)||'[]');return Array.isArray(v)?v.filter((s,i)=>by[s]&&v.indexOf(s)===i):[]}catch(e){return[]}};
-let favs=lst('echo-favs'),rec=lst('echo-recent').slice(0,6);
+let favs=lst('echo-favs'),rec=lst('echo-recent').slice(0,12);
 const tiles=a=>`<div class="gs">${a.map(s=>`<a href="#${s}" style="--c:${col[by[s].f]}">${th(s)}<span>${esc(by[s].n)}</span></a>`).join('')}</div>`;
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.7 6.2.8-4.500 4.300 1.100 6.200L12 17l-5.500 3 1.100-6.200L3.100 9.500l6.200-.8z"/></svg>';
-function mine(){const e=$('mine');if(!e)return;
-  e.innerHTML=(favs.length?`<div class="mh"><h2>Favorites</h2></div>${tiles(favs)}`:'')+(rec.length?`<div class="mh"><h2>Recently opened</h2><button type="button" id="cl">Clear list</button></div>${tiles(rec)}${favs.length?'':'<p class="note">Press the star on any guide to keep it at the top of this page.</p>'}`:'');
+// Quick access: starred guides first, then the starter guides until there are six
+const quick=()=>{const c=Object.fromEntries(MOST),l=favs.map(s=>[s,c[s]||col[by[s].f]]);for(const x of MOST)if(l.length<6&&!favs.includes(x[0]))l.push(x);return l};
+function mine(){const e=$('mine');if(!e)return;const ql=quick(),has=Object.fromEntries(MOST),r=rec.filter(s=>!ql.some(x=>x[0]===s)).slice(0,5);
+  e.innerHTML=`<h2>Quick access</h2><nav class="most" aria-label="Quick access guides">${ql.map(([s,c])=>`<a style="--c:${c}" href="#${s}">${pic(has[s]?'m':'v',s,'',1)}<span>${esc(by[s].n)}</span></a>`).join('')}</nav>${favs.length?'':'<p class="note qn">Press the star on any guide to put it first here.</p>'}`+(r.length?`<div class="rc"><h2>Recently opened</h2>${r.map(s=>`<a class="b" style="--c:${col[by[s].f]}" href="#${s}">${esc(by[s].n)}</a>`).join('')}<button type="button" id="cl">Clear</button></div>`:'');
   if($('cl'))$('cl').onclick=()=>{rec=[];save('echo-recent','[]');mine()}}
 // quick numbers: every value comes from the Echo sheet
 const nz=s=>s.toLowerCase().replace(/[′’'‘]/g,'').replace(/½/g,'1/2').replace(/[^a-z0-9/]+/g,' ').trim(),wd=s=>nz(s).split(' ').filter(Boolean);
@@ -193,15 +196,14 @@ function heartNums(k,all){
     return`<h4>${esc(s)}</h4><div class="hg">${it.map(i=>`<div class="hi"><b class="t">${esc(i.n)}</b> <small class="u">${esc(i.u)}</small>${i.r.map(nrow).join('')}</div>`).join('')}</div>${ns.map(n=>`<p class="hsn${n.startsWith('Our lab:')?' olb':''}">${esc(n)}</p>`).join('')}${src.length?`<p class="hsn">Source: ${esc(src.join('; '))}</p>`:''}`}).join('')+`<div class="hf">${sh.length<l.length?`<button type="button" id="ha">Show all ${l.length} numbers</button>`:''}<a href="#echo-sheet/${l[0].pg}">Echo sheet, page ${l[0].pg}</a><a href="#measurement-guide-with-diagrams/${l[0].m}">How to measure them</a></div>`;
   $('hb').onclick=()=>setNums(false);
   if($('ha'))$('ha').onclick=()=>{heartNums(k,true);e.querySelector('h3').focus({preventScroll:true})}}
-const SIMB='<a class="simb" href="simulator.html"><img src="img/simulator.jpg?v=83d4f511b9" width="440" height="367" alt=""><span><b>Echo simulator</b>Move a probe around a beating heart. TTE and TEE views, Doppler, and 22 conditions.</span><em>Open</em></a>',SIMW=['echo','simulator','simulation','practice','probe','training'];
+const SIMB='<a class="simb" href="simulator.html"><img src="img/simulator.jpg?v=17570992bf" width="440" height="367" alt=""><span><b>Echo simulator</b>Move a probe around a beating heart. TTE and TEE views, Doppler, and 22 conditions.</span><em>Open</em></a>',SIMW=['echo','simulator','simulation','practice','probe','training'];
 const badge=n=>`<i class="n" style="background:${col[n]}">${n}</i>`;
 function home(){
   document.title='Echo guides (test)';
   const folders=FOLDERS.map(([n,t,c])=>{const l=GUIDES.filter(g=>g.f===n);return l.length?`<section class="box" id="f${n}" style="--c:${c}"><h3 style="background:${c}"><span class="ic">${ICON[n]}</span>${n}. ${esc(t)}</h3>${l.map(g=>`<a href="#${g.s}">${th(g.s)}<span>${esc(g.n)}</span></a>`).join('')}</section>`:''}).join('');
   const find=FINDER.map(([t,r])=>`<section class="box k"><h3>${esc(t)}</h3>${r.map(([a,s])=>`<a href="#${s}"><span>${esc(a)}</span><b>${esc(by[s].n)}</b>${badge(by[s].f)}</a>`).join('')}</section>`).join('');
-  const most=MOST.map(([s,c])=>`<a style="--c:${c}" href="#${s}">${pic('m',s,'',1)}<span>${esc(by[s].n)}</span></a>`).join('');
   const news=NEWS.map(x=>`<h3>${day(x.d)}</h3>`+(x.text||[]).map(t=>`<p>${esc(t)}</p>`).join('')+(x.add?`<p><b>New guides:</b> ${x.add.map(link).join(', ')}</p>`:'')+(x.upd?`<p><b>Updated guides:</b> ${x.upd.map(link).join(', ')}</p>`:'')).join('');
-  m.innerHTML=`<div id="mine"></div><h2>Most used</h2><nav class="most" aria-label="Most used guides">${most}</nav>${SIMB}<div class="mh hh"><h2>Pick a part of the heart</h2><button type="button" id="hm" aria-controls="hero"></button></div><section class="hero" id="hero"><div class="hw">${HEART}<div class="hn" id="hn" aria-hidden="true"></div><button type="button" class="fb" id="fl"></button><div class="fc"><p class="c1"><i></i><span><b>Filling:</b> mitral and tricuspid valves open</span></p><p class="c2"><i></i><span><b>Squeezing:</b> aortic and pulmonic valves open</span></p><p class="d"><i style="background:#0a3f9c"></i>Blue: low oxygen, going to the lungs</p><p class="d"><i style="background:#c4001d"></i>Red: high oxygen, going to the body</p><p>Green means open. Slowed down, and simplified.</p></div></div><div class="hr"><div class="pick" role="group" aria-label="Parts of the heart">${PARTS.map(([k,n,c])=>`<button type="button" data-k="${k}" style="--c:${c}">${n}</button>`).join('')}</div><div id="gs" aria-live="polite"></div></div><div id="hs"></div></section><details class="new"><summary>What’s new (last change ${day(NEWS[0].d)})</summary><div>${news}</div></details><h2>All guides</h2><div class="cols">${folders}</div><h2>Which guide do I open?</h2><div class="cols">${find}</div>`;
+  m.innerHTML=`<div id="mine"></div>${SIMB}<div class="mh hh"><h2>Pick a part of the heart</h2><button type="button" id="hm" aria-controls="hero"></button></div><section class="hero" id="hero"><div class="hw">${HEART}<div class="hn" id="hn" aria-hidden="true"></div><button type="button" class="fb" id="fl"></button><div class="fc"><p class="c1"><i></i><span><b>Filling:</b> mitral and tricuspid valves open</span></p><p class="c2"><i></i><span><b>Squeezing:</b> aortic and pulmonic valves open</span></p><p class="d"><i style="background:#0a3f9c"></i>Blue: low oxygen, going to the lungs</p><p class="d"><i style="background:#c4001d"></i>Red: high oxygen, going to the body</p><p>Green means open. Slowed down, and simplified.</p></div></div><div class="hr"><div class="pick" role="group" aria-label="Parts of the heart">${PARTS.map(([k,n,c])=>`<button type="button" data-k="${k}" style="--c:${c}">${n}</button>`).join('')}</div><div id="gs" aria-live="polite"></div></div><div id="hs"></div></section><details class="new"><summary>What’s new (last change ${day(NEWS[0].d)})</summary><div>${news}</div></details><h2>All guides</h2><div class="cols">${folders}</div><h2>Which guide do I open?</h2><div class="cols">${find}</div>`;
   mine();pick(part);
   const fl=()=>{m.querySelector('.hw').classList.toggle('flow',flow);$('fl').textContent=flow?'Stop blood flow':'Show blood flow';$('fl').setAttribute('aria-pressed',flow)};fl();$('fl').onclick=()=>{flow=!flow;fl()};
   const hm=()=>{$('hero').hidden=!heartOn;$('hm').textContent=heartOn?'Minimize':'Show heart';$('hm').setAttribute('aria-expanded',heartOn)};hm();$('hm').onclick=()=>{heartOn=!heartOn;save('echo-heart',heartOn?'on':'off');hm()};
@@ -219,7 +221,7 @@ function pick(k){
   $('gs').innerHTML=`<h3>${p[1]}</h3>${pnums(k).length?'<button type="button" class="jn" id="jn">See the numbers ↓</button>':''}<div class="gs">${p[3].map(s=>`<a href="#${s}">${th(s)}<span>${esc(by[s].n)}</span></a>`).join('')}</div>`;
   if($('jn'))$('jn').onclick=()=>{if(!numsOn)setNums(true);$('hs').scrollIntoView()};heartNums(k);
 }
-const seen=s=>{rec=[s,...rec.filter(x=>x!==s)].slice(0,6);save('echo-recent',JSON.stringify(rec))};
+const seen=s=>{rec=[s,...rec.filter(x=>x!==s)].slice(0,12);save('echo-recent',JSON.stringify(rec))};
 // two guides next to each other, each with its own scrolling, pages and zoom
 const opts=s=>(s?'':'<option value="">Pick a guide</option>')+FOLDERS.map(([n,t])=>{const l=GUIDES.filter(g=>g.f===n);return l.length?`<optgroup label="${n}. ${esc(t)}">${l.map(g=>`<option value="${g.s}"${g.s===s?' selected':''}>${esc(g.n)}</option>`).join('')}</optgroup>`:''}).join('');
 function pair(a,b,keep){
