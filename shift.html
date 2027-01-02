@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Shift tracker (test)</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22logo%22%20viewBox%3D%220%200%2048%2048%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M24%203L3%2034c11%2013.500%2031%2013.500%2042%200z%22%20fill%3D%22%23101418%22%20stroke%3D%22%238fcff2%22%20stroke-width%3D%222.500%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M24%2038C15%2031.500%2012.500%2027.500%2012.500%2023.800c0-3.300%202.500-5.600%205.300-5.600%202.600%200%204.800%201.500%206.200%204%201.400-2.500%203.600-4%206.200-4%202.800%200%205.300%202.300%205.300%205.600%200%203.700-2.500%207.700-11.500%2014.200z%22%20fill%3D%22%23f5695f%22/%3E%3Cpath%20d%3D%22M14%2027h6l2-4%203.500%208%202-4H34%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("echo-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#101418;--soft:#55606b;--line:#c9d0d6;--card:#fff;--hover:#eef3f7;--gap:#e3e7ea;--gap2:#f4f6f7;--err:#b3150a}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1216;--ink:#f1f4f6;--soft:#aab4bd;--line:#3b444c;--card:#171c21;--hover:#232a31;--gap:#2b333a;--gap2:#1b2127;--err:#ff9a8f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.test{background:#b3150a;color:#fff;text-align:center;font-weight:700;padding:7px 12px;font-size:15px}
+header{border-bottom:1px solid var(--line)}
+.top{max-width:1100px;margin:auto;padding:10px 16px;display:flex;gap:10px;align-items:center}
+h1{font-size:24px;line-height:1.1;margin:0;font-weight:800;flex:1 1 auto}h1 a{color:inherit;text-decoration:none}
+.logo{width:42px;height:42px;flex:none;display:block}.band{height:5px;display:flex}.band i{flex:1}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+h2{font-size:24px;line-height:1.15;margin:0 0 4px}p{margin:0}.dim{color:var(--soft);font-size:15px}
+button,select,input,a.b{font:700 16px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;min-height:44px;padding:8px 13px}
+button,a.b{cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,a.b:hover{background:var(--hover)}
+:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+section{border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);padding:0 14px 14px}
+section>h2{margin:0 -14px 14px;padding:8px 14px;font-size:18px;line-height:1.3;color:#111;background:var(--c,#8fcff2)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.now{text-align:center;padding:6px 0 14px}.now b{display:block;font-size:20px}.clock{font-size:54px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.big{width:100%;min-height:68px;font-size:22px;color:#111;border:0}.big:hover{filter:brightness(.95)}
+.go{background:#8fcff2!important}.stop{background:#f5857a!important}.start{background:#8fd6b0!important}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:10px 0 14px}.acts button{min-height:54px;border-left:10px solid var(--k);justify-content:flex-start;text-align:left}
+.acts button[aria-pressed=true]{background:var(--k);color:#111;border-color:var(--k)}
+.foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.warn{border:2px solid #e0a100;border-radius:8px;padding:10px 12px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.tl{position:relative;height:58px;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(135deg,var(--gap) 0 6px,var(--gap2) 6px 12px)}
+.tl i{position:absolute;top:0;bottom:0;background:var(--k);border-right:1.5px solid var(--card);cursor:pointer}
+.hrs{position:relative;height:24px;font-size:13px;color:var(--soft);margin-bottom:12px}.hrs span{position:absolute;transform:translateX(-50%);white-space:nowrap;padding-top:5px}.hrs span:before{content:"";position:absolute;left:50%;top:0;height:5px;border-left:1.5px solid var(--soft)}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:16px}.st div{border:1.5px solid var(--line);border-radius:8px;padding:8px 10px}.st b{display:block;font-size:21px;line-height:1.2}.st span{color:var(--soft);font-size:14px}
+.br{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:10px;align-items:center;min-height:32px;font-size:15px}.br u{display:block;height:18px;border-radius:4px;background:var(--k);min-width:3px}.br b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.br.g u{background:repeating-linear-gradient(135deg,var(--soft) 0 3px,var(--gap2) 3px 7px)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+li button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;border-left:10px solid var(--k)}
+li button span{font-weight:400;color:var(--soft);font-size:15px;grid-column:1}li button em{font-style:normal;grid-column:2;grid-row:1/3;white-space:nowrap;align-self:center}
+li.g button{border-style:dashed;border-left:10px solid var(--gap);background:none}li.g b{font-weight:400}
+h3{font-size:17px;margin:18px 0 8px}
+dialog{border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:18px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#0009}
+dialog h2{font-size:20px;margin-bottom:12px}dialog label{display:block;font-weight:700;margin-bottom:12px}dialog input,dialog select{display:block;width:100%;margin-top:4px;font-size:17px;font-weight:400;min-height:48px;-webkit-appearance:none;appearance:none}
+dialog select{-webkit-appearance:menulist;appearance:auto}
+.er{color:var(--err);font-weight:700;margin-bottom:12px}.er:empty{display:none}.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);flex:1}.pri:hover{background:var(--ink);opacity:.9}.del{color:var(--err)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#101418;color:#fff;border:1.5px solid #55606b;border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:5;width:max-content;max-width:calc(100vw - 24px)}#toast button{background:#fff;color:#111;border:0}
+footer{max-width:1100px;margin:10px auto 0;padding:16px 16px 80px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+@media(min-width:900px){main.two{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.ttl,#past{grid-column:1/-1}}
+@media(max-width:600px){main{padding:12px}.top{padding:8px 12px;gap:8px}.logo{width:36px;height:36px}h1{font-size:20px;white-space:nowrap}.top button,.top a.b{padding:8px 9px;font-size:14px;white-space:nowrap;flex:none}.br{grid-template-columns:118px minmax(0,1fr) 84px;gap:8px}.acts{grid-template-columns:1fr 1fr}.acts button{padding:8px;font-size:15px}}
+</style></head><body>
+<div class="test">TEST VERSION. Not for clinical use. Follow your own lab’s policy.</div>
+<header><div class="top">
+<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3L3 34c11 13.500 31 13.500 42 0z" fill="#101418" stroke="#8fcff2" stroke-width="2.500" stroke-linejoin="round"/><path d="M24 38C15 31.500 12.500 27.500 12.500 23.800c0-3.300 2.500-5.600 5.300-5.600 2.600 0 4.800 1.500 6.200 4 1.400-2.500 3.600-4 6.200-4 2.800 0 5.300 2.300 5.300 5.600 0 3.700-2.500 7.700-11.500 14.200z" fill="#f5695f"/><path d="M14 27h6l2-4 3.500 8 2-4H34" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><h1><a href="./">Echo guides</a></h1>
+<a class="b" href="./">All guides</a>
+<button id="th" type="button">Dark mode</button>
+</div><div class="band"><i style="background:#cfd6dc"></i><i style="background:#ffd84d"></i><i style="background:#b9e3a0"></i><i style="background:#f5857a"></i><i style="background:#c5b3f7"></i><i style="background:#f9b3cf"></i><i style="background:#a9b8ff"></i><i style="background:#f7a99f"></i><i style="background:#ee9fe6"></i><i style="background:#8fcff2"></i><i style="background:#8fd6b0"></i><i style="background:#7fdcd6"></i><i style="background:#dcc7a4"></i><i style="background:#ffb566"></i></div></header>
+<main id="m"><div class="ttl"><h2>Shift tracker</h2><p class="dim">See where your time went. No patient information. Not an official time clock.</p></div>
+<section id="live"></section><section id="sum" style="--c:#c5b3f7"></section><section id="past" style="--c:#cfd6dc"></section></main>
+<dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" role="status" hidden></div>
+<footer><p><b>Your times are saved only in this browser, on this device.</b> Clearing the browser erases them. Safari may also erase them if you don’t open this page for a week, and hospital computers may erase them sooner. Press Save a copy to keep them.</p></footer>
+<script>
+const $=i=>document.getElementById(i),KEY='echo-shifts',M=6e4;
+const K={echo:['Echo','#8fcff2'],lunch:['Lunch','#b9e3a0'],travel:['Travel or portable','#ffb566'],wait:['Waiting','#f5857a'],chart:['Charting','#c5b3f7'],setup:['Setup or cleaning','#ffd84d'],brk:['Break','#7fdcd6'],other:['Other work','#dcc7a4']},T=['TTE','Limited','Stress','TEE','Other'];
+let D=load(),view=null,undo=null,tt=0,canSave=true;
+function ok(s){const n=x=>Number.isFinite(x)&&x>0;return s&&n(s.id)&&n(s.a)&&(s.b===null||n(s.b)&&s.b>=s.a)&&Array.isArray(s.e)&&s.e.every(x=>x&&n(x.id)&&Object.hasOwn(K,x.k)&&n(x.a)&&(x.b===null?s.b===null:n(x.b)&&x.b>=x.a)&&(x.k!=='echo'||T.includes(x.t)))&&s.e.filter(x=>x.b===null).length<2}
+const clean=s=>({id:s.id,a:s.a,b:s.b,e:s.e.map(x=>x.k==='echo'?{id:x.id,k:x.k,t:x.t,a:x.a,b:x.b}:{id:x.id,k:x.k,a:x.a,b:x.b})});
+function load(){let r=null;try{r=localStorage.getItem(KEY);if(!r)return{t:'TTE',s:[]};const d=JSON.parse(r);if(!Array.isArray(d.s))throw 0;const g=d.s.filter(ok);if(g.length<d.s.length)localStorage.setItem(KEY+'-damaged',r);return{t:T.includes(d.t)?d.t:'TTE',s:g.map(clean)}}catch(e){try{if(r)localStorage.setItem(KEY+'-damaged',r)}catch(_){}return{t:'TTE',s:[]}}}
+function save(){D.s.sort((a,b)=>a.a-b.a);D.s.forEach(s=>s.e.sort((a,b)=>a.a-b.a||a.id-b.id));try{localStorage.setItem(KEY,JSON.stringify(D));canSave=true}catch(e){canSave=false}}
+const id=()=>{let n=Date.now();const u=new Set(D.s.flatMap(s=>[s.id,...s.e.map(x=>x.id)]));while(u.has(n))n++;return n};
+const fl=t=>Math.floor(t/M),end=x=>x.b===null?Date.now():x.b,mins=x=>Math.max(0,fl(end(x))-fl(x.a));
+const dur=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''),tm=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),dy=t=>new Date(t).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});
+const act=()=>D.s.find(s=>s.b===null),run=s=>s&&s.e.find(x=>x.b===null);
+const nm=(s,x)=>x.k==='echo'?'Echo '+(s.e.filter(y=>y.k==='echo').indexOf(x)+1)+': '+x.t:K[x.k][0];
+function change(msg,f){D=load();const before=JSON.stringify(D);f();save();render();say(msg,before)}
+function say(msg,before){undo=before||null;$('toast').innerHTML=`<span>${msg}</span>${before?'<button type="button" data-do="undo">Undo</button>':''}`;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true},9000)}
+function stats(s){const t={};for(const x of s.e)t[x.k]=(t[x.k]||0)+mins(x);const tot=mins(s),l=s.e.filter(x=>x.k==='echo'),d=l.filter(x=>x.b!==null);return{t,tot,n:l.length,un:Math.max(0,tot-Object.values(t).reduce((a,b)=>a+b,0)),d}}
+function bar(s){const a=fl(s.a),n=Math.max(1,mins(s));return s.e.map(x=>`<i data-ed="${s.id},${x.id}" title="${nm(s,x)}, ${dur(mins(x))}" style="--k:${K[x.k][1]};left:${(fl(x.a)-a)/n*100}%;width:${mins(x)/n*100}%"></i>`).join('')}
+function hours(s){const a=fl(s.a),n=Math.max(1,mins(s)),st=n>1200?4:n>300?2:1,d=new Date(s.a);d.setMinutes(0,0,0);let h='';if(n<60)return`<span style="left:0;transform:none">${tm(s.a)}</span>`;for(let i=0;i<60;i++){d.setHours(d.getHours()+1);const p=(fl(+d)-a)/n*100;if(p>97)break;if(p<3||d.getHours()%st)continue;h+=`<span style="left:${p}%">${d.toLocaleTimeString([],{hour:'numeric'})}</span>`}return h}
+function summary(s){
+  const q=stats(s),d=q.d.map(mins),av=d.length?Math.round(d.reduce((a,b)=>a+b,0)/d.length):0,mx=Math.max(1,q.un,...Object.values(q.t));
+  const rows=Object.keys(K).filter(k=>q.t[k]!==undefined).sort((a,b)=>q.t[b]-q.t[a]).map(k=>`<div class="br" style="--k:${K[k][1]}"><span>${K[k][0]}</span><u style="width:${q.t[k]/mx*100}%"></u><b>${dur(q.t[k])}</b></div>`).join('')+(q.un?`<div class="br g"><span>Not logged</span><u style="width:${q.un/mx*100}%"></u><b>${dur(q.un)}</b></div>`:'');
+  let li='',c=s.a;const gap=(a,b)=>fl(b)-fl(a)>0?`<li class="g"><button type="button" data-gap="${s.id},${a},${b}"><b>Not logged</b><span>${tm(a)} to ${tm(b)}. Tap to fill in.</span><em>${dur(fl(b)-fl(a))}</em></button></li>`:'';
+  for(const x of s.e){li+=gap(c,x.a)+`<li style="--k:${K[x.k][1]}"><button type="button" data-ed="${s.id},${x.id}"><b>${nm(s,x)}</b><span>${tm(x.a)} to ${x.b===null?'now':tm(x.b)}</span><em>${dur(mins(x))}</em></button></li>`;c=Math.max(c,end(x))}
+  if(!run(s))li+=gap(c,end(s));
+  return`<div class="tl">${bar(s)}</div><div class="hrs">${hours(s)}</div>
+  <div class="st"><div><b>${dur(q.tot)}</b><span>${s.b===null?'Shift so far':'Whole shift'}</span></div><div><b>${q.n}</b><span>${q.n===1?'Echo':'Echoes'}</span></div>${d.length?`<div><b>${dur(av)}</b><span>Average echo</span></div><div><b>${dur(Math.max(...d))}</b><span>Longest echo</span></div>`:''}<div><b>${q.t.lunch===undefined?'None yet':dur(q.t.lunch)}</b><span>Lunch</span></div></div>
+  ${rows?'<h3 style="margin-top:0">Where the time went</h3>'+rows:''}<h3>Everything in order. Tap one to change it.</h3><ul>${li||'<li class="dim">Nothing logged yet.</li>'}</ul><div class="row" style="margin-top:12px"><button type="button" data-do="add" data-s="${s.id}">Add something I missed</button><button type="button" data-do="shift" data-s="${s.id}">Change shift times</button>${s.b!==null&&!act()&&D.s[D.s.length-1]===s?`<button type="button" data-do="reopen" data-s="${s.id}">Reopen shift</button>`:''}</div>`}
+function render(){
+  const f=document.activeElement,fk=f&&f.dataset&&JSON.stringify({...f.dataset});
+  const s=act(),r=run(s);let h='';
+  if(!canSave)h+='<div class="warn">This browser is not letting the page save. Your times will be lost when you close it.</div>';
+  if(!s)h+=`<div class="now"><b>No shift running</b></div><button type="button" class="big start" data-do="begin">Start shift</button>`;
+  else{
+    if(Date.now()-s.a>16*60*M)h+=`<div class="warn"><span>This shift has been running for ${dur(mins(s))}. Did you forget to end it?</span><button type="button" data-do="shift" data-s="${s.id}">Set the end time</button></div>`;
+    h+=`<div class="now"><b>${r?nm(s,r):'Nothing running'}</b><div class="clock" id="ck" role="timer"></div><span class="dim">${r?'Started '+tm(r.a):'Time since your last entry'}</span></div>`;
+    h+=r&&r.k==='echo'?'<button type="button" class="big stop" data-do="stop">Stop echo</button>':`<div class="chips" role="group" aria-label="Type of echo">${T.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===D.t}">${t}</button>`).join('')}</div><button type="button" class="big go" data-do="echo">Start echo (${D.t})</button>`;
+    h+=`<div class="acts">${Object.keys(K).filter(k=>k!=='echo').map(k=>`<button type="button" data-k="${k}" aria-pressed="${!!r&&r.k===k}" style="--k:${K[k][1]}">${r&&r.k===k?'Stop: ':''}${K[k][0]}</button>`).join('')}</div><div class="foot"><span>Shift started <b>${tm(s.a)}</b></span><button type="button" data-do="finish">End shift</button></div>`}
+  $('live').innerHTML='<h2>Right now</h2>'+h;
+  const v=D.s.find(x=>x.id===view)||s||D.s[D.s.length-1];
+  $('sum').hidden=!v;$('m').classList.toggle('two',!!v);if(v)$('sum').innerHTML=`<h2>${v.b===null?'This shift':'Shift'}: ${dy(v.a)}, ${tm(v.a)} to ${v.b===null?'now':tm(v.b)}</h2>`+(s&&v!==s?'<button type="button" data-do="cur" style="margin-bottom:12px">Back to current shift</button>':'')+summary(v);
+  const P=D.s.filter(x=>x.b!==null).reverse(),mx=Math.max(1,...P.map(mins));
+  $('past').innerHTML=`<h2>Past shifts</h2>${P.length?'<ul>'+P.map(x=>{const q=stats(x),e=q.t.echo||0;return`<li style="--k:${x===v?'#c5b3f7':'var(--line)'}"><button type="button" data-v="${x.id}" aria-pressed="${x===v}"><b>${dy(x.a)}</b><span>${q.n} ${q.n===1?'echo':'echoes'}, ${dur(e)} of echo time</span><em>${dur(q.tot)}</em></button></li>`}).join('')+'</ul>':'<p class="dim">Finished shifts show up here.</p>'}<div class="row" style="margin-top:12px"><button type="button" data-do="old">Add a past shift</button>${D.s.length?'<button type="button" data-do="copy">Save a copy</button><button type="button" data-do="csv">Save as a spreadsheet</button>':''}<button type="button" data-do="open">Open a saved copy</button><input type="file" id="fi" accept=".json,application/json" hidden></div>`;
+  if(fk&&fk!=='{}'&&!$('dlg').open){const e=[...document.querySelectorAll('main button')].find(b=>JSON.stringify({...b.dataset})===fk);if(e)e.focus({preventScroll:true})}
+  tick()}
+let lm=0;function tick(){const c=$('ck'),s=act();if(c&&s){const r=run(s),a=r?r.a:Math.max(s.a,...s.e.map(x=>x.b)),t=Math.max(0,Math.floor((Date.now()-a)/1000)),p=n=>String(n).padStart(2,'0');c.textContent=(t>=3600?Math.floor(t/3600)+':'+p(Math.floor(t/60)%60):Math.floor(t/60))+':'+p(t%60)}lm=fl(Date.now())}
+setInterval(()=>{const o=lm;if(act()&&fl(Date.now())!==o&&!$('dlg').open){render();return}tick()},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dlg').open){if(canSave)D=load();render()}});
+addEventListener('storage',e=>{if(e.key===KEY){D=load();if(!$('dlg').open)render()}if(e.key==='echo-theme'&&e.newValue)theme(e.newValue)});
+// editing
+const iso=t=>{if(!t)return'';const d=new Date(t),p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
+const rd=(i,old)=>{const v=$(i).value;return!v?null:old&&v===iso(old)?old:+new Date(v)};
+function form(title,body,del){$('dlg').innerHTML=`<form method="dialog" novalidate><h2 id="dt">${title}</h2>${body}<p class="er" id="er" role="alert"></p><div class="row"><button type="submit" class="pri" value="ok">Save</button><button type="button" data-do="shut">Cancel</button>${del?'<button type="button" class="del" data-do="del">Delete</button>':''}</div></form>`;$('dlg').showModal()}
+const when=(a,b,open)=>`<label>Start<input type="datetime-local" id="fa" value="${iso(a)}"></label><label>End${open?' (leave empty if still going)':''}<input type="datetime-local" id="fb" value="${iso(b)}"></label>`;
+let onok=null,ondel=null;
+function times(oa,ob,open){const a=rd('fa',oa),b=rd('fb',ob);if(!a)return'Pick a start time.';if(!b&&!open)return'Pick an end time.';if(a>Date.now()||b&&b>Date.now()+M)return'That time has not happened yet.';if(b&&fl(b)<fl(a))return'The end is before the start.';return[a,b]}
+function editEntry(sid,eid,a,b){
+  const s=D.s.find(x=>x.id===sid);if(!s)return;const x=s.e.find(y=>y.id===eid),k=x?(x.k==='echo'?'echo:'+x.t:x.k):'echo:'+D.t,r=run(s),open=s.b===null&&(!r||r===x);if(x){a=x.a;b=x.b}
+  const o=T.map(t=>['echo:'+t,'Echo: '+t]).concat(Object.keys(K).filter(q=>q!=='echo').map(q=>[q,K[q][0]]));
+  form(x?'Change '+nm(s,x):'Add to this shift',`<label>What was it?<select id="fk">${o.map(q=>`<option value="${q[0]}"${q[0]===k?' selected':''}>${q[1]}</option>`).join('')}</select></label>${when(a,b,open)}`,!!x);
+  onok=()=>{const t=times(a,b,open);if(typeof t==='string')return t;const B=t[1]||Infinity,E=s.b||Infinity;
+    if(fl(t[0])<fl(s.a))return`Your shift started at ${tm(s.a)}. Change the shift times first.`;if(s.b&&fl(B)>fl(E))return`Your shift ended at ${tm(s.b)}. Change the shift times first.`;
+    const c=s.e.find(y=>y!==x&&fl(t[0])<fl(y.b===null?Infinity:y.b)&&fl(y.a)<fl(B));if(c)return`That overlaps ${nm(s,c)}, ${tm(c.a)} to ${c.b===null?'now':tm(c.b)}.`;
+    const[q,ty]=$('fk').value.split(':');change('Saved.',()=>{const S=D.s.find(z=>z.id===sid);if(!S)return;S.e=S.e.filter(z=>z.id!==eid);const n={id:eid||id(),k:q,a:t[0],b:t[1]};if(ty)n.t=ty;S.e.push(n)})};
+  ondel=()=>change('Deleted.',()=>{const S=D.s.find(z=>z.id===sid);if(S)S.e=S.e.filter(z=>z.id!==eid)})}
+function editShift(sid){
+  const s=D.s.find(x=>x.id===sid),open=!!s&&s.b===null,a=s?s.a:null,b=s?s.b:null;form(s?'Change shift times':'Add a past shift',when(a,b,open),!!s);
+  onok=()=>{const t=times(a,b,open);if(typeof t==='string')return t;const B=t[1]||Infinity;
+    if(t[1]&&t[1]-t[0]>24*60*M)return'That is longer than 24 hours. Check the dates.';
+    if(s){const f=s.e.find(x=>fl(x.a)<fl(t[0]));if(f)return`${nm(s,f)} starts at ${tm(f.a)}. Change that first.`;const l=s.e.find(x=>t[1]&&(x.b===null?fl(x.a)>fl(B):fl(x.b)>fl(B)));if(l)return`${nm(s,l)} goes past that time. Change that first.`}
+    const c=D.s.find(y=>y!==s&&fl(t[0])<fl(y.b===null?Infinity:y.b)&&fl(y.a)<fl(B));if(c)return`That overlaps your shift on ${dy(c.a)}.`;
+    change('Saved.',()=>{let S=D.s.find(z=>z.id===sid);if(!S){S={id:id(),a:0,b:null,e:[]};D.s.push(S)}S.a=t[0];S.b=t[1];if(t[1])S.e.forEach(x=>{if(x.b===null)x.b=t[1]});view=S.id})};
+  ondel=()=>change('Shift deleted.',()=>{D.s=D.s.filter(z=>z.id!==sid)})}
+$('dlg').addEventListener('submit',e=>{const r=onok();if(typeof r==='string'){e.preventDefault();$('er').textContent=r}});
+$('dlg').addEventListener('close',render);
+function file(n,type,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+const csv=()=>'\ufeff'+[['Shift date','What','Start','End','Minutes'],...D.s.flatMap(s=>[[iso(s.a).slice(0,10),'Whole shift',iso(s.a).replace('T',' '),iso(s.b).replace('T',' '),mins(s)],...s.e.map(x=>[iso(s.a).slice(0,10),nm(s,x),iso(x.a).replace('T',' '),iso(x.b).replace('T',' '),mins(x)])])].map(r=>r.join(',')).join('\r\n');
+function bring(txt){let d;try{d=JSON.parse(txt);if(!Array.isArray(d.s))throw 0}catch(e){say('That file is not a saved copy from this page.');return}
+  let n=0,sk=0;change('',()=>{for(const s of d.s){if(!ok(s)||D.s.some(y=>y.id===s.id||fl(s.a)<fl(y.b===null?Infinity:y.b)&&fl(y.a)<fl(s.b===null?Infinity:s.b))){sk++;continue}D.s.push(clean(s));n++}});$('toast').firstChild.textContent=`${n} ${n===1?'shift':'shifts'} added.`+(sk?` ${sk} skipped: already here or not readable.`:'')}
+const stopRun=(S,t)=>{const r=run(S);if(r)r.b=Math.max(t,r.a)};
+function start(k,t){change(k==='echo'?'Echo started.':K[k][0]+' started.',()=>{const S=act();if(!S)return;const n=Date.now();stopRun(S,n);const x={id:id(),k,a:n,b:null};if(t)x.t=t;S.e.push(x);view=null})}
+const DO={begin(){change('Shift started.',()=>{if(!act())D.s.push({id:id(),a:Date.now(),b:null,e:[]});view=null})},
+ stop(){change('Stopped.',()=>{const S=act();if(S)stopRun(S,Date.now())})},echo(){start('echo',D.t)},
+ finish(){change('Shift ended.',()=>{const S=act();if(!S)return;const n=Math.max(Date.now(),S.a);stopRun(S,n);S.b=n;view=S.id})},
+ reopen(b){change('Shift reopened.',()=>{const S=D.s.find(z=>z.id===+b.dataset.s);if(S&&!act())S.b=null})},
+ undo(){if(undo){D=JSON.parse(undo);save();undo=null;$('toast').hidden=true;render()}},
+ add(b){const s=D.s.find(z=>z.id===+b.dataset.s);if(s)editEntry(s.id,0,s.e.length?Math.min(Date.now(),Math.max(...s.e.map(end))):s.a,null)},shift(b){editShift(+b.dataset.s)},old(){editShift(0)},
+ cur(){view=null;render()},shut(){$('dlg').close()},del(){$('dlg').close();ondel()},
+ copy(){file('shift-tracker-copy-'+iso(Date.now()).slice(0,10)+'.json','application/json',JSON.stringify(D))},csv(){file('shift-tracker-'+iso(Date.now()).slice(0,10)+'.csv','text/csv',csv())},open(){$('fi').click()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-do],[data-k],[data-t],[data-ed],[data-gap],[data-v]');if(!b)return;const d=b.dataset;
+  if(d.do)DO[d.do](b);else if(d.k){const r=run(act());r&&r.k===d.k?DO.stop():start(d.k)}else if(d.t){D=load();D.t=d.t;save();render()}
+  else if(d.ed){const[s,x]=d.ed.split(',').map(Number);editEntry(s,x)}else if(d.gap){const[s,a,c]=d.gap.split(',').map(Number);editEntry(s,0,a,c)}
+  else if(d.v){view=+d.v;render();$('sum').scrollIntoView({block:'start'})}});
+document.addEventListener('change',async e=>{if(e.target.id==='fi'&&e.target.files[0]){const t=await e.target.files[0].text();e.target.value='';bring(t)}});
+function theme(t){document.documentElement.dataset.theme=t;$('th').textContent=t==='dark'?'Light mode':'Dark mode'}
+$('th').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(t);try{localStorage.setItem('echo-theme',t)}catch(e){}};
+theme(document.documentElement.dataset.theme);render();
+</script></body></html>

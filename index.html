@@ -155,7 +155,7 @@ img.th{width:84px;height:59px;object-fit:cover;object-position:top;border:1px so
 <img id="pv" alt="" hidden>
 <button id="up" type="button" aria-label="Back to top" hidden>↑ Top</button>
 <footer>For learning. Adults. Not reviewed by a lab yet. † means common teaching that was not checked against a source. Patient unstable? Call for help first.</footer>
-<script src="data.js?v=103ecfcaf2"></script>
+<script src="data.js?v=471ca97502"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),q=$('q'),root=document.documentElement;
@@ -166,7 +166,7 @@ let theme=load('echo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches
 const W=1122.52,H=793.7;
 const day=d=>{const[y,mo,a]=d.split('-');return'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[mo-1]+' '+ +a+', '+y};
 const link=s=>`<a href="#${s}">${esc(by[s].n)}</a>`;
-const V='103ecfcaf2',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
+const V='471ca97502',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
 const th=s=>pic('t',s,'th'),fname=Object.fromEntries(FOLDERS.map(f=>[f[0],f[1]]));
 let part='lv';
 const lst=k=>{try{const v=JSON.parse(load(k)||'[]');return Array.isArray(v)?v.filter((s,i)=>by[s]&&v.indexOf(s)===i):[]}catch(e){return[]}};
@@ -205,8 +205,8 @@ function heartNums(k,all){
     return`<h4>${esc(s)}</h4><div class="hg">${it.map(i=>`<div class="hi"><b class="t">${esc(i.n)}</b> <small class="u">${esc(i.u)}</small>${i.r.map(nrow).join('')}</div>`).join('')}</div>${ns.map(n=>`<p class="hsn${n.startsWith('Our lab:')?' olb':''}">${esc(n)}</p>`).join('')}${src.length?`<p class="hsn">Source: ${esc(src.join('; '))}</p>`:''}`}).join('')+`<div class="hf">${sh.length<l.length?`<button type="button" id="ha">Show all ${l.length} numbers</button>`:''}<a href="#echo-sheet/${l[0].pg}">Echo sheet, page ${l[0].pg}</a><a href="#measurement-guide-with-diagrams/${l[0].m}">How to measure them</a></div>`;
   $('hb').onclick=()=>setNums(false);
   if($('ha'))$('ha').onclick=()=>{heartNums(k,true);e.querySelector('h3').focus({preventScroll:true})}}
-const SIMB='<a class="simb" href="simulator.html"><img src="img/simulator.jpg?v=103ecfcaf2" width="440" height="367" alt=""><span><b>Echo simulator</b>Move a probe around a beating heart. TTE and TEE views, Doppler, and 22 conditions.</span><em>Open</em></a>',SIMW=['echo','simulator','simulation','practice','probe','training'];
-const EXPL='<nav class="rc ex" aria-label="Explore"><h2>Explore</h2><a class="b" style="--c:#8fcff2" href="simulator.html">Echo simulator</a><a class="b" style="--c:#ff9a8f" href="#heart">Heart map</a></nav>';
+const SIMB='<a class="simb" href="simulator.html"><img src="img/simulator.jpg?v=471ca97502" width="440" height="367" alt=""><span><b>Echo simulator</b>Move a probe around a beating heart. TTE and TEE views, Doppler, and 22 conditions.</span><em>Open</em></a>',SIMW=['echo','simulator','simulation','practice','probe','training'];
+const EXPL='<nav class="rc ex" aria-label="Explore"><h2>Explore</h2><a class="b" style="--c:#8fcff2" href="simulator.html">Echo simulator</a><a class="b" style="--c:#ff9a8f" href="#heart">Heart map</a><a class="b" style="--c:#8fd6b0" href="shift.html">Shift tracker</a></nav>';
 const badge=n=>`<i class="n" style="background:${col[n]}">${n}</i>`;
 function home(){
   document.title='Echo guides (test)';
@@ -402,11 +402,11 @@ function search(v){
   m.innerHTML=`${sim?SIMB:''}<div id="nb">${nbox(nl)}</div>${sim&&!out.length?'':`<h2>${out.length} ${out.length===1?'guide':'guides'} found</h2>`}`+out.slice(0,40).map(({d,pg})=>{let sn='';if(pg>=0){const t=d.g.t[pg];let i=d.low[pg].search(rf);if(i<0)i=d.low[pg].search(rs[0]);if(i<0)i=0;sn=`<p>Page ${pg+1}: …${hl(t.slice(Math.max(0,i-60),i+130))}…</p>`}return`<a class="hit" href="#${d.g.s}${pg>0?'/'+(pg+1):''}">${th(d.g.s)}<div>${badge(d.g.f)} <b>${hl(d.g.n)}</b>${sn}</div></a>`}).join('')+(out.length||nl.length||sim?'':'<p>Try a shorter word, like “tamponade” or “VTI”.</p>');
   if($('mo'))$('mo').onclick=()=>{$('nb').innerHTML=nbox(nl,true)};
 }
-function go(h){if(h==='simulator'){location.href='simulator.html';return}if(location.hash.slice(1)===h){route();return}location.hash=h}
+function go(h){if(h==='simulator'||h==='shift'){location.href=h+'.html';return}if(location.hash.slice(1)===h){route();return}location.hash=h}
 let pr=null,onHeart=false,lrn=null;const draw=p=>pr?pair(pr[0],pr[1],p===-1):cur?guide(cur,p):lrn!==null?learn(lrn):onHeart?heart():home();
 function route(){const[s,p]=location.hash.slice(1).split('/'),two=s.split('+'),g=by[two[0]];if(g&&g!==cur)zoom=1;cur=g||null;onHeart=s==='heart';lrn=s==='learn'?p||'':null;pr=g&&two.length>1?[two[0],by[two[1]]&&two[1]!==two[0]?two[1]:'']:null;q.value='';shut();scrollTo(0,0);root.classList.toggle('wide',!!g);draw(+p)}
 // suggestions under the search box
-const sg=$('sg'),SG=[...GUIDES.map(g=>({n:g.n,k:'Guide',w:wd(g.n),x:wd(SAY[g.s]||''),go:g.s})),{n:'Echo simulator',k:'Practice tool',w:['echo','simulator'],x:['simulation','practice','probe','training'],go:'simulator'},{n:'Heart map',k:'Pick a part of the heart',w:['heart','map'],x:['anatomy','chambers','parts'],go:'heart'},...[...new Set(NUMS.map(i=>i.n.replace(/ [*†]$/,'')))].map(n=>{const l=NUMS.filter(i=>i.n.replace(/ [*†]$/,'')===n);return{n,k:'Numbers',w:wd(n),x:wd(l.map(i=>i.a).join(' '))}}),...[...new Set(NUMS.map(i=>i.sec))].map(n=>({n:n.replace(/ \(.*\)$/,''),k:'Numbers',w:wd(n.replace(/\(.*\)$/,'')),x:wd(NUMS.find(i=>i.sec===n).sa),sec:1})).filter(x=>!NUMS.some(i=>i.n===x.n)),...FINDER.flatMap(f=>f[1]).map(r=>({n:r[0],k:by[r[1]].n,w:wd(r[0]),x:[],go:r[1],f:1}))];
+const sg=$('sg'),SG=[...GUIDES.map(g=>({n:g.n,k:'Guide',w:wd(g.n),x:wd(SAY[g.s]||''),go:g.s})),{n:'Echo simulator',k:'Practice tool',w:['echo','simulator'],x:['simulation','practice','probe','training'],go:'simulator'},{n:'Shift tracker',k:'Time tool',w:['shift','tracker'],x:['time','timer','lunch','clock','stopwatch','log'],go:'shift'},{n:'Heart map',k:'Pick a part of the heart',w:['heart','map'],x:['anatomy','chambers','parts'],go:'heart'},...[...new Set(NUMS.map(i=>i.n.replace(/ [*†]$/,'')))].map(n=>{const l=NUMS.filter(i=>i.n.replace(/ [*†]$/,'')===n);return{n,k:'Numbers',w:wd(n),x:wd(l.map(i=>i.a).join(' '))}}),...[...new Set(NUMS.map(i=>i.sec))].map(n=>({n:n.replace(/ \(.*\)$/,''),k:'Numbers',w:wd(n.replace(/\(.*\)$/,'')),x:wd(NUMS.find(i=>i.sec===n).sa),sec:1})).filter(x=>!NUMS.some(i=>i.n===x.n)),...FINDER.flatMap(f=>f[1]).map(r=>({n:r[0],k:by[r[1]].n,w:wd(r[0]),x:[],go:r[1],f:1}))];
 let sl=[],si=-1;
 function shut(){sg.hidden=true;sl=[];si=-1;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')}
 function sug(v){
