@@ -145,7 +145,7 @@ img.th{width:84px;height:59px;object-fit:cover;object-position:top;border:1px so
 <img id="pv" alt="" hidden>
 <button id="up" type="button" aria-label="Back to top" hidden>↑ Top</button>
 <footer>For learning. Adults. Not reviewed by a lab yet. † means common teaching that was not checked against a source. Patient unstable? Call for help first.</footer>
-<script src="data.js?v=333b4084f0"></script>
+<script src="data.js?v=83d4f511b9"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),q=$('q'),root=document.documentElement;
@@ -156,7 +156,7 @@ let theme=load('echo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches
 const W=1122.52,H=793.7;
 const day=d=>{const[y,mo,a]=d.split('-');return'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[mo-1]+' '+ +a+', '+y};
 const link=s=>`<a href="#${s}">${esc(by[s].n)}</a>`;
-const V='333b4084f0',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
+const V='83d4f511b9',pic=(k,s,c,big)=>`<img class="${c}" ${big?'':'loading="lazy" '}alt="" data-p="${k}-${s}" src="img/${k}-${s}-${theme}.jpg?v=${V}">`;
 const th=s=>pic('t',s,'th'),fname=Object.fromEntries(FOLDERS.map(f=>[f[0],f[1]]));
 let part='lv';
 const lst=k=>{try{const v=JSON.parse(load(k)||'[]');return Array.isArray(v)?v.filter((s,i)=>by[s]&&v.indexOf(s)===i):[]}catch(e){return[]}};
@@ -193,7 +193,7 @@ function heartNums(k,all){
     return`<h4>${esc(s)}</h4><div class="hg">${it.map(i=>`<div class="hi"><b class="t">${esc(i.n)}</b> <small class="u">${esc(i.u)}</small>${i.r.map(nrow).join('')}</div>`).join('')}</div>${ns.map(n=>`<p class="hsn${n.startsWith('Our lab:')?' olb':''}">${esc(n)}</p>`).join('')}${src.length?`<p class="hsn">Source: ${esc(src.join('; '))}</p>`:''}`}).join('')+`<div class="hf">${sh.length<l.length?`<button type="button" id="ha">Show all ${l.length} numbers</button>`:''}<a href="#echo-sheet/${l[0].pg}">Echo sheet, page ${l[0].pg}</a><a href="#measurement-guide-with-diagrams/${l[0].m}">How to measure them</a></div>`;
   $('hb').onclick=()=>setNums(false);
   if($('ha'))$('ha').onclick=()=>{heartNums(k,true);e.querySelector('h3').focus({preventScroll:true})}}
-const SIMB='<a class="simb" href="simulator.html"><img src="img/simulator.jpg?v=333b4084f0" width="440" height="367" alt=""><span><b>Echo simulator</b>Move a probe around a beating heart. TTE and TEE views, Doppler, and 22 conditions.</span><em>Open</em></a>',SIMW=['echo','simulator','simulation','practice','probe','training'];
+const SIMB='<a class="simb" href="simulator.html"><img src="img/simulator.jpg?v=83d4f511b9" width="440" height="367" alt=""><span><b>Echo simulator</b>Move a probe around a beating heart. TTE and TEE views, Doppler, and 22 conditions.</span><em>Open</em></a>',SIMW=['echo','simulator','simulation','practice','probe','training'];
 const badge=n=>`<i class="n" style="background:${col[n]}">${n}</i>`;
 function home(){
   document.title='Echo guides (test)';

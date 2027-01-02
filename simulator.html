@@ -23,7 +23,7 @@ canvas{display:block;width:100%;touch-action:none}#trace,#ecg{border-top:1px sol
 #img{cursor:crosshair}#img:focus-visible{outline:3px solid #7cc8ff;outline-offset:-3px}
 button,select,a.b{font:700 15px/1.15 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;min-height:44px;padding:8px 13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 select{display:block;font-size:17px;width:100%}
-button:hover,a.b:hover{background:var(--hover)}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:hover,a.b:hover{background:var(--hover)}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 :focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #views{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
@@ -64,7 +64,8 @@ footer{max-width:1440px;margin:20px auto 0;padding:16px;border-top:1px solid var
   <button data-tr="1" aria-pressed="false">M-mode</button><button data-tr="2" aria-pressed="false">PW Doppler</button><button data-tr="3" aria-pressed="false">CW Doppler</button>
   <button id="calip" aria-pressed="false">Caliper</button><button id="labels" aria-pressed="true">Labels</button><button id="sound" aria-pressed="false">Sound</button>
  </div>
- <div class="row" id="scrub"><button id="ed">End-diastole</button><button id="es">End-systole</button><input type="range" id="phase" min="0" max="0.999" step="0.001" value="0" aria-label="Move through the heartbeat"></div>
+ <div class="row" id="bline" role="group" aria-label="Doppler baseline" hidden><b>Baseline</b><button id="blu" type="button">↑ Up</button><button id="bld" type="button">↓ Down</button><button id="blr" type="button">Reset</button></div>
+<div class="row" id="scrub"><button id="ed">End-diastole</button><button id="es">End-systole</button><input type="range" id="phase" min="0" max="0.999" step="0.001" value="0" aria-label="Move through the heartbeat"></div>
  <p class="dim" id="hint" aria-live="polite"></p>
  <section style="--c:#8fcff2"><h2>Standard views</h2><div class="row" id="mode" role="group" aria-label="Type of study"><button id="tte">Transthoracic (TTE)</button><button id="tee">Transesophageal (TEE)</button></div><div id="views"></div><p class="dim" id="how" style="margin-top:10px"></p></section>
 </div>
@@ -408,7 +409,7 @@ const MJ=sez(-1.1,0,-.2),TE=[ // guided steps for each condition, by TEE
 
 const L=[['LV',sez(0,0,4.4),2],['RV',[-3.9,-1.6,2.4],2.2],['RV',[-3.4,2.2,1.8],.9],['LA',sez(-1.7,0,-2.9),2],['RA',[-3.9,-2.6,-2.4],1.9],['Aorta',sez(1.65,-.2,-3),.9],['Aortic valve',sez(1.4,0,-.6),.5,1],['Mitral valve',sez(-.9,0,.9),.9,1],['Tricuspid valve',[-3.3,-2.4,.9],1,1],['Septum',[-2.5,-1.2,4],1.3],['Septum',sez(2.8,0,3.4),.8],['Papillary muscle',[1.5,.86,4.2],.5,1],['Papillary muscle',[.15,-1.75,4.2],.5,1],['Pulmonary valve',[.7,3.7,-1.2],.8,1],['Descending aorta',sez(-6.3,0,-1.6),9,0,[-.2,.87,-.45]],['IVC',add(IV,INF,.6),.7],['Liver',[-6.2,-5.6,4.2],3],['SVC',[-4.8,.4,-3.8],1],['Appendage',[2.6,1.9,-1.75],.6],['Clot',[2.86,2.55,-1.58],.45,1,0,'thr'],['Defect',ASD,.6,1,0,'asd'],['Clot',[-.1,.25,7.2],.8,1,0,'lvt'],['Vegetation',sez(-.95,.15,-.1),.7,1,0,'veg'],['Flap',sez(1.9,.3,-2.6),.9,1,0,'flap'],['Defect',[-2.6,.27,1.5],.5,1,0,'vsd']];
 const mem=(()=>{try{return JSON.parse(localStorage.echoSim||'{}')}catch{return{}}})();
-let S={v:0,c:0,rot:0,tilt:0,rock:0,sx:0,sy:0,gain:0,freq:50,depth:16,sector:84,hr:70,col:0,tr:0,th:0,gr:8,vs:150,lab:1,af:0,myst:0,frozen:0,phase:0,box:[0,.3,9,3.4],neg:false,tee:0,tv:0,ins:32,turn:0,flex:0,omni:0};
+let S={v:0,c:0,rot:0,tilt:0,rock:0,sx:0,sy:0,gain:0,freq:50,depth:16,sector:84,hr:70,col:0,tr:0,th:0,gr:8,vs:150,lab:1,af:0,myst:0,frozen:0,phase:0,box:[0,.3,9,3.4],neg:false,bl:26,bm:0,tee:0,tv:0,ins:32,turn:0,flex:0,omni:0};
 let pose,cal=0,meas=[],drag=null,simT=12,beats=[],lastCol=-1,dirty3=1,shh=[0,0,0],snd=null,lastPose;
 const fr=v=>{const b=unit(add(v.t,v.p,-1)),r=unit(add(v.r,b,-dot(v.r,b)));return{p:v.p,b,r,n:cross(b,r)}};
 const F=V.map(fr),turn=(a,b,d)=>{const c=Math.cos(d),s=Math.sin(d);return[add(mul(a,c),b,s),add(mul(b,c),a,-s)]},RD=Math.PI/180;
@@ -471,7 +472,9 @@ function drawImg(Ks){gl.bindFramebuffer(gl.FRAMEBUFFER,fb);common(P);gl.uniform1
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.useProgram(Q.p);gl.uniform2f(Q.u('uRes'),W,H);gl.uniform1f(Q.u('uDepth'),S.depth);gl.uniform1f(Q.u('uW'),S.sector*RD);gl.uniform1f(Q.u('uSc'),sc=scale());gl.uniform1f(Q.u('uCol'),S.col);gl.uniform4fv(Q.u('uBox'),S.box);tri(W,H);
  ix.drawImage(gc,0,gc.height-H,W,H,0,0,W,H)}
 function drawSolid(Ks){common(Z);gl.uniform1fv(Z.u('K'),Ks);gl.uniform2f(Z.u('uRes'),IN,IN);tri(IN,IN);nx.drawImage(gc,0,gc.height-IN,IN,IN,0,0,IN,IN)}
-let rng=[-1,1];function getRange(){const v=S.vs;rng=S.neg?[-v,v*.35]:[-v*.35,v]}
+let rng=[-1,1];function getRange(){const v=S.vs;const w=v*1.35,b=S.bl/100;rng=[-w*b,w*(1-b)]}
+const autoBl=()=>{if(!S.bm)S.bl=S.neg?74:26};
+function moveBl(p){S.bl=cl(Math.round(p),5,95);S.bm=1;meas=meas.filter(m=>!m.w);fillTrace();ui()}
 function traceSetup(){common(P);gl.uniform1f(P.u('uTh'),S.th);gl.uniform2f(P.u('uRes'),1,TH);gl.uniform1i(P.u('uM'),S.tr==1?1:2);getRange();gl.uniform1f(P.u('uLo'),rng[0]);gl.uniform1f(P.u('uHi'),rng[1]);gl.uniform1f(P.u('uWrap'),S.tr==2?1:0);
  gl.uniform1f(P.u('uG0'),S.tr==2?S.gr-.2:1.5);gl.uniform1f(P.u('uG1'),S.tr==2?S.gr+.2:S.depth)}
 // each trace column is its own instant in time
@@ -537,24 +540,24 @@ const press=(e,b)=>e.setAttribute('aria-pressed',!!b);
 function ui(){for(const[i,,,,,u,f]of[...P5,...P6,...KN]){$('k-'+i).value=S[i];$('o-'+i).textContent=(f?f(S[i]):+S[i])+u}
  if($('views').dataset.m!=S.tee){$('views').dataset.m=S.tee;$('views').innerHTML=VS().map((v,i)=>`<button data-v="${i}">${v.n}</button>`).join('')}$('p5').hidden=!!S.tee;$('p6').hidden=!S.tee;press($('tte'),!S.tee);press($('tee'),S.tee);
  document.querySelectorAll('[data-v]').forEach(b=>press(b,b.dataset.v==vi()));document.querySelectorAll('[data-tr]').forEach(b=>press(b,b.dataset.tr==S.tr));
- press($('freeze'),S.frozen);$('freeze').textContent=S.frozen?'Resume':'Freeze';press($('colour'),S.col);press($('calip'),cal);press($('labels'),S.lab);press($('af'),S.af);press($('sound'),snd);$('scrub').classList.toggle('on',!!S.frozen);$('phase').value=S.phase;$('how').textContent=VS()[vi()].h;
- $('hint').textContent=cal?'Drag on the image to measure. Press Caliper again to clear.':S.tr?`Drag on the image to move the ${S.tr==2?'sample gate':'cursor line'}. Drag on the trace to measure${S.tr>1?' velocity and pressure gradient':''}.`:S.col?'Drag on the image to move the color box. Red is toward the probe, blue is away.':S.tee?'Drag sideways to turn the shaft, up or down to flex the tip. Keys: arrows turn and flex, Q and E change the omniplane angle, space freezes.':'Drag on the image to tilt and rock the probe. Keys: arrows tilt and rock, Q and E rotate, space freezes.';
+ press($('freeze'),S.frozen);$('freeze').textContent=S.frozen?'Resume':'Freeze';press($('colour'),S.col);press($('calip'),cal);press($('labels'),S.lab);press($('af'),S.af);press($('sound'),snd);$('scrub').classList.toggle('on',!!S.frozen);$('phase').value=S.phase;$('bline').hidden=S.tr<2;$('blu').disabled=S.bl>=95;$('bld').disabled=S.bl<=5;$('blr').disabled=!S.bm;$('how').textContent=VS()[vi()].h;
+ $('hint').textContent=cal?'Drag on the image to measure. Press Caliper again to clear.':S.tr?`Drag on the image to move the ${S.tr==2?'sample gate':'cursor line'}. Drag on the trace to measure${S.tr>1?' velocity and pressure gradient. Drag the numbers on its right edge to move the baseline':''}.`:S.col?'Drag on the image to move the color box. Red is toward the probe, blue is away.':S.tee?'Drag sideways to turn the shaft, up or down to flex the tip. Keys: arrows turn and flex, Q and E change the omniplane angle, space freezes.':'Drag on the image to tilt and rock the probe. Keys: arrows tilt and rock, Q and E rotate, space freezes.';
  const c=C[S.c],m=S.myst;$('case').value=m?'m':S.c;$('note').textContent=m?'Scan from several windows, use Doppler, then commit to a diagnosis before you reveal it.':c.t;
  const vol=(a,l)=>.753*Math.PI*a*a*l,ed=vol(KC.a,KC.L),r=KC.api?.6:KC.reg?.5:KC.inf?.25:0,es=vol(KC.a*(1-KC.f*(1-r)),KC.L-KC.sh*.8);
  $('nums').textContent=m?'':`Model ${KC.reg||KC.inf||KC.api?'EF about':'EF'} ${Math.round((1-es/ed)*100)}%`;
  $('steps').innerHTML=m?'<button data-rev>Reveal the diagnosis</button><button data-new>Another mystery case</button>':stepsOf().map((s,i)=>`<button data-s="${i}">${s[0]}</button>`).join('');save()}
 const stepsOf=()=>S.tee?TE[S.c]:C[S.c].s;
 function save(){try{localStorage.echoSim=JSON.stringify(S)}catch{}}
-function goView(i){const v=VS()[i];if(S.tee){S.tv=+i;Object.assign(S,solve(v))}else{S.v=+i;S.rot=S.tilt=S.rock=S.sx=S.sy=0}S.depth=v.d;lastPose=null;shh[0]+=13;setPose();aim(v.g);sign();meas=[]}
+function goView(i){S.bm=0;const v=VS()[i];if(S.tee){S.tv=+i;Object.assign(S,solve(v))}else{S.v=+i;S.rot=S.tilt=S.rock=S.sx=S.sy=0}S.depth=v.d;lastPose=null;shh[0]+=13;setPose();aim(v.g);sign();meas=[]}
 function sign(){ // put the baseline where the expected signal fits
  if(S.tr<2)return;let lo=0,hi=0;const d=add(mul(pose.b,Math.cos(S.th)),pose.r,Math.sin(S.th)),q=add(pose.p,d,S.gr),z=q[2];
  const near=(m)=>Math.hypot(...add(q,m,-1)),c=KC;const inflow=Math.min(near(MVt),near([-3.3,-2.4,1.8]));S.neg=S.tr==3?(c.mr>0&&near(sez(-1.1,0,-.2))<2)||(c.tr>0&&near([-3.3,-2.4,-.4])<2)||near(AVp)<2.6||near(LVOT)<2.2:Math.min(near(LVOT),near(AVp))<inflow||z<-.6;
  if(S.tee){const J=c.mr>0&&near(MJ)<2&&S.tr==3;S.neg=near(LAA)<2?false:near(DAo)<2?d[1]<0:d[2]>.2?!J&&!(near([-3.3,-2.4,-.4])<2&&S.tr==3)&&inflow<Math.min(near(LVOT),near(AVp)):S.neg}
- if(S.tr==3&&c.ar&&near(AVp)<2.6)S.neg=!!S.tee&&d[2]>.2;if(c.vsd&&near(VS0)<1.5)S.neg=false}
+ if(S.tr==3&&c.ar&&near(AVp)<2.6)S.neg=!!S.tee&&d[2]>.2;if(c.vsd&&near(VS0)<1.5)S.neg=false;autoBl()}
 const offAxis=()=>KC.vsd||KC.lvt||KC.flap; // findings that need the beam steered off the standard plane
 const cwMax=()=>Math.max(KC.ao,KC.mr,KC.tr,KC.sub,KC.asd,KC.ar,KC.vsd,KC.ms?KC.E:0);
-function setTr(t){const was=S.tr;S.tr=t;if(t==2&&S.vs>250)S.vs=150;if(t==3&&was!=3)S.vs=Math.max(200,Math.ceil(cwMax()*1.15/50)*50);sign();meas=meas.filter(m=>!m.w);size()}
-function setCase(i,m){const was=KC.af;S.c=i;S.myst=m?1:0;KC=k();S.hr=KC.hr;if(KC.af)S.af=1;else if(was)S.af=0;refit();setPose();beats=beats.filter(b=>b.t+b.r<simT-9);if(S.tr>1)S.vs=S.tr==3?Math.max(200,Math.ceil(cwMax()*1.15/50)*50):150;dirty3=1;meas=[];sign();fillTrace()}
+function setTr(t){const was=S.tr;if(t!=was)S.bm=0;S.tr=t;if(t==2&&S.vs>250)S.vs=150;if(t==3&&was!=3)S.vs=Math.max(200,Math.ceil(cwMax()*1.15/50)*50);sign();meas=meas.filter(m=>!m.w);size()}
+function setCase(i,m){S.bm=0;const was=KC.af;S.c=i;S.myst=m?1:0;KC=k();S.hr=KC.hr;if(KC.af)S.af=1;else if(was)S.af=0;refit();setPose();beats=beats.filter(b=>b.t+b.r<simT-9);if(S.tr>1)S.vs=S.tr==3?Math.max(200,Math.ceil(cwMax()*1.15/50)*50):150;dirty3=1;meas=[];sign();fillTrace()}
 const mystery=()=>{let n;do n=Math.floor(Math.random()*C.length);while(n==S.c);goView(0);S.col=0;S.tr=0;setCase(n,1);size()};
 $('case').onchange=e=>{e.target.value=='m'?mystery():setCase(+e.target.value);ui()};
 $('views').onclick=e=>{const b=e.target.closest('button');if(b){goView(b.dataset.v);fillTrace();ui()}};
@@ -568,15 +571,17 @@ $('colour').onclick=()=>{S.col^=1;ui()};$('labels').onclick=()=>{S.lab^=1;ui()};
 $('af').onclick=()=>{S.af^=1;beats=beats.filter(b=>b.t<=simT-9);fillTrace();ui()};
 const mode=m=>{if(S.tee==m)return;S.tee=m;S.col=0;S.tr=0;cal=0;refit();goView(vi());size();ui()};$('tte').onclick=()=>mode(0);$('tee').onclick=()=>mode(1);
 $('reset').onclick=()=>{goView(vi());fillTrace();ui()};$('scram').onclick=()=>{const r=a=>(Math.random()<.5?-1:1)*a*(.5+.5*Math.random());if(S.tee){goView(vi());S.turn=cl(S.turn+Math.round(r(25)),-120,120);S.flex=cl(S.flex+Math.round(r(18)),-60,160);S.omni=Math.round(Math.random()*180);setPose();fillTrace();ui();return}S.rot=Math.round(r(50));S.tilt=Math.round(r(18));S.rock=Math.round(r(14));S.sx=+r(1.5).toFixed(1);S.sy=+r(1.5).toFixed(1);setPose();fillTrace();ui()};
-for(const[i]of[...P5,...P6,...KN])$('k-'+i).oninput=e=>{S[i]=+e.target.value;if(i=='hr')beats=beats.filter(b=>b.t<=simT);if([...P5,...P6].some(a=>a[0]==i))setPose();dirty3=1;if(S.frozen||i=='vs'||i=='depth')fillTrace();ui()};
+for(const[i]of[...P5,...P6,...KN])$('k-'+i).oninput=e=>{S[i]=+e.target.value;if(i=='hr')beats=beats.filter(b=>b.t<=simT);if([...P5,...P6].some(a=>a[0]==i))setPose();dirty3=1;if(i=='vs')meas=meas.filter(m=>!m.w);if(S.frozen||i=='vs'||i=='depth')fillTrace();ui()};
 $('sound').onclick=()=>{if(snd){snd.c.close();snd=null}else{try{const c=new AudioContext(),b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=b;n.loop=true;f.type='bandpass';f.Q.value=1.1;g.gain.value=0;n.connect(f).connect(g).connect(c.destination);n.start();c.resume();snd={c,f,g}}catch{snd=null}}ui();if(snd&&S.tr<2)$('hint').textContent='Sound is on. Choose PW or CW Doppler to hear the flow.'};
 const pt=(e,c)=>{const b=c.getBoundingClientRect();return[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height]};
 const moveTo=a=>{const q=fromPx(a[0]*W,a[1]*H),l=S.sector*RD/2;if(S.tr){S.th=cl(q.th,-l+.02,l-.02);S.gr=cl(q.r,1.5,S.depth-.4);if(S.frozen)fillTrace()}else if(S.col)S.box=[cl(q.th,-l,l),S.box[1],cl(q.r,2,S.depth-1),S.box[3]]};
 ic.onpointerdown=e=>{ic.setPointerCapture(e.pointerId);const a=pt(e,ic);drag={a,t:S.tee?S.flex:S.tilt,r:S.tee?S.turn:S.rock};if(cal){const q=fromPx(a[0]*W,a[1]*H);meas.push(drag.m={w:0,a:[q.x,q.y],b:[q.x,q.y]})}else moveTo(a)};
 ic.onpointermove=e=>{if(!drag)return;const a=pt(e,ic);if(drag.m){const q=fromPx(a[0]*W,a[1]*H);drag.m.b=[q.x,q.y]}else if(S.tr||S.col)moveTo(a);else if(S.tee){S.turn=Math.round(cl(drag.r+(a[0]-drag.a[0])*70,-120,120));S.flex=Math.round(cl(drag.t-(a[1]-drag.a[1])*70,-60,160));setPose();if(S.frozen)fillTrace();ui()}else{S.rock=cl(drag.r-(a[0]-drag.a[0])*60,-50,50);S.tilt=cl(drag.t+(a[1]-drag.a[1])*60,-60,60);S.rock=Math.round(S.rock*2)/2;S.tilt=Math.round(S.tilt*2)/2;setPose();if(S.frozen)fillTrace();ui()}};
 ic.onpointerup=ic.onpointercancel=()=>{if(drag&&S.tr>1&&!drag.m){sign();fillTrace()}drag=null;save()};
-let td=null;tc.onpointerdown=e=>{tc.setPointerCapture(e.pointerId);const a=pt(e,tc);meas=meas.filter(m=>!m.w);meas.push(td={w:1,a:S.tr>1?[a[0],rng[1]/(rng[1]-rng[0])]:a,b:a})};
-tc.onpointermove=e=>{if(td){td.b=pt(e,tc);if(S.tr>1)td.a=[td.b[0],td.a[1]]}};tc.onpointerup=tc.onpointercancel=()=>td=null;
+$('blu').onclick=()=>moveBl(S.bl+5);$('bld').onclick=()=>moveBl(S.bl-5);$('blr').onclick=()=>{S.bm=0;sign();meas=meas.filter(m=>!m.w);fillTrace();ui()};
+const onScale=e=>S.tr>1&&tc.getBoundingClientRect().right-e.clientX<56;let bd=null;
+let td=null;tc.onpointerdown=e=>{tc.setPointerCapture(e.pointerId);const a=pt(e,tc);if(onScale(e)){bd={y:a[1],b:S.bl};return}meas=meas.filter(m=>!m.w);meas.push(td={w:1,a:S.tr>1?[a[0],rng[1]/(rng[1]-rng[0])]:a,b:a})};
+tc.onpointermove=e=>{if(bd){const p=cl(Math.round(bd.b+(bd.y-pt(e,tc)[1])*100),5,95);if(p!=S.bl)moveBl(p);return}tc.style.cursor=onScale(e)?'ns-resize':'crosshair';if(td){td.b=pt(e,tc);if(S.tr>1)td.a=[td.b[0],td.a[1]]}};tc.onpointerup=tc.onpointercancel=()=>td=bd=null;
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;const m=(S.tee?{ArrowUp:['flex',2],ArrowDown:['flex',-2],ArrowLeft:['turn',-2],ArrowRight:['turn',2],q:['omni',-3],e:['omni',3]}:{ArrowUp:['tilt',-1],ArrowDown:['tilt',1],ArrowLeft:['rock',1],ArrowRight:['rock',-1],q:['rot',-2],e:['rot',2]})[e.key];if(e.key==' '){e.preventDefault();$('freeze').click()}else if(m&&(e.key.length<2||e.target==ic)){e.preventDefault();const r=$('k-'+m[0]);S[m[0]]=cl(S[m[0]]+m[1],+r.min,+r.max);setPose();if(S.frozen)fillTrace();ui()}});
 function start(d){const s=d&&d.S||mem;for(const i in S)if(i in s&&typeof s[i]==typeof S[i])S[i]=s[i];if(!V[S.v])S.v=0;if(!C[S.c])S.c=0;if(!T[S.tv])S.tv=0;KC=k();refit();const fresh=!('v'in s);
  if(fresh)goView(0);else setPose();if(fresh&&matchMedia('(prefers-reduced-motion:reduce)').matches)S.frozen=1;if(S.tr)sign();size();ui();const ro=new ResizeObserver(()=>{if(Math.abs($('scr').clientWidth*dpr-W)>2)size()});ro.observe($('scr'));addEventListener('resize',size);requestAnimationFrame(frame);window.echo={S,setPose,ui,state,C,base,setCase,esT}}
